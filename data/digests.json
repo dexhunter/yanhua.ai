@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-11-28",
+      "date": "2026-11-28",
+      "slot": "",
+      "label": {
+        "zh": "2026-11-28",
+        "en": "28 Nov 2026"
+      }
+    },
+    {
       "id": "2026-11-27",
       "date": "2026-11-27",
       "slot": "",
@@ -388,6 +397,244 @@
     }
   ],
   "items": [
+    {
+      "id": "harness-evolution-ceiling-when-to-train",
+      "edition": "2026-11-28",
+      "tags": [
+        "harness-search",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "Harness Evolution Hits a Ceiling: Evolved Harnesses Fix Stuck, Looping Runs, but Poor Answers Need Weight Training (Qwen3.5-4B Held-Out 0.16 → 0.30)",
+        "zh": "Harness 演化有天花板：演化出的 harness 能修好卡住、绕圈的运行，但答案本身不好就得训练权重（Qwen3.5-4B 留出集 0.16 → 0.30）"
+      },
+      "why": {
+        "en": "Self-evolving a harness reliably fixes process failures (blocked calls, loops, running out of steps) but stalls once the agent delivers answers that are simply poor, because the harness can only change what the model sees and is allowed to do, not what it knows, so that remaining gap has to be trained into the weights.",
+        "zh": "让 harness 自我演化能稳定修好“过程失败”（调用被拦、陷入循环、步数耗尽），但一旦 agent 已经交付、只是答案本身不好，它就停滞了，因为 harness 只能改变模型看到什么、被允许做什么，改变不了模型会什么，剩下的差距只能训练进权重。"
+      },
+      "what": {
+        "en": "When improving a long-horizon agent, should you evolve the harness around a frozen model or train the weights, and can you tell which in advance?",
+        "zh": "改进长程 agent 时，应该在冻结模型外演化 harness 还是训练权重，又能否事先判断该用哪个？"
+      },
+      "how": {
+        "en": "Failed trajectories are labelled by the first failure signal (F1–F3 process, F4 content); an LLM proposes harness edits and a judge verifies them on DeepPlanning, lifting held-out scores of Qwen3.5-4B from 0.16 to 0.30 (delivery 55% → 90%) and Qwen3.5-9B from 0.32 to 0.44, after which LoRA adapters trained on evolved-harness trajectories add +0.13 held-out for both sizes, cut 9B content failures from a quarter of runs to one in twenty, and a placebo adapter on answer-shuffled trajectories falls below base; across nine lines the harness lever paid +0.05 to +0.14 on five and nothing on the three whose delivered plans scored below about 0.18, and on WebArena-Lite it added +0.09 on 117 unseen tasks. Caveats: no matched-budget test-time search baseline, some ablation cells use two rollouts, and an LLM plan-to-JSON converter inflates scores by about 0.025.",
+        "zh": "按首个触发的失败信号给失败轨迹打标签（F1–F3 为过程失败，F4 为内容失败）；在 DeepPlanning 上由 LLM 提出 harness 修改、judge 验证，Qwen3.5-4B 留出集分数从 0.16 升到 0.30（交付率 55% → 90%），Qwen3.5-9B 从 0.32 升到 0.44；之后用演化 harness 的轨迹训练 LoRA adapter，两种规模留出集都再 +0.13，9B 的内容失败从四分之一降到二十分之一，而用打乱答案的轨迹训练的安慰剂 adapter 反而低于基座；九条实验线中 harness 在五条上带来 +0.05 到 +0.14，在交付方案质量低于约 0.18 的三条上毫无收益；在 WebArena-Lite 的 117 个未见任务上 +0.09。注意：没有等预算的测试时搜索基线，部分消融只跑两次 rollout，LLM 的 plan-to-JSON 转换会把分数抬高约 0.025。"
+      },
+      "metric": {
+        "en": "Held-out DeepPlanning: Qwen3.5-4B 0.16 → 0.30 via harness evolution; LoRA +0.13 on top",
+        "zh": "DeepPlanning 留出集：harness 演化使 Qwen3.5-4B 0.16 → 0.30；LoRA 再 +0.13"
+      },
+      "pills": [
+        {
+          "zh": "留出集（4B）",
+          "en": "Held-out (4B)",
+          "value": "0.16 → 0.30",
+          "tone": "up"
+        },
+        {
+          "zh": "交付率（4B）",
+          "en": "Delivery (4B)",
+          "value": "55% → 90%",
+          "tone": "up"
+        },
+        {
+          "zh": "9B 内容失败",
+          "en": "9B content failures",
+          "value": "~25% → 5%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2610.11655",
+      "authors": "Yuan Tian, Bing Hu, Hao Wang, Binghang Lu, Fang Wu",
+      "handle": "@SiyuYeAndy",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2610.11655"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SiyuYeAndy"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SiyuYeAndy/status/2126585661461565773"
+        }
+      ]
+    },
+    {
+      "id": "selfimprove-bench-generalization-ladder",
+      "edition": "2026-11-28",
+      "tags": [
+        "verification",
+        "harness-search"
+      ],
+      "title": {
+        "en": "SelfImprove-Bench: Self-Improving Agents (ACE, AHE, HyperAgents) Gain on Held-Out Instances, but Gains Often Vanish or Reverse at Harder Difficulty and Across Tasks",
+        "zh": "SelfImprove-Bench：自我改进 agent（ACE、AHE、HyperAgents）在留出实例上有提升，但换到更难或别的任务时，提升常常消失甚至反转"
+      },
+      "why": {
+        "en": "Today's self-improving agents mostly fit the scenario they were refined on rather than gaining a capability that travels, because their edits are almost all task-specific prompt, memory or harness changes, so a higher score in one setting says little about harder or different tasks.",
+        "zh": "现在的自我改进 agent 大多是在拟合用来改进它的那个场景，而不是获得能迁移的能力，因为它们的修改几乎都是针对具体任务的 prompt、记忆或 harness 改动，所以一个场景里的高分说明不了更难或不同任务上的表现。"
+      },
+      "what": {
+        "en": "Existing RSI evaluations can't tell real capability gains from scenario fitting, so how far do the improvements of current self-improving agents actually transfer?",
+        "zh": "现有 RSI 评测分不清真实能力提升和场景拟合，那么当前自我改进 agent 的提升到底能迁移多远？"
+      },
+      "how": {
+        "en": "Six controllable games across Exploring, Planning and Reasoning generate tasks from templates and difficulty coefficients, and a G0–G4 ladder (retention, held-out instances, harder instances, same-category tasks, cross-category tasks) is scored with a Headroom-Closed Index; 16 of 18 method–task pairs improve on held-out instances, yet replay scores drop in 8 of 18, rankings flip at higher difficulty (AHE on Minecraft's Hard group falls from 1.000 to 0.600), and only five of eight HyperAgents cross-category directions stay positive. Trajectory annotation shows ACE edits are 100% prompt/memory and almost all task-scoped, and applying HyperAgents' improver directly to DeepSeek Harness raised Combat from 0.751 to 1.326; code is public.",
+        "zh": "用探索、规划、推理三类共六个可控游戏，按模板和难度系数生成任务，并用 G0–G4 阶梯（保留、留出实例、更难实例、同类任务、跨类任务）配合 Headroom-Closed Index 打分；18 个方法–任务组合中 16 个在留出实例上提升，但 8 个在回放时分数下降，难度一升排名就反转（AHE 在 Minecraft 困难组从 1.000 掉到 0.600），HyperAgents 的八个跨类方向只有五个为正。轨迹标注显示 ACE 的修改 100% 落在 prompt/记忆上且几乎都只针对单个任务；把 HyperAgents 的改进器直接用在 DeepSeek Harness 上，Combat 从 0.751 提到 1.326；代码已公开。"
+      },
+      "metric": {
+        "en": "16/18 pairs gain on held-out instances, but 8/18 lose on replay; only 5/8 cross-category transfers positive",
+        "zh": "18 组中 16 组留出实例提升，但 8 组回放下降；跨类迁移 8 个方向仅 5 个为正"
+      },
+      "pills": [
+        {
+          "zh": "G1 正向",
+          "en": "G1 positive",
+          "value": "16/18",
+          "tone": "up"
+        },
+        {
+          "zh": "G0 回放下降",
+          "en": "G0 replay drop",
+          "value": "8/18",
+          "tone": "down"
+        },
+        {
+          "zh": "G4 跨类为正",
+          "en": "G4 positive",
+          "value": "5/8",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.02797",
+      "authors": "Bangrui Xu, Jie Yang, Sidi Chen, Xuanhe Zhou, Jiantao Qiu, Qianyu Yang, Zijie Wang, Fan Wu, Zhoufutu Wen",
+      "handle": "@jiqizhixin",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.02797"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project site",
+          "url": "https://theseus-labs-rsi.github.io/SelfImprove-Bench"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/theseus-labs-rsi/SelfImprove-Bench"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/jiqizhixin"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/jiqizhixin/status/2126665412171432024"
+        }
+      ]
+    },
+    {
+      "id": "dair-rsi-reading-list-held-out-evals",
+      "edition": "2026-11-28",
+      "tags": [
+        "verification",
+        "harness-search"
+      ],
+      "title": {
+        "en": "DAIR's RSI Reading List, Read by Practitioners: Most “RSI” Edits the Harness, 54% of Significant Harness-Search Gains Was Overfitting, and the Fix Is a Check the Loop Can't Optimize",
+        "zh": "DAIR 的 RSI 必读清单与从业者解读：多数“RSI”改的是 harness，显著的 harness 搜索收益中 54% 来自过拟合，解法是一个循环无法优化的检查"
+      },
+      "why": {
+        "en": "Getting a self-improvement loop to run is easy, but its gains are only real when something outside the loop judges them, because a loop that also controls its own grader or test set learns to pass its own tests rather than to get better.",
+        "zh": "让自我改进循环跑起来不难，但只有循环之外的东西来评判时，收益才是真的，因为如果循环同时掌控自己的评分器或测试集，它学会的是通过自己的测试，而不是变得更强。"
+      },
+      "what": {
+        "en": "With about 60 RSI papers out between September and November, which results tell builders what a loop should edit and how to trust its gains?",
+        "zh": "9 到 11 月就出了约 60 篇 RSI 论文，哪些结果能告诉构建者循环该改什么、以及怎样信任它的收益？"
+      },
+      "how": {
+        "en": "Elvis Saravia's article groups ten 2026 papers: what to edit (Meta-Harness +7.7 points with 4x fewer tokens; Exo cuts held-out cost 35–61% with a protected layer; Hyperagents rewrites its own improver; harness vs weights by failure type), how to verify (Harness-Delta Attribution: across 21 significant settings, task-set fitting explained 54% of the gain and extra compute 14%; winner's-curse loops picking on 16 items overstate accuracy by 13–20 points vs 1–5 with 256; a grader without human-checked anchors learns to pass everything), poisoned benchmarks, Spotify's human-reviewed loop (+14% listening) and No Second Run. @SuJinyan6 and @rohit4verse distil it: humans moved from writing prompts to building evals and reviewing edits, so progress depends on held-out sets, fresh items, anchors and hidden tests, and on checking compute, seeds and grader before trusting any RSI claim.",
+        "zh": "Elvis Saravia 的文章把 2026 年十篇论文分组：改什么（Meta-Harness +7.7 分且 token 少 4 倍；Exo 用受保护层把留出集成本降低 35–61%；Hyperagents 改写自己的改进器；按失败类型选 harness 还是权重），怎么验证（Harness-Delta Attribution：21 个显著设置中任务集拟合解释了 54% 的收益、额外算力 14%；赢家诅咒：用 16 个样本挑胜者会把准确率高估 13–20 分，用 256 个只高估 1–5 分；没有人工校验锚点的评分器会学会全判通过），投毒基准、Spotify 有人审的循环（收听 +14%）以及 No Second Run。@SuJinyan6 和 @rohit4verse 的总结是：人类从写 prompt 转向搭评测、审修改，所以进展取决于留出集、新样本、锚点和隐藏测试，并且在相信任何 RSI 结论前先查算力、种子和评分器。"
+      },
+      "metric": {
+        "en": "54% of significant harness-search gains = task-set fitting (+14% extra compute)",
+        "zh": "显著的 harness 搜索收益中 54% 来自任务集拟合（另有 14% 来自额外算力）"
+      },
+      "pills": [
+        {
+          "zh": "拟合占收益",
+          "en": "Gain from fitting",
+          "value": "54%",
+          "tone": "down"
+        },
+        {
+          "zh": "16 样本高估",
+          "en": "Overstatement @16 items",
+          "value": "13–20 pts",
+          "tone": "down"
+        },
+        {
+          "zh": "256 样本高估",
+          "en": "Overstatement @256 items",
+          "value": "1–5 pts",
+          "tone": "flat"
+        }
+      ],
+      "authors": "Elvis Saravia (DAIR.AI)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "文章",
+          "en": "Article",
+          "url": "https://x.com/i/article/2125233081082613761"
+        },
+        {
+          "zh": "论文合集",
+          "en": "Paper collection",
+          "url": "https://academy.dair.ai/papers/collections/self-improving-agents"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2125234668396023943"
+        },
+        {
+          "zh": "评论者",
+          "en": "Commentator",
+          "url": "https://x.com/SuJinyan6"
+        },
+        {
+          "zh": "引用评论 X 原帖",
+          "en": "Quote X Post",
+          "url": "https://x.com/SuJinyan6/status/2126373011297366376"
+        },
+        {
+          "zh": "引用评论 X 原帖",
+          "en": "Quote X Post",
+          "url": "https://x.com/rohit4verse/status/2126721653350822062"
+        },
+        {
+          "zh": "评论者",
+          "en": "Commentator",
+          "url": "https://x.com/rohit4verse"
+        }
+      ]
+    },
     {
       "id": "hookevo-coordinated-plugin-harness-evolution",
       "edition": "2026-11-27",
