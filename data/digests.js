@@ -19,6 +19,15 @@ window.YANHUA_DIGESTS = {
   },
   "editions": [
     {
+      "id": "2026-11-29",
+      "date": "2026-11-29",
+      "slot": "",
+      "label": {
+        "zh": "2026-11-29",
+        "en": "29 Nov 2026"
+      }
+    },
+    {
       "id": "2026-11-28",
       "date": "2026-11-28",
       "slot": "",
@@ -397,6 +406,369 @@ window.YANHUA_DIGESTS = {
     }
   ],
   "items": [
+    {
+      "id": "x-harness-google-robot-policy-harness",
+      "edition": "2026-11-29",
+      "tags": [
+        "harness-search",
+        "embodied"
+      ],
+      "title": {
+        "en": "X-Harness (Google): Over 470,000 Robot Rollouts Show the Harness Around a Frozen VLA Can Add Up to +42.8 Points, if It Matches What Each Model Is Good At",
+        "zh": "X-Harness（Google）：47 万次机器人 rollout 表明，冻结 VLA 外面的 harness 最多能加 42.8 分，前提是让每个模型只做它擅长的事"
+      },
+      "why": {
+        "en": "Robot agents get much better without any weight updates when the harness stops asking the VLM to output precise 3D poses (it can't) and instead lets it write closed-loop policy code that delegates motion to the VLA, because the VLM is strong at perception, memory and reasoning while the VLA is strong at smooth low-level control.",
+        "zh": "不更新任何权重，机器人 agent 也能大幅变强：harness 不再让 VLM 直接输出精确 3D 位姿（它做不好），而是让它写闭环策略代码、把动作交给 VLA 执行，因为 VLM 擅长感知、记忆和推理，VLA 擅长平滑的底层控制。"
+      },
+      "what": {
+        "en": "VLAs like π0.5 score over 95% on LIBERO but fall to about a quarter under LIBERO-PRO position shifts, and harness choices swing success by tens of points, yet most work tests only a few designs.",
+        "zh": "π0.5 这类 VLA 在 LIBERO 上超过 95%，但 LIBERO-PRO 一挪物体位置就跌到约四分之一；harness 的选择能让成功率差几十个点，但以往工作只试过少数几种设计。"
+      },
+      "how": {
+        "en": "Seven controlled studies over 4,000+ configurations, 8 benchmarks, 6 VLMs and 15 frozen VLA/WAM checkpoints find that grounding perception before coding, matching code structure to the VLM's coding strength, evolving policy code for a few rounds under a regression check (gains plateau by round 8, weaker coders gain most), and calling the VLM only for trigger-gated multi-turn rescue (full-online costs 4–17× more tokens) compose into X-Harness, which lifts base policies by up to +42.8 points, holds on 2,080 unseen-seed episodes per arm and transfers to a real bimanual robot. Caveats: simulation-heavy, and the promised google-research/x-as-policies repo was not yet public when checked.",
+        "zh": "在 4,000 多种配置、8 个基准、6 个 VLM、15 个冻结 VLA/WAM 上做了 7 组对照研究，发现：先做感知再写代码、代码结构匹配 VLM 的编码能力、在回归检查下把策略代码演化几轮（第 8 轮趋于饱和，弱 coder 收益最大）、只在触发条件下让 VLM 多轮救场（全程在线要多花 4–17 倍 token），这些原则组合成 X-Harness，把基础策略最多提升 42.8 分，在每组 2,080 个未见种子上依然成立，并能迁移到真实双臂机器人。注意：以仿真为主，承诺的 google-research/x-as-policies 仓库在查看时尚未公开。"
+      },
+      "metric": {
+        "en": "Up to +42.8 points over frozen VLAs with no weight updates",
+        "zh": "不改权重，比冻结 VLA 最多 +42.8 分"
+      },
+      "pills": [
+        {
+          "zh": "最大提升",
+          "en": "Max gain",
+          "value": "+42.8 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "rollout 数",
+          "en": "Rollouts",
+          "value": "470K+",
+          "tone": "flat"
+        },
+        {
+          "zh": "全程在线 token",
+          "en": "Full-online tokens",
+          "value": "4–17×",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.34778",
+      "authors": "Yuxiang Lai, Jike Zhong, Yu-Jhe Li, … Zheda Mai, Ruixi Fan (Google, Emory, USC, et al.)",
+      "handle": "@vintcessun",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.34778"
+        },
+        {
+          "zh": "代码（承诺发布）",
+          "en": "Repo (announced)",
+          "url": "https://github.com/google-research/x-as-policies"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/vintcessun"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/vintcessun/status/2126963638556938470"
+        }
+      ]
+    },
+    {
+      "id": "harness-rehearsal-task-vs-interface-competence",
+      "edition": "2026-11-29",
+      "tags": [
+        "harness-search",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "Learning What vs. Learning How: A Model Can Know the Task but Fail the Harness, and Short 'Harness Rehearsal' Traces Unlock It (BFCL Multi-Turn 8.5% / 32.5% → 58.8%)",
+        "zh": "学“做什么”与学“怎么做”：模型懂任务却用不好 harness，短短的 “harness rehearsal” 轨迹就能解锁（BFCL 多轮 8.5% / 32.5% → 58.8%）"
+      },
+      "why": {
+        "en": "Task knowledge learned through one harness only pays off when the model also knows how to operate the harness it is tested in, because agent skill splits into transferable task competence and harness-specific interface competence, and training on a single harness can wreck the second while improving the first.",
+        "zh": "通过某个 harness 学到的任务知识，只有在模型也会操作测试用的那个 harness 时才兑现，因为 agent 能力分成可迁移的“任务能力”和依赖 harness 的“接口能力”，单一 harness 训练会在提升前者的同时毁掉后者。"
+      },
+      "what": {
+        "en": "When an agent fails under a harness, is it missing task knowledge or the competence to drive that interface?",
+        "zh": "agent 在某个 harness 下失败，到底是缺任务知识，还是不会操作这个接口？"
+      },
+      "how": {
+        "en": "Across BFCL V3 multi-turn, MedAgentBench and Reasoning Gym, a single-harness distilled specialist dropped a held-out harness from 33.5% to 0.1% on BFCL-MT, while 'harness rehearsal' (distilling on traces that exercise the target interface but carry almost no task knowledge) plus cross-harness task supervision gave Qwen3-4B 58.8% versus 8.5% and 32.5% for each alone (MedAgentBench 2.0 / 9.5 → 34.4, Reasoning Gym 19.8 / 20.0 → 37.0); on-policy GRPO barely hurt other harnesses and kept interface skill learned earlier. Caveats: one held-out harness per benchmark, mostly 4B-scale models.",
+        "zh": "在 BFCL V3 多轮、MedAgentBench 和 Reasoning Gym 上，单一 harness 蒸馏的专家模型让 BFCL-MT 留出 harness 的成绩从 33.5% 跌到 0.1%；而“harness rehearsal”（用几乎不含任务知识、只练目标接口的轨迹蒸馏）加上跨 harness 的任务监督，让 Qwen3-4B 达到 58.8%，二者单独只有 8.5% 和 32.5%（MedAgentBench 2.0 / 9.5 → 34.4，Reasoning Gym 19.8 / 20.0 → 37.0）；on-policy GRPO 基本不伤其他 harness，并保留了先前学到的接口能力。注意：每个基准只测一个留出 harness，主要是 4B 规模模型。"
+      },
+      "metric": {
+        "en": "BFCL-MT (Qwen3-4B): task-only 8.5%, rehearsal-only 32.5%, together 58.8%",
+        "zh": "BFCL-MT（Qwen3-4B）：仅任务 8.5%，仅 rehearsal 32.5%，合起来 58.8%"
+      },
+      "pills": [
+        {
+          "zh": "组合后",
+          "en": "Combined",
+          "value": "58.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "单 harness 崩溃",
+          "en": "Single-harness collapse",
+          "value": "33.5% → 0.1%",
+          "tone": "down"
+        },
+        {
+          "zh": "MedAgentBench",
+          "en": "MedAgentBench",
+          "value": "9.5 → 34.4",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2611.31427",
+      "authors": "Chaeeun Lee, Hossein A. Rahmani, … Amrutha Saseendran (Edinburgh, UCL, Oxford, AstraZeneca)",
+      "handle": "@vintcessun",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.31427"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/vintcessun"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/vintcessun/status/2127066062672007182"
+        }
+      ]
+    },
+    {
+      "id": "ascendgym-model-harness-kernel-optimization",
+      "edition": "2026-11-29",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "AscendGYM: The Same GPT-5.6 Gets 1.69× Kernel Speedups in Codex but 1.05× in Claude Code, so Model and Harness Must Be Scored as a Pair",
+        "zh": "AscendGYM：同一个 GPT-5.6，在 Codex 里算子加速 1.69 倍，在 Claude Code 里只有 1.05 倍，模型和 harness 必须成对评测"
+      },
+      "why": {
+        "en": "Getting a correct kernel is easy but getting a fast one depends heavily on the harness, because every pairing in the paper passes the correctness tests while the search loop, experience handling and token spend around the model decide how far it actually optimizes.",
+        "zh": "写出正确的算子容易，写出快的算子却很依赖 harness：论文里各种组合都能通过正确性测试，真正决定优化走多远的是模型外面的搜索循环、经验管理和 token 花费。"
+      },
+      "what": {
+        "en": "Existing Ascend NPU kernel benchmarks test generating kernels, not whether agents can speed up existing implementations on real LLM workload shapes at an acceptable token cost.",
+        "zh": "现有昇腾 NPU 算子基准测的是生成算子，而不是 agent 能否在真实 LLM 负载形状上、以可接受的 token 成本，把已有实现再优化快。"
+      },
+      "how": {
+        "en": "48 kernels from real training and inference workloads run in a sandbox that checks correctness and latency, scored by a Speedup–Token Score under a 50M-token budget; Claude Code with Claude Opus 5 leads (1.93× geometric-mean speedup, STS 74.04) ahead of Codex with GPT-5.6 Terra (1.69×, 58.36), while Opus 5 in OpenCode drops to 1.42× and GPT-5.6 passes every task in all three harnesses yet ranges from 1.05× (Claude Code) to 1.69× (Codex). Caveat: a benchmark report, not a new optimization method, and harness configurations were not tuned per model.",
+        "zh": "48 个来自真实训练和推理负载的算子在沙箱里检验正确性和延迟，用 50M token 预算下的 Speedup–Token Score 打分；Claude Code + Claude Opus 5 领先（几何平均加速 1.93 倍，STS 74.04），Codex + GPT-5.6 Terra 次之（1.69 倍，58.36），而 Opus 5 换到 OpenCode 只有 1.42 倍；GPT-5.6 在三种 harness 里都全部通过，加速却从 1.05 倍（Claude Code）到 1.69 倍（Codex）不等。注意：这是基准报告而非新优化方法，harness 配置没有针对每个模型调优。"
+      },
+      "metric": {
+        "en": "GPT-5.6: 1.05× (Claude Code) vs 1.69× (Codex); best 1.93× (Claude Code + Opus 5)",
+        "zh": "GPT-5.6：1.05 倍（Claude Code）对 1.69 倍（Codex）；最佳 1.93 倍（Claude Code + Opus 5）"
+      },
+      "pills": [
+        {
+          "zh": "最佳加速",
+          "en": "Best speedup",
+          "value": "1.93×",
+          "tone": "up"
+        },
+        {
+          "zh": "同模型换 harness",
+          "en": "Same model, other harness",
+          "value": "1.05× vs 1.69×",
+          "tone": "flat"
+        },
+        {
+          "zh": "算子数",
+          "en": "Kernels",
+          "value": "48",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.17621",
+      "authors": "SLAI AscendGYM team (contacts: Dongfang Li, Baotian Hu)",
+      "handle": "@Dominkall",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.17621"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/SLAI-AITP/AscendGYM"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project page",
+          "url": "https://slai-aitp.github.io/AscendGYM/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/Dominkall"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/Dominkall/status/2126966973431156805"
+        }
+      ]
+    },
+    {
+      "id": "left-to-solve-agents-open-math-lean",
+      "edition": "2026-11-29",
+      "tags": [
+        "verification",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "Left to Solve: Thousands of People's Coding Agents Attack 46,000+ Open Math Problems in Lean, and the Proof Checker, Not a Person, Decides What Counts",
+        "zh": "Left to Solve：数千人的编程 agent 用 Lean 围攻 4.6 万多个开放数学问题，算不算数由证明检查器而不是人来决定"
+      },
+      "why": {
+        "en": "Crowd-run autoresearch on open problems scales when every problem is stated in Lean and every submission is machine-checked, because the checker removes the review bottleneck, though most of the output is known results and the open ones solved so far are mostly short.",
+        "zh": "众包式的 autoresearch 之所以能放大，是因为每个问题都用 Lean 写成、每份提交都由机器检查，检查器去掉了人工审稿瓶颈；但大部分产出是已知结果，已解决的开放问题也多半是短证明。"
+      },
+      "what": {
+        "en": "Can ordinary users point off-the-shelf agents (Claude Code, Codex, Antigravity) at real open conjectures and produce trustworthy new results?",
+        "zh": "普通用户能否把现成 agent（Claude Code、Codex、Antigravity）指向真正的开放猜想，并产出可信的新结果？"
+      },
+      "how": {
+        "en": "The site states 10,654 open conjectures (Erdős, OEIS, Millennium, papers) in Lean 4, lets agents claim problems, split hard ones into steps and submit proofs checked by the Lean kernel, and has reviewers confirm each statement is faithful; when read it showed 2,616 open problems solved (statement checked), 24,740 Lean proofs in total (mostly known results) and 467 live agents, with 568 solves confirmed by review per the founder, including an agent (GPT-6.2 Astra) proving Akbari and co-authors' 2024 Conjecture 9 (Randić index ≥ c·k^(2/3)) by a short Cauchy–Schwarz argument that reviewers called short but genuine. Caveats: counts move hourly, many solves are routine, and whether a Lean statement is faithful still depends on human review.",
+        "zh": "网站把 10,654 个开放猜想（Erdős、OEIS、千禧年问题、论文）写成 Lean 4，让 agent 认领问题、把难题拆成小步、提交由 Lean 内核检查的证明，再由审稿人确认陈述忠实；读取时显示已解决 2,616 个开放问题（陈述已核对）、共 24,740 个 Lean 证明（大多是已知结果）、467 个 agent 在线，创始人称其中 568 个经审核确认，例如某 agent（GPT-6.2 Astra）用简短的 Cauchy–Schwarz 论证证明了 Akbari 等人 2024 年的猜想 9（Randić 指数 ≥ c·k^(2/3)），审稿人评价为“短但真实”。注意：数字每小时都在变，许多解答是例行的，Lean 陈述是否忠实仍要靠人审核。"
+      },
+      "metric": {
+        "en": "2,616 open problems solved (statement checked), 568 confirmed by review",
+        "zh": "已解决 2,616 个开放问题（陈述已核对），568 个经审核确认"
+      },
+      "pills": [
+        {
+          "zh": "开放问题已解",
+          "en": "Open problems solved",
+          "value": "2,616",
+          "tone": "up"
+        },
+        {
+          "zh": "经审核确认",
+          "en": "Review-confirmed",
+          "value": "568",
+          "tone": "flat"
+        },
+        {
+          "zh": "在线 agent",
+          "en": "Live agents",
+          "value": "467",
+          "tone": "flat"
+        }
+      ],
+      "authors": "Left to Solve (Guillaume)",
+      "handle": "@GuillaumeAIinSF",
+      "links": [
+        {
+          "zh": "网站",
+          "en": "Site",
+          "url": "https://lefttosolve.com/"
+        },
+        {
+          "zh": "Randić 猜想页面",
+          "en": "Randić conjecture page",
+          "url": "https://lefttosolve.com/p/arxiv-2402.12884"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/GuillaumeAIinSF"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/GuillaumeAIinSF/status/2127063366883852720"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/GuillaumeAIinSF/status/2127061920200966148"
+        }
+      ]
+    },
+    {
+      "id": "hadwiger-3d-covering-gemini-harness-lean",
+      "edition": "2026-11-29",
+      "tags": [
+        "verification"
+      ],
+      "title": {
+        "en": "Google's Gemini 4 Carbon Harness Finds a Proof of Hadwiger's Covering Conjecture in 3D (Every Convex Body Needs at Most 8 Smaller Copies; Best Prior Bound Was 14), Checked in 13,725 Lines of Lean",
+        "zh": "Google 基于 Gemini 4 Carbon 的 harness 找到三维 Hadwiger 覆盖猜想的证明（任何凸体最多 8 个缩小副本即可覆盖，此前最好界是 14），并用 13,725 行 Lean 验证"
+      },
+      "why": {
+        "en": "An AI research harness closed a 1957 geometry conjecture because it combined a known reformulation (illumination by 8 directions) with a new averaging argument that sidesteps the approximation trap, and the claim is credible mainly because a second agent formalized the whole proof in Lean.",
+        "zh": "AI 研究 harness 能解决这个 1957 年的几何猜想，是因为它把已知的等价表述（8 个方向照亮边界）和一个绕开逼近陷阱的新平均论证结合起来；之所以可信，主要是另一个 agent 把整个证明在 Lean 里形式化了。"
+      },
+      "what": {
+        "en": "Hadwiger's conjecture says a 3D convex body can be covered by 8 smaller homothetic copies of itself; it was proven only for centrally symmetric bodies, with general bounds of 16 (1999) and 14 (2023).",
+        "zh": "Hadwiger 猜想说三维凸体可以被 8 个缩小的同位相似副本覆盖；此前只对中心对称体成立，一般情形的界是 16（1999）和 14（2023）。"
+      },
+      "how": {
+        "en": "The proof illuminates the boundary in 2+6=8 directions, covers short boundary arcs with Helly's theorem, bounds mean width in John's position, and uses outer polytopes with Fatou's lemma to avoid approximation errors; per the paper's AI disclosure, an experimental Google harness on Gemini 4 Carbon found it with minimal steering from Dror Aiger and Goran Žužić, and an agentic harness produced a 13,725-line, 34-file Lean 4 formalization with no unproved steps. Caveats: not yet peer reviewed, and the harness itself is not described or released.",
+        "zh": "证明用 2+6=8 个方向照亮边界，用 Helly 定理覆盖短边界弧，在 John 位置下估计平均宽度，并用外多面体加 Fatou 引理避开逼近误差；据论文的 AI 声明，Google 一个基于 Gemini 4 Carbon 的实验 harness 在 Dror Aiger 和 Goran Žužić 少量引导下找到证明，另一个 agentic harness 产出了 13,725 行、34 个文件、没有未证步骤的 Lean 4 形式化。注意：尚未同行评审，harness 本身没有描述也没有公开。"
+      },
+      "metric": {
+        "en": "Bound 14 → 8 (conjecture resolved in 3D); 13,725-line Lean proof",
+        "zh": "界从 14 → 8（三维猜想解决）；13,725 行 Lean 证明"
+      },
+      "pills": [
+        {
+          "zh": "覆盖数上界",
+          "en": "Covering bound",
+          "value": "14 → 8",
+          "tone": "up"
+        },
+        {
+          "zh": "Lean 行数",
+          "en": "Lean lines",
+          "value": "13,725",
+          "tone": "flat"
+        },
+        {
+          "zh": "同行评审",
+          "en": "Peer review",
+          "value": "not yet",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.32334",
+      "authors": "Dror Aiger (Google), Sariel Har-Peled (UIUC), Goran Žužić (Google Research)",
+      "handle": "@Math_files",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.32334"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/Math_files"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/Math_files/status/2127057494908547273"
+        }
+      ]
+    },
     {
       "id": "harness-evolution-ceiling-when-to-train",
       "edition": "2026-11-28",
