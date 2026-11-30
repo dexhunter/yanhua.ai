@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-11-30",
+      "date": "2026-11-30",
+      "slot": "",
+      "label": {
+        "zh": "2026-11-30",
+        "en": "30 Nov 2026"
+      }
+    },
+    {
       "id": "2026-11-29",
       "date": "2026-11-29",
       "slot": "",
@@ -406,6 +415,365 @@
     }
   ],
   "items": [
+    {
+      "id": "transharness-transferable-harness-evolution",
+      "edition": "2026-11-30",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "TransHarness: A Meta-Harness Rerun Fixed 12.7% of DeepSWE Runs but Broke 16.8%; Evolving Narrow, Evidence-Seeking Triggers on Off-Benchmark Tasks Nets +3.2 (73.2% → 76.4%)",
+        "zh": "TransHarness：复现的 Meta-Harness 在 DeepSWE 上修好 12.7% 的运行、却弄坏 16.8%；在基准之外的任务上演化“窄触发 + 回看证据”的干预，净增 3.2（73.2% → 76.4%）"
+      },
+      "why": {
+        "en": "Evolving a harness on the benchmark you report mostly teaches it that benchmark; edits only carry over to new tasks when they fire in narrow situations and send the agent back to the current task's own evidence, because on a strong agent the few failures left to fix are easily outweighed by passing runs that a blunt edit breaks.",
+        "zh": "在要报告的基准上演化 harness，学到的大多是这个基准本身；只有在特定情境下才触发、并让 agent 回头核对当前任务证据的修改，才能迁移到新任务，因为强 agent 剩下可修的失败很少，一刀切的修改弄坏的成功运行很容易超过它修好的。"
+      },
+      "what": {
+        "en": "Self-evolving harness methods such as Meta-Harness and Self-Harness search and select on the same benchmark they report, so their gains can be overfitting, and for strong models in mature harnesses every edit risks breaking runs that already pass.",
+        "zh": "Meta-Harness、Self-Harness 这类自演化 harness 方法在同一个基准上搜索、挑选并报告结果，增益可能只是过拟合；而对用成熟 harness 的强模型来说，每次修改都可能弄坏原本能通过的运行。"
+      },
+      "how": {
+        "en": "From only 300 trajectories on 100 SWE-bench Pro tasks that share none of DeepSWE's 91 repos, TransHarness turns same-task success/failure pairs into policies that pair an execution-context trigger with diagnostic guidance, keeps only those that survive cross-task replay and an independent semantic review, then freezes the harness: with DeepSeek V4.1 Flash on DeepSWE v1.1 it reaches 76.4% (base 73.2%; recovers 13.0%, regresses 9.7%), while a Meta-Harness rerun falls to 69.0% (+12.7 / −16.8) and Self-Harness and RRSI reach 73.5%; DeepSeek's own harness goes from 89.9% to 95.5% on Terminal-Bench 2.1, and swapping the evidence-based reassessment for a prescribed fix drops DeepSWE to 65.5%. Caveat: means over three runs on 113 and 89 tasks, and no public code was found.",
+        "zh": "只用 100 个 SWE-bench Pro 任务上的 300 条轨迹（与 DeepSWE 的 91 个仓库无一重合），TransHarness 把同一任务的成功/失败对照变成“执行上下文触发条件 + 诊断式引导”的干预策略，只保留经得起跨任务回放和独立语义审查的策略，然后冻结 harness：DeepSeek V4.1 Flash 在 DeepSWE v1.1 上达到 76.4%（基线 73.2%；修好 13.0%，弄坏 9.7%），而复现的 Meta-Harness 跌到 69.0%（+12.7 / −16.8），Self-Harness 和 RRSI 为 73.5%；DeepSeek 自家 harness 在 Terminal-Bench 2.1 上从 89.9% 升到 95.5%；把“基于证据重新评估”换成预先写死的修复，DeepSWE 跌到 65.5%。注意：分别是 113 和 89 个任务上三次运行的均值，未找到公开代码。"
+      },
+      "metric": {
+        "en": "DeepSWE v1.1: 73.2% → 76.4% (Meta-Harness rerun 69.0%)",
+        "zh": "DeepSWE v1.1：73.2% → 76.4%（复现 Meta-Harness 为 69.0%）"
+      },
+      "pills": [
+        {
+          "zh": "DeepSWE 净增",
+          "en": "DeepSWE net",
+          "value": "+3.2 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "Meta-Harness 复现",
+          "en": "Meta-Harness rerun",
+          "value": "−4.1 pts",
+          "tone": "down"
+        },
+        {
+          "zh": "修好 / 弄坏",
+          "en": "Fixed / broken",
+          "value": "13.0 / 9.7",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.33757",
+      "authors": "Tianze Xia, Zimo Wang, Heng Tong, … Yunchao Wei, Xinggang Wang (HUST, China Unicom, Xiamen Univ., BJTU)",
+      "handle": "@jatingargiitk",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.33757"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/jatingargiitk"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/jatingargiitk/status/2127113669632983387"
+        }
+      ]
+    },
+    {
+      "id": "harnessflow-mcts-harness-optimization-msra",
+      "edition": "2026-11-30",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "HarnessFlow (Microsoft Research Asia): MCTS Over a Tree of Whole Harness Codebases Beats Meta-Harness by 3.95 Points on Six Held-Out Benchmarks With 15 Candidates",
+        "zh": "HarnessFlow（微软亚洲研究院）：在完整 harness 代码库组成的树上做 MCTS，15 个候选就在六个留出基准上比 Meta-Harness 高 3.95 分"
+      },
+      "why": {
+        "en": "Automated harness search gets more out of a tiny evaluation budget when it keeps every tried harness in a tree and lets MCTS split attempts between strong and under-explored branches, because the best design usually grows out of an earlier version rather than the latest edit.",
+        "zh": "自动 harness 搜索在很小的评估预算下效果更好的做法是：把试过的每个 harness 都留在一棵树里，用 MCTS 在高分分支和少探索分支之间分配尝试，因为最好的设计通常是从更早的版本长出来的，而不是最近一次修改。"
+      },
+      "what": {
+        "en": "Harness design is still mostly manual, and automating it means searching an open-ended space of executable code where every candidate costs a full end-to-end agent run.",
+        "zh": "harness 设计仍主要靠手工，自动化它意味着在开放的可执行代码空间里搜索，而每个候选都要跑一遍完整的端到端 agent 评估。"
+      },
+      "how": {
+        "en": "A coding agent refines the chosen node using archived code, traces and a library of reusable harness mechanisms, while a selection rule mixing score and expansion count picks the parent; with GPT-5.4-mini, 15 candidates and test splits never seen by the optimizer (5 runs each), it averages 69.48% on TAU2, AppWorld, WebShop, BrowseComp-Plus, SWE-bench Verified and BigCodeBench-Hard, +10.89 over the starting harness, +4.66 over Codex and +3.95 over Meta-Harness at the same budget (SWE-bench Verified 75.40 vs 68.80), at lower per-task cost than hand-built harnesses, and pure exploitation or pure exploration drops the three-benchmark average from 79.33 to 73.93 / 73.65. Caveat: with GPT-5.4 the lead over Meta-Harness shrinks to 1.87, search cost is excluded, and code is only promised.",
+        "zh": "由 coding agent 参考存档代码、执行轨迹和可复用 harness 组件库改进被选中的节点，父节点由兼顾分数和扩展次数的规则挑选；用 GPT-5.4-mini、15 个候选、优化器从未见过的测试集（每项 5 次运行），在 TAU2、AppWorld、WebShop、BrowseComp-Plus、SWE-bench Verified、BigCodeBench-Hard 上平均 69.48%，比初始 harness 高 10.89、比 Codex 高 4.66、在同预算下比 Meta-Harness 高 3.95（SWE-bench Verified 75.40 对 68.80），单任务成本低于手工 harness；只做利用或只做探索会让三个基准的平均分从 79.33 降到 73.93 / 73.65。注意：换成 GPT-5.4 后领先 Meta-Harness 缩到 1.87，未计搜索成本，代码只是承诺发布。"
+      },
+      "metric": {
+        "en": "69.48% avg on 6 benchmarks: +3.95 vs Meta-Harness, +10.89 vs start",
+        "zh": "六个基准平均 69.48%：比 Meta-Harness +3.95，比初始 +10.89"
+      },
+      "pills": [
+        {
+          "zh": "对 Meta-Harness",
+          "en": "vs Meta-Harness",
+          "value": "+3.95 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "对初始 harness",
+          "en": "vs start",
+          "value": "+10.89 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "候选预算",
+          "en": "Candidates",
+          "value": "15",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.06254",
+      "authors": "Zhi Hong, Qianlong Wang, Hongchen Wei, Aidan Wu, Daohong Ying, Mingze Kong, Bei Liu, Chong Luo (Microsoft Research Asia, et al.)",
+      "handle": "@dpolishuk",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.06254"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/dpolishuk"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dpolishuk/status/2127140119488479234"
+        }
+      ]
+    },
+    {
+      "id": "memrsi-meta-policy-harness-memory",
+      "edition": "2026-11-30",
+      "tags": [
+        "co-evolution",
+        "memory-skills",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "MemRSI (Meta AI): A Memory Agent That Rewrites the Harness It Is Trained In Keeps Improving After RL Plateaus (85.6 → 88.0), While Matched Extra Training Does Not",
+        "zh": "MemRSI（Meta AI）：会改写自身训练 harness 的记忆 agent 在 RL 饱和后还能继续提升（85.6 → 88.0），同等额外训练却不行"
+      },
+      "why": {
+        "en": "A memory agent keeps getting better after RL has plateaued only if it can also revise the harness that trains it, because a fixed harness keeps shaping feedback and credit around failure modes the policy has already outgrown.",
+        "zh": "RL 饱和后，记忆 agent 只有能同时修改训练它的 harness 才会继续变好，因为固定的 harness 一直围绕策略早已克服的失败模式来组织反馈和奖励分配。"
+      },
+      "what": {
+        "en": "RL-trained memory managers learn inside a hand-designed harness (schema, rewards, rollout unit) that stays fixed while the policy's remaining failures change.",
+        "zh": "用 RL 训练的记忆管理器在人工设计的 harness（记忆结构、奖励、rollout 单元）里学习，策略剩下的失败一直在变，harness 却不变。"
+      },
+      "how": {
+        "en": "A Qwen3.5-9B manager is trained with SFT and state-conditioned GRPO, then repeatedly diagnoses its own failures, proposes a harness revision and retrains, keeping a revision only if memory utility improves: on Mem-Gallery it rises from 85.6 to 88.0 over four retained revisions, versus 84.4 for matched continued training and 86.3 for retraining under the best harness held fixed; it averages 77.5 on Mem-Gallery, MemEye and LoCoMo (+8.6 over the strongest controlled baseline, UniversalRAG), and a policy trained only on Mem-Gallery beats its untrained manager in all seven unseen settings by up to 11.3. Caveat: every retained revision changed feedback or policy updates, edits to the memory structure itself did not help, scores come from a Llama-3.3 judge, and no code was found.",
+        "zh": "Qwen3.5-9B 管理器先用 SFT 和状态条件 GRPO 训练，再反复诊断自己的失败、提出 harness 修改并重新训练，只有记忆效用提升才保留修改：在 Mem-Gallery 上经过四次保留的修改从 85.6 升到 88.0，而同等额外训练只有 84.4，固定最佳 harness 重新训练为 86.3；在 Mem-Gallery、MemEye、LoCoMo 上平均 77.5（比最强对照基线 UniversalRAG 高 8.6），只在 Mem-Gallery 上训练的策略在全部七个未见设置上都超过未训练的管理器，最多高 11.3。注意：保留下来的修改全部改的是反馈和策略更新，改记忆结构本身没有帮助；分数来自 Llama-3.3 评审；未找到代码。"
+      },
+      "metric": {
+        "en": "Mem-Gallery 85.6 → 88.0 vs 84.4 for matched extra training",
+        "zh": "Mem-Gallery 85.6 → 88.0，同等额外训练只有 84.4"
+      },
+      "pills": [
+        {
+          "zh": "递归演化",
+          "en": "Recursive evolution",
+          "value": "85.6 → 88.0",
+          "tone": "up"
+        },
+        {
+          "zh": "对最强基线",
+          "en": "vs best baseline",
+          "value": "+8.6 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "未见设置",
+          "en": "Unseen settings",
+          "value": "7/7 up",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2611.36706",
+      "authors": "Litong Liu, Tianxin Wei, Yuanchen Bei, … Lizhu Zhang (Meta AI, Georgia Tech, UIUC, Stanford, NUS)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.36706"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2127411837423751468"
+        }
+      ]
+    },
+    {
+      "id": "self-regression-test-skill-evolving-agents",
+      "edition": "2026-11-30",
+      "tags": [
+        "memory-skills",
+        "verification"
+      ],
+      "title": {
+        "en": "Self-Regression-Test: Give Every Evolving Skill a Frozen Test Suite From Its Own Past Runs, and Old-Task Accuracy Holds 8.3–11.4 Points Higher at a 0.8–1.5-Point Cost",
+        "zh": "Self-Regression-Test：给每个会演化的 skill 配一套由它自己历史运行生成、并冻结的测试，旧任务准确率高 8.3–11.4 分，只付出 0.8–1.5 分代价"
+      },
+      "why": {
+        "en": "Skill-rewriting agents forget far less when each skill carries a frozen regression suite built from its own past runs and every edit must pass it, because aggregate guards like replay or change penalties cannot tell which specific behaviours a given edit breaks.",
+        "zh": "会改写 skill 的 agent，如果每个 skill 都带一套由自身历史运行生成、并且冻结的回归测试，每次修改都必须通过，遗忘就会少很多，因为 replay 或修改幅度惩罚这类整体性防护分辨不出某次修改具体弄坏了什么。"
+      },
+      "what": {
+        "en": "Self-evolving agents adapt by rewriting reusable skills, and any rewrite can silently break behaviours that older tasks still depend on.",
+        "zh": "自演化 agent 靠改写可复用的 skill 来适应新任务，而任何一次改写都可能悄悄弄坏旧任务还依赖的行为。"
+      },
+      "how": {
+        "en": "Claude Opus 4.7 turns a skill's successful and failed trajectories into typed outcome, trace and negative checks, and each edit proposed by EvoSkill, SkillRL, SkillOS or ALITA-G (GPT-5.1 policy, weights untouched) is committed, repaired for a few rounds, or rolled back; across 12 benchmark–operator cells on Lifelong AgentBench, SealQA and OfficeQA Pro, mean erosion falls from 13.9 to 5.0 points (SkillRL on Lifelong AgentBench 18.7 → 7.3) with about 14% overhead, it beats replay and change-penalty baselines, and at equal budget keeping one suite across versions beats regenerating tests by 1.6 erosion points. Caveat: it only protects behaviour its tests cover, and capture falls from 71% to 52% on five-skill bundles.",
+        "zh": "由 Claude Opus 4.7 把某个 skill 成功和失败的轨迹转成分类型的结果、过程和反向检查；EvoSkill、SkillRL、SkillOS 或 ALITA-G（策略为 GPT-5.1，权重不动）提出的每次修改随后被提交、有限轮修复或回滚；在 Lifelong AgentBench、SealQA、OfficeQA Pro 的 12 个基准-算子组合上，平均遗忘从 13.9 分降到 5.0 分（Lifelong AgentBench 上的 SkillRL 从 18.7 降到 7.3），开销约 14%，优于 replay 和修改幅度惩罚基线；同等预算下，跨版本沿用同一套测试比每次重新生成测试的遗忘再少 1.6 分。注意：只能保护测试覆盖到的行为，五个 skill 一起改时捕获率从 71% 降到 52%。"
+      },
+      "metric": {
+        "en": "Mean erosion 13.9 → 5.0 points across 12 cells",
+        "zh": "12 个组合平均遗忘 13.9 → 5.0 分"
+      },
+      "pills": [
+        {
+          "zh": "旧任务保留",
+          "en": "Retention",
+          "value": "+8.3–11.4 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "新任务代价",
+          "en": "Adaptation cost",
+          "value": "−0.8–1.5 pts",
+          "tone": "down"
+        },
+        {
+          "zh": "开销",
+          "en": "Overhead",
+          "value": "~14%",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.36802",
+      "authors": "Xinjian Yi, Rui Qian, Xutao Mao, Yingbo Zhou, … Yu Li, Yuhe Wu",
+      "handle": "@arkyyang",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.36802"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arkyyang"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arkyyang/status/2127415708913160540"
+        }
+      ]
+    },
+    {
+      "id": "ree-research-entrance-exam-agents",
+      "edition": "2026-11-30",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "REE: Given 12 Hours, Claude Opus 5.5 and GPT-6.1 Sol Beat Rerun Expert Methods on 86% and 81% of 100 Research Problems, Mostly by Tailoring Known Methods",
+        "zh": "REE：给 12 小时，Claude Opus 5.5 和 GPT-6.1 Sol 在 100 个研究问题中分别有 86% 和 81% 超过重跑的专家方法，主要靠改造和组合已有方法"
+      },
+      "why": {
+        "en": "Frontier agents given hours to iteratively improve a working solution already beat established expert methods on most real research problems, but they get there by tailoring and combining methods their field already has, and they remain far from each problem's ceiling.",
+        "zh": "前沿 agent 只要有几个小时迭代改进一个可运行的方案，就已能在大多数真实研究问题上超过成熟的专家方法，但靠的是改造和组合本领域已有的方法，离每个问题的上限还很远。"
+      },
+      "what": {
+        "en": "Most science benchmarks check answers against a known solution, so it is unclear whether agents can improve on established methods across fields when run as an iterative research loop.",
+        "zh": "大多数科学基准是拿答案对标准解，看不出 agent 以迭代研究循环的方式，能否在各个领域超越成熟方法。"
+      },
+      "how": {
+        "en": "Each of 100 expert-reviewed problems in 23 domains gives the agent a starter solution, development data and an offline checker for up to 12 hours, then scores the result on held-out data from 0 (starter) to 100 (upper bound) against an expert solution rerun with the same time and at least the same compute: Claude Opus 5.5 in Claude Code and GPT-6.1 Sol in Codex score 39.6 and 38.2 against the experts' 24.4 (margins +15.2 and +13.8, ahead by hour 2 on average), while GLM-5.3 and Grok 4.7 are only +4.2 and +0.9, and GPT-6.1 Sol uses about five times the tokens of Opus for a similar score. Caveat: one run per agent and task, each agent in a single harness.",
+        "zh": "100 个经专家审核、覆盖 23 个领域的问题，每个都给 agent 一个起始方案、开发数据和离线检查器，最长 12 小时，然后在留出数据上按 0（起始方案）到 100（上限）打分，并与在相同时间、不少于相同算力下重跑的专家方案比较：Claude Code 里的 Claude Opus 5.5 和 Codex 里的 GPT-6.1 Sol 分别得 39.6 和 38.2，专家为 24.4（领先 15.2 和 13.8 分，平均第 2 小时就已超过）；GLM-5.3 和 Grok 4.7 只领先 4.2 和 0.9；GPT-6.1 Sol 用的 token 约为 Opus 的五倍，分数却相近。注意：每个 agent 每个任务只跑一次，每个 agent 只用一种 harness。"
+      },
+      "metric": {
+        "en": "Win rate vs experts: 86% (Opus 5.5), 81% (GPT-6.1 Sol)",
+        "zh": "对专家胜率：86%（Opus 5.5）、81%（GPT-6.1 Sol）"
+      },
+      "pills": [
+        {
+          "zh": "Opus 5.5 胜率",
+          "en": "Opus 5.5 wins",
+          "value": "86%",
+          "tone": "up"
+        },
+        {
+          "zh": "平均分对专家",
+          "en": "Score vs expert",
+          "value": "39.6 vs 24.4",
+          "tone": "up"
+        },
+        {
+          "zh": "离上限",
+          "en": "Ceiling",
+          "value": "100",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.34646",
+      "authors": "Zeqi Zhou, Minghao Liu, Jiarui Liu, … Zhijing Jin, Mona Diab, Weihao Xuan (TokenWave AI, UTokyo, CMU, et al.)",
+      "handle": "@TokenWaveai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.34646"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/TokenWave-AI/REE"
+        },
+        {
+          "zh": "数据",
+          "en": "Dataset",
+          "url": "https://huggingface.co/datasets/Tokenwave-AI/REE"
+        },
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://tokenwave-ai.github.io/REE/"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/TokenWaveai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/TokenWaveai/status/2127425131446419766"
+        },
+        {
+          "zh": "X 评论",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2127429725228241114"
+        }
+      ]
+    },
     {
       "id": "x-harness-google-robot-policy-harness",
       "edition": "2026-11-29",
