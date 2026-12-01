@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-01",
+      "date": "2026-12-01",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-01",
+        "en": "01 Dec 2026"
+      }
+    },
+    {
       "id": "2026-11-30",
       "date": "2026-11-30",
       "slot": "",
@@ -415,6 +424,399 @@
     }
   ],
   "items": [
+    {
+      "id": "reinforcement-building-self-improving-security-harness",
+      "edition": "2026-12-01",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Reinforcement Building (NIST): An Optimizer That Reads Failed Traces and Rewrites a Repair Agent's Tools and Instructions Lifts Gemma-4-31B From 45.5% to 77.7% on SEC-bench, Matching RLVR With 7.4× Fewer Episodes",
+        "zh": "Reinforcement Building（NIST）：让优化器读失败轨迹、改写漏洞修复 agent 的工具和指令，Gemma-4-31B 在 SEC-bench 上从 45.5% 升到 77.7%，达到同样成绩所需训练回合比 RLVR 少 7.4 倍"
+      },
+      "why": {
+        "en": "Automatically rebuilding a vulnerability-repair harness for each model beats both experience and skill add-ons and weight training, because an optimizer that reads whole failed traces can name the exact breakdown (command loops, unreliable edits, giving up early) and fix it with a tool or a guard, while a binary RL reward carries almost no signal when the model rarely succeeds.",
+        "zh": "为每个模型自动重建漏洞修复 harness，比往上下文里加经验或技能、也比训练权重更有效，因为读完整条失败轨迹的优化器能指出具体卡在哪里（命令死循环、编辑不可靠、过早放弃），再用一个工具或守卫去修，而模型很少成功时，二元 RL 奖励几乎没有信号。"
+      },
+      "what": {
+        "en": "Hand-built multi-agent repair harnesses are tuned to one model and can stop helping or even hurt when the model changes, while RLVR needs open weights, GPU training and a reward that is almost always zero for weak models.",
+        "zh": "手工搭的多 agent 修复 harness 是为某一个模型调的，换模型后增益可能消失甚至变负，而 RLVR 需要开放权重和 GPU 训练，对弱模型来说奖励几乎总是零。"
+      },
+      "how": {
+        "en": "Each round the target model runs the current harness twice on 24 unseen ARVO vulnerabilities graded by an execution oracle, an optimizer (Claude Opus 5.5) contrasts failed and successful traces and proposes up to six edits to instructions, tools, sub-agents, delegation and memory, and a two-stage statistical gate on 40 SEC-bench tasks kept apart from evaluation accepts an edit only if it strictly helps (17 of 22 rounds were rejected): on held-out benchmarks Gemma-4-31B goes from 45.5% to 77.7% on SEC-bench (ContraFix 64.3%, RLVR 57.5%), 34.1% to 53.7% on CyberGym-E2E and 5.3% to 18.5% on PatchBench, Gemma-4-E4B goes from 4.8% to 40.8% where RLVR gained nothing, and RB hits 77.7% after 190 episodes against 1,408 for RLVR, with about $22 of optimizer calls. Caveat: a model gains only 6.5 points when it optimizes its own harness, built harnesses transfer poorly (one cut GPT-OSS-120B by 12.2 points), and the anonymous code artifact link was not reachable.",
+        "zh": "每一轮，目标模型用当前 harness 在 24 个未用过的 ARVO 漏洞上各跑两次，由执行 oracle 判分；优化器（Claude Opus 5.5）对比失败和成功轨迹，对指令、工具、子 agent、委派关系和记忆提出最多六处修改；再由一个两阶段统计闸门在 40 个与评测集分开的 SEC-bench 任务上检验，只有严格变好才接受（22 轮中 17 轮被拒）：在留出基准上，Gemma-4-31B 的 SEC-bench 从 45.5% 升到 77.7%（ContraFix 64.3%，RLVR 57.5%），CyberGym-E2E 从 34.1% 升到 53.7%，PatchBench 从 5.3% 升到 18.5%；Gemma-4-E4B 从 4.8% 升到 40.8%，而 RLVR 毫无提升；RB 用 190 个训练回合就到 77.7%，RLVR 要 1,408 个，优化器调用约 22 美元。注意：模型优化自己的 harness 只涨 6.5 分，造出的 harness 跨模型迁移差（有一个让 GPT-OSS-120B 掉了 12.2 分），匿名代码链接目前打不开。"
+      },
+      "metric": {
+        "en": "SEC-bench (Gemma-4-31B): 45.5% → 77.7% (ContraFix 64.3%)",
+        "zh": "SEC-bench（Gemma-4-31B）：45.5% → 77.7%（ContraFix 64.3%）"
+      },
+      "pills": [
+        {
+          "zh": "SEC-bench 31B",
+          "en": "SEC-bench 31B",
+          "value": "+32.2 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "Gemma-4-E4B",
+          "en": "Gemma-4-E4B",
+          "value": "4.8% → 40.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "对 RLVR 回合数",
+          "en": "Episodes vs RLVR",
+          "value": "7.4× fewer",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2611.36559",
+      "authors": "Amine Lbath, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini (NIST, Université Grenoble Alpes / CNRS)",
+      "handle": "@FSFG",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.36559"
+        },
+        {
+          "zh": "代码（匿名）",
+          "en": "Code (anonymous)",
+          "url": "https://anonymous.4open.science/r/IEEE_SP_27_reinforcement_building_artifact-FC18/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/FSFG"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/FSFG/status/2127595565508616630"
+        },
+        {
+          "zh": "X 转发",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2127494495067422788"
+        }
+      ]
+    },
+    {
+      "id": "reapo-react-agents-prompt-optimization-uipath",
+      "edition": "2026-12-01",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "UiPath's ReAPO: A Plain ReAct Agent That Runs, Inspects and Edits Prompts Matches or Beats GEPA on Six Benchmarks With 2.5–7.8× Fewer Rollouts and About a Quarter of the Cost",
+        "zh": "UiPath 的 ReAPO：一个普通的 ReAct agent 自己跑评测、看错例、改提示词，在六个基准上追平或超过 GEPA，rollout 少 2.5–7.8 倍，成本约为四分之一"
+      },
+      "why": {
+        "en": "For prompt optimization a single ReAct agent that evaluates the system, reads failing examples and traces, and edits one prompt lineage already matches evolutionary optimizers like GEPA at a fraction of the rollouts, but on unfamiliar enterprise workflows the per-example diagnostics are what carry it, and a greedy lineage cannot recover from an early bad edit.",
+        "zh": "做提示词优化，一个会跑评测、读错例和轨迹、沿单条提示词谱系修改的 ReAct agent，就能用少得多的 rollout 追平 GEPA 这类进化式优化器；但在陌生的企业工作流上，起作用的是逐例诊断，而且单一谱系一旦早期改错就救不回来。"
+      },
+      "what": {
+        "en": "Recent prompt optimizers such as GEPA and MIPROv2 rely on evolutionary search, Pareto fronts and large rollout budgets, and single-run results on small benchmarks make it hard to tell whether that complexity pays off.",
+        "zh": "GEPA、MIPROv2 等近期提示词优化器依赖进化搜索、Pareto 前沿和大量 rollout，而小基准上只跑一次的结果很难说明这些复杂设计是否值得。"
+      },
+      "how": {
+        "en": "ReAPO gives one optimizer agent about 20 MCP tools to run the target system on the train split, read per-datapoint scores and failure traces, attribute errors and rewrite prompts for five rounds, keeping the best-on-train prompt set: with GPT-5 optimizing for GPT-4.1 Mini it scores 59.1 on HoVer and 54.0 on AIME against GEPA's 54.6 and 44.7 (five runs with 95% CIs, other benchmarks overlapping), spends $17.4 against $64.5 and 5.3 against 20.5 hours, and on five enterprise agent tasks beats GEPA on three (Meeting Management 85.9 against 70.0, Product Questions 92.6 against 73.3) but loses Claim History (80.2 against 90.3) because an early edit that broke answer submission was inherited by every later round. Ablations show a frontier optimizer barely needs the diagnostic tools on public benchmarks, likely because it already knows them, yet loses up to 35 points without them on proprietary workflows.",
+        "zh": "ReAPO 给一个优化器 agent 约 20 个 MCP 工具，让它在训练集上运行目标系统、读逐条得分和失败轨迹、归因错误并改写提示词，共五轮，保留训练集上最好的一版：用 GPT-5 为 GPT-4.1 Mini 优化时，HoVer 59.1、AIME 54.0，GEPA 为 54.6 和 44.7（五次运行、95% 置信区间，其余基准区间重叠）；花费 17.4 美元对 64.5 美元、5.3 小时对 20.5 小时；在五个企业 agent 任务上有三个胜过 GEPA（会议管理 85.9 对 70.0，产品问答 92.6 对 73.3），但理赔历史输了（80.2 对 90.3），原因是早期一次弄坏答案提交的修改被之后每一轮继承。消融显示，前沿优化器在公开基准上几乎不需要诊断工具（很可能本来就熟悉这些题），但在专有工作流上去掉这些工具最多掉 35 分。"
+      },
+      "metric": {
+        "en": "Optimization cost: $17.4 vs $64.5 (GEPA), similar test scores",
+        "zh": "优化成本：17.4 美元 vs 64.5 美元（GEPA），测试分数相近"
+      },
+      "pills": [
+        {
+          "zh": "rollout",
+          "en": "Rollouts",
+          "value": "2.5–7.8× fewer",
+          "tone": "up"
+        },
+        {
+          "zh": "API 成本",
+          "en": "API cost",
+          "value": "$17.4 vs $64.5",
+          "tone": "up"
+        },
+        {
+          "zh": "企业任务胜场",
+          "en": "Enterprise wins",
+          "value": "3 of 4",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.36061",
+      "authors": "Andrei Dumitrescu, Andrei C. Rusu, Adrian Catalin Badea, Bai Li, Cosmin Maria, Ion Anghelina, Tomasz Lukasz Religa, Dragos H. Bobolea (UiPath)",
+      "handle": "@rohanpaul_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.36061"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/UiPath/agents-gym-core"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/rohanpaul_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/rohanpaul_ai/status/2127523387790803287"
+        },
+        {
+          "zh": "X 中文解读",
+          "en": "X Post",
+          "url": "https://x.com/realfxw/status/2127777232969990315"
+        }
+      ]
+    },
+    {
+      "id": "evomoskill-mixture-of-skills-evolution",
+      "edition": "2026-12-01",
+      "tags": [
+        "memory-skills",
+        "harness-search"
+      ],
+      "title": {
+        "en": "EvoMoSkill (Zhejiang University): Evolving a Routed Library of Shared and Expert Skills With Gated Updates Beats the Best Skill Optimizer by 4.0–6.8 Points Across Five Agents",
+        "zh": "EvoMoSkill（浙江大学）：演化一个带路由的“共享技能 + 专家技能”库并严格把关每次更新，在五个 agent 上比最强技能优化基线高 4.0–6.8 分"
+      },
+      "why": {
+        "en": "Self-improving skill files work better as a routed library than as one ever-growing document, because an edit that fixes one task family stops breaking the others when it only reaches tasks routed to that expert, provided every update must survive repeated paired runs and a regression bound.",
+        "zh": "自我改进的技能文件做成带路由的技能库，比一份越改越长的单一文档更好，因为修好某类任务的改动只作用于路由到该专家的任务，就不会弄坏其他任务，前提是每次更新都要通过重复配对运行和回退上限的检验。"
+      },
+      "what": {
+        "en": "Skill-optimization methods treat one skill document as trainable text shared by every task, so a fix for one group of tasks can quietly degrade others.",
+        "zh": "现有技能优化方法把一份技能文档当成所有任务共享的可训练文本，修好一类任务的改动可能悄悄拖累其他任务。"
+      },
+      "how": {
+        "en": "CreAGD attributes each failure to the shared skill, an expert skill or the router, has GPT-5.6-Sol draft five candidate edits per target, compares them with the current library on the tasks they would serve over repeated runs, and accepts them only after history calibration, a regression bound and a validation gate: across ALFWorld, ScienceWorld, SearchQA, SpreadsheetBench and SkillLearnBench with five frozen students it lifts averages by 14.9–23.8 points over no skill (Claude Opus 4.6 from 62.1 to 77.0, DeepSeek-V4-Flash from 52.5 to 72.6) and leads SkillOpt, EvoSkill, Trace2Skill and SKILL-KD in 23 of 25 benchmark–student pairs. Ablations show each part matters: a single skill loses up to 10.7 points, random routing up to 16.4 and dropping the regression bound 6.4 on average, while a one-shot LLM-written skill made results worse in 11 of 25 cases.",
+        "zh": "CreAGD 把每次失败归因到共享技能、某个专家技能或路由器，让 GPT-5.6-Sol 为每个目标起草五个候选修改，在它们会服务的任务上与当前技能库做多次配对比较，并且只有通过历史校准、回退上限和验证集闸门才接受：在 ALFWorld、ScienceWorld、SearchQA、SpreadsheetBench、SkillLearnBench 上、五个冻结的执行模型下，平均分比不用技能高 14.9–23.8 分（Claude Opus 4.6 从 62.1 到 77.0，DeepSeek-V4-Flash 从 52.5 到 72.6），并在 25 个基准×模型组合中的 23 个领先 SkillOpt、EvoSkill、Trace2Skill 和 SKILL-KD。消融表明各部分都有用：只用单一技能最多掉 10.7 分，随机路由最多掉 16.4 分，去掉回退上限平均掉 6.4 分，而一次性由 LLM 写的技能在 25 个组合中有 11 个反而变差。"
+      },
+      "metric": {
+        "en": "Average over 5 benchmarks: +14.9–23.8 pts over no skill",
+        "zh": "五个基准平均：比不用技能高 14.9–23.8 分"
+      },
+      "pills": [
+        {
+          "zh": "对最强基线",
+          "en": "vs best baseline",
+          "value": "+4.0–6.8 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "Qwen3.5-4B ALFWorld",
+          "en": "Qwen3.5-4B ALFWorld",
+          "value": "32.1% → 88.1%",
+          "tone": "up"
+        },
+        {
+          "zh": "一次性技能变差",
+          "en": "One-shot skill hurt",
+          "value": "11 / 25",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.35621",
+      "authors": "Kehua Feng, Yuqi Tang, Qiang Zhang, Keyan Ding, Huajun Chen (Zhejiang University)",
+      "handle": "@HEI",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.35621"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/Irving-Feng/EvoMoSkill"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/HEI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/HEI/status/2127536386555191530"
+        }
+      ]
+    },
+    {
+      "id": "openjiuwen-computer-use-harness-huawei",
+      "edition": "2026-12-01",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Huawei openJiuwen: Three Harness Mechanisms Around an Unchanged Claude Opus 5 Reach 93.5% on OSWorld-Verified, 10.1 Points Above Anthropic's Own Agent for the Same Model",
+        "zh": "华为 openJiuwen：不改模型、只在 Claude Opus 5 外面加三套 harness 机制，OSWorld-Verified 达到 93.5%，比 Anthropic 自家同模型 agent 高 10.1 分"
+      },
+      "why": {
+        "en": "On long computer-use tasks the harness now decides much of the score, because pinning task facts and keeping the screenshot window small, probing the machine read-only before acting, and making every action report what it actually did let the same Claude Opus 5 beat Anthropic's own agent by 10.1 points with no training and no extra model calls.",
+        "zh": "在长程 computer-use 任务上，分数很大程度由 harness 决定，因为把任务事实固定在上下文里并限制截图数量、行动前先只读探查机器、让每个动作回报自己实际做了什么，就能让同一个 Claude Opus 5 比 Anthropic 自家 agent 高 10.1 分，而且不训练、不增加模型调用。"
+      },
+      "what": {
+        "en": "Long desktop tasks fail through context drift as screenshots crowd out the instruction, wrong beliefs about installed software and task feasibility, and small unobserved GUI errors that compound over dozens of steps.",
+        "zh": "长程桌面任务的失败来自三处：截图挤掉指令造成上下文漂移，对已装软件和任务可行性的错误认知，以及几十步里未被察觉、不断累积的小 GUI 错误。"
+      },
+      "how": {
+        "en": "State and Context Management pins the task briefing, keeps only the last three screenshots and tracks budget, unsaved edits and repeated failures; Probing Before Acting runs a read-only gate that loads skills, checks the named files and apps and may declare a task infeasible only with evidence; Verifying After Acting aims inputs at a native capture of the target window and returns an explicit success mark plus a fresh capture; together they reach 93.5% on 361 OSWorld-Verified tasks against 90.2% for the top leaderboard entry and 83.4% for Anthropic's Claude Opus 5 agent, solving every GIMP, Writer and OS task. Caveat: single runs with one model, and per-mechanism ablations on domain subsets cost 2 to 6 points each (context management 6.6 points on 93 multi-app tasks), so gaps of one or two tasks are within run-to-run noise.",
+        "zh": "State and Context Management 固定任务简报、只保留最近三张截图，并替模型记录剩余预算、未保存的修改和重复失败；Probing Before Acting 在第一步之前做一次只读检查，加载技能、核对任务提到的文件和应用，只有拿到证据才判定任务不可行；Verifying After Acting 在目标窗口的原生截图上定位输入，并返回明确的成功标记和一张新截图；三者合起来在 361 个 OSWorld-Verified 任务上达到 93.5%，排行榜第一为 90.2%，Anthropic 的 Claude Opus 5 agent 为 83.4%，GIMP、Writer 和 OS 全部做对。注意：只有单次运行、只测了一个模型，各机制的消融只在部分领域上做，每项只差 2 到 6 分（上下文管理在 93 个多应用任务上差 6.6 分），一两个任务的差距在运行波动之内。"
+      },
+      "metric": {
+        "en": "OSWorld-Verified: 93.5% (Anthropic's Opus 5 agent 83.4%)",
+        "zh": "OSWorld-Verified：93.5%（Anthropic 的 Opus 5 agent 为 83.4%）"
+      },
+      "pills": [
+        {
+          "zh": "同模型对 Anthropic",
+          "en": "vs Anthropic, same model",
+          "value": "+10.1 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "对榜首",
+          "en": "vs top entry",
+          "value": "+3.3 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "去掉上下文管理",
+          "en": "w/o context mgmt",
+          "value": "−6.6 pts",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.36988",
+      "authors": "openJiuwen Team: Tao Yu, Xinyu Zhang, Kwangyang Chia, Zhiwen Huang, … (Huawei Technologies)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.36988"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/openJiuwen-ai/computer-use"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2127668805098782791"
+        },
+        {
+          "zh": "X 转发",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2127500656239923400"
+        }
+      ]
+    },
+    {
+      "id": "insightpro-condensed-domain-knowledge-ideation",
+      "edition": "2026-12-01",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Einsia's InsightPro: Condensing 256K AI Papers Into 53K Insights and 52K Open Problems Lets Ideation Agents Beat Nine AI-Scientist Baselines and Nearly Double Rediscovery of Later Papers' Key Mechanisms",
+        "zh": "Einsia 的 InsightPro：把 25.6 万篇 AI 论文压缩成 5.3 万条洞见和 5.2 万个开放问题，让构思 agent 胜过九个 AI 科学家基线，复现后来论文核心机制的命中率接近翻倍"
+      },
+      "why": {
+        "en": "Research-ideation agents propose more important and more novel ideas when their context holds a whole field condensed into cross-paper insights and open problems rather than a handful of retrieved papers, though the evidence is still LLM-judge scores rather than ideas that were actually run.",
+        "zh": "当上下文里放的是整个领域浓缩成的跨论文洞见和开放问题，而不是临时检索的几篇论文时，构思 agent 提出的想法更重要、更新颖，不过证据仍是 LLM 评审打分，这些想法并没有真正去做实验。"
+      },
+      "what": {
+        "en": "AI-scientist systems decide what to research from a few dozen papers retrieved on the fly, which fills limited context with repeated background and hides the mechanisms, conditions and open problems a field has accumulated.",
+        "zh": "AI 科学家系统靠临时检索的几十篇论文决定研究什么，有限的上下文被重复的背景占满，领域积累下来的机制、适用条件和开放问题反而看不到。"
+      },
+      "how": {
+        "en": "InsightPro digests 256,227 AI papers in publication order into 856 domains of source-linked insights (what works, when it holds, where it breaks) and problems, about 116K tokens per domain or roughly 137× compression, and guides agents through problem, insight and mechanism steps to an Idea Card: across 38 domains and five generators its multi-agent workflow leads nine baselines including AI Scientist v3, DeepScientist and ResearchAgent on contribution, importance and novelty under two judges, beats raw-paper RAG on literature novelty 51.5 to 43.4, and, given only literature from before a target's submission, recovers the key mechanism of 21% / 11% of 69 later papers against 11% / 6% for the best baseline. Caveat: ideas were scored by GPT-6 Astra and Claude Opus 5.5 judges, with Astra correlating 0.59 with three human experts on 72 blinded ideas against 0.57 between the experts, and none were executed.",
+        "zh": "InsightPro 按发表顺序消化 256,227 篇 AI 论文，整理成 856 个领域、每条都链接来源论文的洞见（什么有效、何时成立、何处失效）和问题，每个领域约 11.6 万 token、压缩约 137 倍，并引导 agent 按“问题—洞见—机制”的步骤产出 Idea Card：在 38 个领域、五个生成模型上，其多 agent 流程在贡献、重要性和新颖性上领先 AI Scientist v3、DeepScientist、ResearchAgent 等九个基线（两位评审一致），文献新颖性 51.5 对原始论文 RAG 的 43.4；只给目标论文投稿前的文献时，能在 69 篇后来论文中复现 21% / 11% 的核心机制，最强基线为 11% / 6%。注意：打分来自 GPT-6 Astra 和 Claude Opus 5.5 两个评审，Astra 在 72 个盲评想法上与三位人类专家的相关为 0.59，专家之间为 0.57，所有想法都没有实际执行。"
+      },
+      "metric": {
+        "en": "Mechanism rediscovery: 21% vs 11% (best baseline, Astra judge)",
+        "zh": "核心机制复现：21% vs 11%（最强基线，Astra 评审）"
+      },
+      "pills": [
+        {
+          "zh": "压缩比",
+          "en": "Compression",
+          "value": "~137×",
+          "tone": "flat"
+        },
+        {
+          "zh": "文献新颖性对 RAG",
+          "en": "Lit. novelty vs RAG",
+          "value": "51.5 vs 43.4",
+          "tone": "up"
+        },
+        {
+          "zh": "机制命中",
+          "en": "Mechanism hit",
+          "value": "21% vs 11%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2611.40962",
+      "authors": "Hanzuo Liu, Kaicheng Yang, Junfeng Tian, … Huan-ang Gao (Navers Lab, Einsia.AI, Tsinghua University)",
+      "handle": "@EinsiaAI",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.40962"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/Einsia/InsightPro"
+        },
+        {
+          "zh": "数据集",
+          "en": "Dataset",
+          "url": "https://huggingface.co/datasets/Einsia/InsightPro"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project",
+          "url": "https://lab.einsia.ai/insightpro"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/EinsiaAI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/EinsiaAI/status/2127772206809952499"
+        },
+        {
+          "zh": "X 线程",
+          "en": "X Post",
+          "url": "https://x.com/EinsiaAI/status/2127772210702291208"
+        }
+      ]
+    },
     {
       "id": "transharness-transferable-harness-evolution",
       "edition": "2026-11-30",
