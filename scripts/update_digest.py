@@ -2,8 +2,8 @@
 """Build and extend the Yanhua daily digest.
 
 Source of truth: data/digests.json
-Regenerates:     data/digests.js, feed.xml, feed.json
-                 and the ?v= cache token on local assets in index.html
+Regenerates:     data/digests.js, feed.xml, feed.json, bilingual research/
+                 pages, sitemap.xml, and the ?v= cache token on local assets in index.html
 
 Usage
 -----
@@ -59,6 +59,8 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
+
+from build_research import write_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "digests.json"
@@ -399,6 +401,7 @@ def build() -> int:
     if found:
         print("\n".join(found), file=sys.stderr)
         return 1
+    write_research(doc)
     write_js(doc)
     write_feeds(doc)
     print(f"built {len(doc['items'])} cards, {len(doc['editions'])} editions")

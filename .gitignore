@@ -4,3 +4,6 @@
 node_modules
 credentials*.json
 *_credentials.json
+__pycache__/
+/research/
+/sitemap.xml

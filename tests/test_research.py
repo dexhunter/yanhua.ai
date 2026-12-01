@@ -1,0 +1,186 @@
+"""Regression tests for static research generation and digest integration."""
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_research
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+
+class StaticResearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        dataset = json.loads((ROOT / "data/digests.json").read_text(encoding="utf-8"))
+        cls.item = dataset["items"][0]
+        cls.edition = next(e for e in dataset["editions"] if e["id"] == cls.item["edition"])
+        cls.doc = {"editions": [cls.edition], "items": [cls.item]}
+
+    def test_escape_safe_sources_and_bilingual_metadata(self):
+        item = copy.deepcopy(self.item)
+        item["title"]["en"] = '<script>alert("x")</script> & title'
+        item["why"]["en"] = 'A & B < C'
+        item["links"] = [{"url": "javascript:alert(1)", "en": "bad"}, {"url": 'https://example.org/?a=1&b=2', "en": '<Original>'}]
+        item.pop("arxiv", None)
+        item.pop("repo", None)
+        output = build_research.article(item, self.edition, "en")
+        doc = Links()
+        doc.feed(output)
+        self.assertNotIn('<script>', output)
+        self.assertIn('&lt;script&gt;', output)
+        self.assertIn('A &amp; B &lt; C', output)
+        self.assertNotIn('javascript:', output)
+        hrefs = [attrs.get("href") for tag, attrs in doc.tags if tag == "a"]
+        self.assertIn('https://example.org/?a=1&b=2', hrefs)
+        rel = [attrs for tag, attrs in doc.tags if tag == "link"]
+        self.assertIn({'rel': 'alternate', 'hreflang': 'zh', 'href': f'https://yanhua.ai/research/{item["id"]}/zh.html'}, rel)
+        self.assertIn({'rel': 'canonical', 'href': f'https://yanhua.ai/research/{item["id"]}/en.html'}, rel)
+        zh = build_research.article(item, self.edition, "zh")
+        self.assertIn(f'hreflang="en" href="https://yanhua.ai/research/{item["id"]}/en.html"', zh)
+        self.assertNotIn('javascript:', zh)
+
+    def test_inline_mentions_and_attribution(self):
+        rendered = build_research.inline_text('Text [@ashfold](https://x.com/ashfold?a=1&b=2) <script>')
+        self.assertEqual(rendered, 'Text <a href="https://x.com/ashfold?a=1&amp;b=2" rel="noopener noreferrer">@ashfold</a> &lt;script&gt;')
+        for destination in ('javascript:alert', '//example.com/x', 'https://user:pass@example.com/', 'https://example.com/\\evil', 'https://example.com/"onmouseover="x'):
+            rendered = build_research.inline_text(f'[@alice]({destination})')
+            self.assertEqual(rendered, '@alice', destination)
+        self.assertEqual(build_research.inline_text('PR@1 user@example.com [@bad-name](https://x.com/x)'), 'PR@1 user@example.com [@bad-name](https://x.com/x)')
+        item = copy.deepcopy(self.item)
+        item['authors'] = 'Alice & Bob'
+        en = build_research.article(item, self.edition, 'en')
+        zh = build_research.article(item, self.edition, 'zh')
+        self.assertIn('Summary by Yanhua Daily', en)
+        self.assertIn('Source authors: Alice &amp; Bob', en)
+        self.assertIn('演化日报摘要', zh)
+        self.assertIn('原文作者：Alice &amp; Bob', zh)
+
+    def test_all_embedded_mentions_render_in_their_fields(self):
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        editions = {edition['id']: edition for edition in dataset['editions']}
+        occurrences = 0
+        for item in dataset['items']:
+            for lang in ('zh', 'en'):
+                page = build_research.article(item, editions[item['edition']], lang)
+                for field in ('title', 'why', 'what', 'how', 'metric'):
+                    value = item[field][lang]
+                    for match in build_research.INLINE_MENTION.finditer(value):
+                        occurrences += 1
+                        url = build_research.safe_url(match.group(2))
+                        self.assertIsNotNone(url, (item['id'], lang, field))
+                        anchor = build_research.inline_text(match.group(0))
+                        self.assertIn(anchor, build_research.inline_text(value))
+                        self.assertIn(build_research.inline_text(value), page)
+        self.assertGreater(occurrences, 0)
+
+    def test_url_validation(self):
+        for url in ['javascript:alert(1)', '//example.com/path', 'https://example.com/a\n', 'https://user:secret@example.com/', 'https://example.com:bad']:
+            if url.endswith('\n'):
+                # Leading/trailing whitespace is normalized; embedded whitespace is forbidden.
+                url = 'https://example.com/a\nb'
+            self.assertIsNone(build_research.safe_url(url), url)
+        self.assertEqual(build_research.safe_url('https://example.org/?a=1&b=2'), 'https://example.org/?a=1&b=2')
+
+    def test_generation_stale_cleanup_and_unrelated_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            research = root / "research"
+            with patch.multiple(build_research, ROOT=root, RESEARCH=research, MANIFEST=research / '.generated-pages.json'):
+                build_research.write_research(self.doc)
+                old_page = research / self.item['id'] / 'en.html'
+                first = old_page.read_bytes()
+                sitemap = (root / 'sitemap.xml').read_bytes()
+                build_research.write_research(self.doc)
+                self.assertEqual(first, old_page.read_bytes())
+                self.assertEqual(sitemap, (root / 'sitemap.xml').read_bytes())
+                self.assertTrue((research / self.item['id'] / 'zh.html').is_file())
+                self.assertIn(f'/research/{self.item["id"]}/en.html', (research / 'index.html').read_text())
+                urls = {el.text for el in ElementTree.parse(root / 'sitemap.xml').iter() if el.tag.endswith('}loc')}
+                self.assertIn('https://yanhua.ai/research/' + self.item['id'] + '/en.html', urls)
+                extra = research / 'keep-me.txt'
+                extra.write_text('keep')
+                build_research.write_research({'editions': [self.edition], 'items': []})
+                self.assertFalse(old_page.exists())
+                self.assertEqual(extra.read_text(), 'keep')
+                self.assertFalse((root / 'robots.txt').exists())
+
+    def test_invalid_slug_and_untracked_overwrite_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            research = root / 'research'
+            with patch.multiple(build_research, ROOT=root, RESEARCH=research, MANIFEST=research / '.generated-pages.json'):
+                bad = copy.deepcopy(self.doc)
+                bad['items'][0]['id'] = '../escape'
+                with self.assertRaises(ValueError):
+                    build_research.write_research(bad)
+                research.mkdir()
+                (research / 'index.html').write_text('owned by someone else')
+                with self.assertRaises(ValueError):
+                    build_research.write_research(self.doc)
+                self.assertEqual((research / 'index.html').read_text(), 'owned by someone else')
+
+    def test_actual_dataset_languages_alternates_and_feeds(self):
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        index = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('href="/research/index.html"', index)
+        self.assertIn('python3 scripts/update_digest.py build', (ROOT / '.github/workflows/pages.yml').read_text())
+        for item in dataset['items']:
+            for lang in ('zh', 'en'):
+                page = ROOT / 'research' / item['id'] / f'{lang}.html'
+                html = page.read_text(encoding='utf-8')
+                doc = Links()
+                doc.feed(html)
+                lang_value = next(attrs['lang'] for tag, attrs in doc.tags if tag == 'html')
+                self.assertEqual(lang_value, 'zh-Hans' if lang == 'zh' else 'en')
+                links = [attrs for tag, attrs in doc.tags if tag == 'link']
+                for other in ('zh', 'en'):
+                    self.assertIn({'rel': 'alternate', 'hreflang': other, 'href': f'https://yanhua.ai/research/{item["id"]}/{other}.html'}, links)
+        urls = {f'https://yanhua.ai/#{item["id"]}' for item in dataset['items']}
+        feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
+        self.assertEqual({item['url'] for item in feed['items']}, urls)
+        rss = ElementTree.parse(ROOT / 'feed.xml')
+        self.assertEqual({node.text for node in rss.findall('./channel/item/link')}, urls)
+
+    def test_append_build_and_existing_feed_fragments(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            (root / 'scripts').mkdir()
+            for file in ['update_digest.py', 'build_research.py']:
+                (root / 'scripts' / file).write_bytes((ROOT / 'scripts' / file).read_bytes())
+            (root / 'index.html').write_text('<a href="/research/index.html">Archive</a>')
+            (root / 'data/digests.json').write_text(json.dumps(self.doc), encoding='utf-8')
+            script = root / 'scripts/update_digest.py'
+            subprocess.run([sys.executable, str(script), 'build'], check=True, capture_output=True, text=True)
+            new_item = copy.deepcopy(self.item)
+            new_item['id'] = 'test-new-id'
+            patch_path = root / 'incoming.json'
+            patch_path.write_text(json.dumps({'edition': self.edition, 'items': [new_item]}), encoding='utf-8')
+            subprocess.run([sys.executable, str(script), 'append', str(patch_path)], check=True, capture_output=True, text=True)
+            self.assertTrue((root / 'research/test-new-id/zh.html').is_file())
+            self.assertTrue((root / 'research/test-new-id/en.html').is_file())
+            feed = json.loads((root / 'feed.json').read_text())
+            urls = {item['url'] for item in feed['items']}
+            self.assertEqual(urls, {f'https://yanhua.ai/#{self.item["id"]}', 'https://yanhua.ai/#test-new-id'})
+            rss = ElementTree.parse(root / 'feed.xml')
+            self.assertEqual({node.text for node in rss.findall('./channel/item/link')}, urls)
+
+
+if __name__ == '__main__':
+    unittest.main()
