@@ -89,6 +89,30 @@ class StaticResearchTests(unittest.TestCase):
                         self.assertIn(build_research.inline_text(value), page)
         self.assertGreater(occurrences, 0)
 
+    def test_description_preview_tags_and_default_language(self):
+        item = copy.deepcopy(self.item)
+        item['why']['en'] = 'Gain by [@alice](https://x.com/alice) & "quoted" <b>'
+        doc = Links()
+        doc.feed(build_research.article(item, self.edition, 'en'))
+        meta = {attrs.get('name') or attrs.get('property'): attrs['content'] for tag, attrs in doc.tags if tag == 'meta' and 'content' in attrs}
+        self.assertEqual(meta['description'], 'Gain by @alice & "quoted" <b>')
+        self.assertEqual(meta['og:description'], meta['description'])
+        self.assertEqual(meta['og:title'], item['title']['en'])
+        self.assertEqual(meta['og:url'], f'https://yanhua.ai/research/{item["id"]}/en.html')
+        self.assertEqual(meta['og:type'], 'article')
+        self.assertEqual(meta['og:locale'], 'en_US')
+        links = [attrs for tag, attrs in doc.tags if tag == 'link']
+        self.assertIn({'rel': 'alternate', 'hreflang': 'x-default', 'href': f'https://yanhua.ai/research/{item["id"]}/zh.html'}, links)
+        archive = Links()
+        archive.feed(build_research.archive(self.doc))
+        self.assertIn(('meta', {'property': 'og:type', 'content': 'website'}), archive.tags)
+
+    def test_robots_points_to_sitemap(self):
+        self.assertIn('Sitemap: https://yanhua.ai/sitemap.xml', (ROOT / 'robots.txt').read_text().splitlines())
+        index = Links()
+        index.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
+        self.assertIn(('link', {'rel': 'canonical', 'href': 'https://yanhua.ai/'}), index.tags)
+
     def test_url_validation(self):
         for url in ['javascript:alert(1)', '//example.com/path', 'https://example.com/a\n', 'https://user:secret@example.com/', 'https://example.com:bad']:
             if url.endswith('\n'):
