@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-02",
+      "date": "2026-12-02",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-02",
+        "en": "02 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-01",
       "date": "2026-12-01",
       "slot": "",
@@ -424,6 +433,321 @@
     }
   ],
   "items": [
+    {
+      "id": "mash-multi-agent-harness-optimization-node-edge-graph",
+      "edition": "2026-12-02",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "MASH: Tracing Multi-Agent Failures to the Missing Information Behind Them and Repairing Agent, Handoff and Team Together Beats Meta-Harness and HarnessX on All Four Benchmarks",
+        "zh": "MASH：把多 agent 的失败追溯到“缺了哪条信息”，再同时修单个 agent、agent 之间的交接和整个团队，在四个基准上全部胜过 Meta-Harness 和 HarnessX"
+      },
+      "why": {
+        "en": "Harness optimization for multi-agent systems works better when the symptoms of one failure, seen at several agents, are traced back to the single piece of information a decision needed but never received, and fixed with coordinated rules for the agent, the handoff and the team at once, because diagnosing each symptom separately yields duplicate repairs and more candidates than anyone can afford to run.",
+        "zh": "给多 agent 系统做 harness 优化，更有效的做法是把在几个 agent 身上看到的同一个失败的症状，追溯到某个决策需要却没拿到的那条信息，再同时给单个 agent、交接环节和整个团队加上配套规则，因为逐个症状分别诊断会产生重复修补，候选多到根本跑不起。"
+      },
+      "what": {
+        "en": "Automatic harness optimizers tune one agent's harness and miss failures between agents and across the group, while naively extending them to every level causes duplicated diagnoses and an explosion of candidate fixes.",
+        "zh": "现有自动 harness 优化只调单个 agent，看不到 agent 之间和群体层面的失败；直接把它们推广到所有层级，又会带来重复诊断和候选修补数量爆炸。"
+      },
+      "how": {
+        "en": "An LLM records each failure as a structured tuple of what information a decision required versus received and merges symptoms that share one gap (diagnosis redundancy 38.6% → 22.7%), proposes one candidate per root cause with constraints at node, edge and graph level, and runs cheap-to-expensive filters (syntax and semantics, effectiveness, robustness) before full runs, adopting at most one candidate per round and freezing the harness before test: with Gemini 2.5 Flash-Lite in a centralized workflow it lifts Finance-Agent from 39.97 to 52.04, BrowseComp-Plus 20.00 → 29.33, Plancraft 53.00 → 60.89 and WorkBench 35.00 → 48.22, ahead of the best baseline (HarnessX or Meta-Harness) by 2.8–4.7 points over three runs (std about 1), while GEPA and ACE did not beat the unoptimized system. It also wins in all 16 benchmark–workflow settings and its frozen harness transfers to GPT-4o mini and Claude Haiku 4.5; caveat: a small backbone and margins of a few points over the strongest baselines.",
+        "zh": "由 LLM 把每次失败记成结构化元组：某个决策需要什么信息、实际收到什么，并把共用同一缺口的症状合并（诊断冗余从 38.6% 降到 22.7%）；每个根因生成一个候选，同时在 node、edge、graph 三级加约束，在完整运行前依次过语法语义、有效性、鲁棒性三道由便宜到昂贵的筛选，每轮最多采纳一个候选，测试前冻结 harness：用 Gemini 2.5 Flash-Lite、中心化工作流时，Finance-Agent 从 39.97 升到 52.04，BrowseComp-Plus 20.00 → 29.33，Plancraft 53.00 → 60.89，WorkBench 35.00 → 48.22，三次运行平均比最强基线（HarnessX 或 Meta-Harness）高 2.8–4.7 分（标准差约 1），而 GEPA 和 ACE 连未优化系统都没超过。它在 16 个基准×工作流组合中全部胜出，冻结的 harness 可直接迁移到 GPT-4o mini 和 Claude Haiku 4.5；注意：骨干模型较小，对最强基线的领先只有几分。"
+      },
+      "metric": {
+        "en": "Finance-Agent: 39.97 → 52.04 (best baseline 48.69)",
+        "zh": "Finance-Agent：39.97 → 52.04（最强基线 48.69）"
+      },
+      "pills": [
+        {
+          "zh": "对最强基线",
+          "en": "vs best baseline",
+          "value": "+2.8–4.7 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "WorkBench",
+          "en": "WorkBench",
+          "value": "35.0 → 48.2",
+          "tone": "up"
+        },
+        {
+          "zh": "诊断冗余",
+          "en": "Diagnosis redundancy",
+          "value": "38.6% → 22.7%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.38998",
+      "authors": "Xinyu Lin, Yufan Liu, Chen Xu, Denghong Luan, Yongqi Li, Fuli Feng, Wenjie Wang (NUS, USTC, CMU, PolyU)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.38998"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/GeniusNew/MASH_code_public"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2128118514728734845"
+        }
+      ]
+    },
+    {
+      "id": "computewise-salesforce-gpu-waste-research-agents",
+      "edition": "2026-12-02",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Salesforce's ComputeWise: AI Research Agents Waste GPUs Because They Don't Know Which Jobs the Answer Needs, and a Plan-Then-Dispatch Harness Removes About 90% of the Delay",
+        "zh": "Salesforce 的 ComputeWise：AI 研究 agent 浪费 GPU，是因为不知道答案需要哪些任务；“先写计划、再由代码派发”的 harness 消除了约 90% 的多余耗时"
+      },
+      "why": {
+        "en": "Research agents waste GPU time not mainly by leaving GPUs idle but by running jobs the answer never needed in a bad order, so telling them to keep GPUs busy or handing them a scheduler fails, while a harness in which the model first writes what each job is for and cheap checks gate expensive runs, and deterministic code dispatches the jobs and wakes the model only to judge results, removes most of the waste.",
+        "zh": "研究 agent 浪费 GPU，主要不是让卡闲着，而是按糟糕的顺序跑了答案根本不需要的任务，所以叫它“让每张卡都忙起来”或给它一个调度器都没用；而让模型先写清每个任务是干什么的、用便宜的检查卡住昂贵的运行，再由确定性代码派发任务、只在需要判断结果时唤醒模型，就能消除大部分浪费。"
+      },
+      "what": {
+        "en": "Research-agent benchmarks score the answer but not how well the agent used the GPUs it was given, even though tokens cost almost nothing next to GPU time.",
+        "zh": "研究 agent 的基准只看答案，不看 agent 是否用好了分到的 GPU，而 token 成本和 GPU 时间相比几乎可以忽略。"
+      },
+      "how": {
+        "en": "ComputeWise replays recorded GPU runs to the agent's code on a simulated GPU across nine research tasks (optimizer adoption, data filtering, KV-compression gates and more) and reads time to a supported answer over a careful comparison schedule: with no help the median reading is 1.44 and only 52% of GPU time goes to needed work (22% unneeded, 26% idle); in the harness the plan lists each job's role, a 3,634-line Python program runs longest-chain-first and corrects job lengths from logs, and helper agents judge results, so across 179 runs with Claude Haiku, Sonnet and Opus 5.5 in Claude Code it improves 25 of 26 model–task pairs and cuts summed excess from 23.3 to 2.5, while a Codex version removes 63% of GPT-6 Astra's excess and 48% of GPT-6.1 Sol's. The accompanying article says a typical run spent under $2 on tokens against about $90 of wasted GPU time and that Haiku with the harness beat Opus without it on seven of eight tasks; caveat: the harness was adjusted on the same nine tasks, GPUs are simulated, and most cells rest on two or three runs.",
+        "zh": "ComputeWise 在模拟 GPU 上把录制好的 GPU 运行回放给 agent 的代码，覆盖九个研究任务（选优化器、数据过滤、KV 压缩准入等），用“得到有证据支持的答案所需时间 ÷ 精心排布的对照调度时间”来读数：不加帮助时中位读数 1.44，只有 52% 的 GPU 时间用于必要任务（22% 不必要，26% 闲置）；harness 中模型的计划写明每个任务的角色，一个 3,634 行的 Python 程序按“最长依赖链优先”派发并根据日志修正任务时长，辅助 agent 负责判断结果；在 Claude Code 中用 Claude Haiku、Sonnet、Opus 5.5 跑了 179 次，26 个模型×任务组合改善了 25 个，累计超额从 23.3 降到 2.5；Codex 版本消除了 GPT-6 Astra 63%、GPT-6.1 Sol 48% 的超额。配套文章称一次典型运行 token 花费不到 2 美元，浪费的 GPU 时间约 90 美元，加 harness 的 Haiku 在 8 个任务中 7 个胜过不加的 Opus；注意：harness 是在同样九个任务上调的，GPU 为模拟，多数格子只有两三次运行。"
+      },
+      "metric": {
+        "en": "Summed excess over careful schedule: 23.3 → 2.5 (Claude, 25 of 26 pairs improved)",
+        "zh": "相对对照调度的累计超额：23.3 → 2.5（Claude，26 组中 25 组改善）"
+      },
+      "pills": [
+        {
+          "zh": "多余耗时",
+          "en": "Excess delay",
+          "value": "−~90%",
+          "tone": "up"
+        },
+        {
+          "zh": "必要 GPU 时间",
+          "en": "Needed GPU time",
+          "value": "52%",
+          "tone": "down"
+        },
+        {
+          "zh": "Codex 版",
+          "en": "Codex version",
+          "value": "−48–63%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2611.31027",
+      "authors": "Egor Pakhomov, Nina Pakhomova, Anurag Koul, Shafiq Joty, Erik Nijkamp (Salesforce AI Research, Datadog)",
+      "handle": "@SFResearch",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.31027"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/SalesforceAIResearch/computewise"
+        },
+        {
+          "zh": "数据集",
+          "en": "Dataset",
+          "url": "https://huggingface.co/datasets/Salesforce/computewise"
+        },
+        {
+          "zh": "文章",
+          "en": "Article",
+          "url": "https://x.com/i/article/2127832270337691648"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/SFResearch"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SFResearch/status/2127833109034885244"
+        }
+      ]
+    },
+    {
+      "id": "colombo-frontier-to-frontier-autoresearch-optimization",
+      "edition": "2026-12-02",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "Peking University's Colombo: An Autoresearch System That Works From a Living Map of Open Upper–Lower Bound Gaps and Lean-Checks Its Claims Reports Optimal or Near-Optimal Rates in Over 50 Optimization Settings",
+        "zh": "北京大学的 Colombo：一个围绕“上下界缺口地图”选题、并用 Lean 检查结论的自动科研系统，报告在 50 多个优化设定上得到最优或近最优速率"
+      },
+      "why": {
+        "en": "An autoresearch system can keep producing new mathematical results instead of stopping after one problem when it is anchored to an explicit map of where known upper and lower bounds still disagree, and every claim must survive independent review and Lean certification, because the map tells it what to work on next and the checks keep it from building on wrong proofs; the evidence so far is the team's own papers rather than outside review.",
+        "zh": "自动科研系统如果锚定一张明确的地图，标出已知上下界在哪里还对不上，并要求每个结论都通过独立审查和 Lean 认证，就能持续产出新的数学结果，而不是解完一题就停，因为地图告诉它下一步做什么，检查则防止它在错误证明上继续搭建；不过目前的证据还是团队自己的论文，并非外部评审。"
+      },
+      "what": {
+        "en": "AI-scientist systems usually solve a problem they are handed and stop, rather than finding, prioritizing and renewing the open questions of a whole field.",
+        "zh": "AI 科学家系统通常解完给定的问题就停，而不会在整个领域里发现、排序并不断更新开放问题。"
+      },
+      "how": {
+        "en": "Running on GPT-5.6 Sol, Colombo keeps a Complexity Atlas of oracle-complexity settings with their current upper and lower bounds, a Brain that turns unresolved gaps into research programmes, Cells that investigate subproblems, Adversarial Co-Ascent that pits algorithm design against hard-instance construction, Lean-based certification that checks both the proof and that the formal statement matches the claim, long-term memory and a Paper Composer: it reports 56 research works across six task classes, including what it calls the first matching exact-value lower bound for smooth convex zeroth-order optimization under deterministic bounded queries, a gap open since Protasov's 1996 upper bound. Caveat: the results are self-reported arXiv papers, and I did not check each one's Lean status.",
+        "zh": "Colombo 以 GPT-5.6 Sol 为底座，包含：记录各 oracle 复杂度设定当前上下界的 Complexity Atlas；把未解决缺口变成研究计划的 Brain；研究子问题的 Cells；让算法设计和困难实例构造相互较量的 Adversarial Co-Ascent；既检查证明、又检查形式化陈述与结论是否一致的 Lean 认证；长期记忆和论文撰写模块：报告了六类任务共 56 项研究成果，其中包括其所称的首个在确定性有界查询下、光滑凸零阶优化的精确函数值匹配下界，这个缺口自 Protasov 1996 年给出上界以来一直存在。注意：成果均为团队自报的 arXiv 论文，我没有逐一核对其 Lean 认证状态。"
+      },
+      "metric": {
+        "en": "56 research works; optimal or near-optimal rates in 50+ settings",
+        "zh": "56 项研究成果；50 多个设定达到最优或近最优速率"
+      },
+      "pills": [
+        {
+          "zh": "研究成果",
+          "en": "Research works",
+          "value": "56",
+          "tone": "up"
+        },
+        {
+          "zh": "任务类别",
+          "en": "Task classes",
+          "value": "6",
+          "tone": "flat"
+        },
+        {
+          "zh": "验证",
+          "en": "Verification",
+          "value": "Lean + review",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.23080",
+      "authors": "Haihan Zhang, Wendao Wu, Chenheng Zhang, Chunyuan Zheng, Yanyi Li, Cong Fang, Haoxuan Li, Zhouchen Lin (Peking University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.23080"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project",
+          "url": "https://colombo-frontier.github.io/"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/Colombo-frontier/Colombo_Code"
+        },
+        {
+          "zh": "Lean 仓库",
+          "en": "Lean repo",
+          "url": "https://github.com/Colombo-frontier/Colombo_Lean"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2128168859173634387"
+        }
+      ]
+    },
+    {
+      "id": "ellis-inkling2-mini-self-optimized-inference-engine",
+      "edition": "2026-12-02",
+      "tags": [
+        "harness-search",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "ELLIS: A 27B Desktop Model Builds Itself an Inference Engine 1.49× Faster Than llama.cpp in About 20 Hours by Keeping Every Version in a Search Tree",
+        "zh": "ELLIS：一个 27B 级桌面模型把每个版本都留在搜索树里，约 20 小时为自己造出比 llama.cpp 快 1.49 倍的推理引擎"
+      },
+      "why": {
+        "en": "A model small enough to run on a laptop can build a faster inference engine for its own specific workload when the optimization loop keeps every version in a tree and each new round chooses which node to branch from, because coding agents on systems work usually get stuck polishing one local optimum; this is a single-workload demo without ablations.",
+        "zh": "一个小到能在笔记本上跑的模型，也能为自己的特定工作负载造出更快的推理引擎，前提是优化循环把每个版本都留在树里、每轮自己选从哪个节点分叉，因为做系统优化的编码 agent 通常会困在一个局部最优里反复打磨；不过这只是单一工作负载的演示，没有消融实验。"
+      },
+      "what": {
+        "en": "Frontier models can already optimize their own inference engines to some degree; the question is whether a 27B-class local model can do it for a long-input, short-output, batch-one codebase Q&A workload.",
+        "zh": "前沿大模型已经能在一定程度上优化自己的推理引擎；问题是 27B 级本地模型能否为“长输入、短输出、batch 为 1 的代码库问答”工作负载做到这一点。"
+      },
+      "how": {
+        "en": "In ELLIS's loop, Inkling 2 Mini, using Claude Code as its harness, ran 30+ rounds on a MacBook Pro trying MLX-LM and llama․cpp, speculative decoding, quantization, kernel optimization and ported community kernels, while tree-structured version management let each fresh run see the search history and pick a starting node: the final engine was 1.49× faster than the latest llama․cpp branch on a hidden test set after about 20 hours, and every engine version is published one branch per session. Caveat: one workload and one baseline, no comparison against a linear loop, and the ELLIS repository was newly opened with little documentation when checked.",
+        "zh": "在 ELLIS 的循环中，Inkling 2 Mini 以 Claude Code 为 harness，在 MacBook Pro 上跑了 30 多轮，尝试了 MLX-LM 和 llama․cpp、speculative decoding、量化、kernel 优化以及移植社区 kernel；树状版本管理让每次新的运行都能看到搜索历史并自选起始节点：约 20 小时后，最终引擎在隐藏测试集上比最新 llama․cpp 分支快 1.49 倍，每个版本的引擎都按会话分支公开。注意：只有一个工作负载、一个基线，没有和线性循环对比，查看时 ELLIS 仓库刚公开、文档很少。"
+      },
+      "metric": {
+        "en": "Speed vs latest llama.cpp (hidden test): 1.49×",
+        "zh": "相对最新 llama.cpp（隐藏测试集）：1.49 倍"
+      },
+      "pills": [
+        {
+          "zh": "加速",
+          "en": "Speedup",
+          "value": "1.49×",
+          "tone": "up"
+        },
+        {
+          "zh": "耗时",
+          "en": "Wall time",
+          "value": "~20 h",
+          "tone": "flat"
+        },
+        {
+          "zh": "迭代轮数",
+          "en": "Rounds",
+          "value": "30+",
+          "tone": "flat"
+        }
+      ],
+      "authors": "ELLIS team (Wanqi Yang et al.)",
+      "handle": "@WanqiYang1",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://ellis-x.github.io/post-inkling2-engine.html"
+        },
+        {
+          "zh": "框架",
+          "en": "Framework",
+          "url": "https://github.com/ellis-x/ELLIS"
+        },
+        {
+          "zh": "引擎",
+          "en": "Engines",
+          "url": "https://github.com/ellis-x/Inkling2Mini-for-Inkling2Mini"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/WanqiYang1"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/WanqiYang1/status/2128106416619556997"
+        }
+      ]
+    },
     {
       "id": "reinforcement-building-self-improving-security-harness",
       "edition": "2026-12-01",
