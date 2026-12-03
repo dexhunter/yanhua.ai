@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-03",
+      "date": "2026-12-03",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-03",
+        "en": "03 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-02",
       "date": "2026-12-02",
       "slot": "",
@@ -433,6 +442,388 @@
     }
   ],
   "items": [
+    {
+      "id": "freehand-minimal-harness-bitter-lesson",
+      "edition": "2026-12-03",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Microsoft Research's Freehand: A Bash-Only Harness With a 200-Word Prompt Beats Codex, Claude Code and Gemini CLI in All 11 Frontier Settings at About Half the Cost",
+        "zh": "微软研究院的 Freehand：只有 bash、约 200 词提示词的 harness，在全部 11 个前沿模型设定上胜过 Codex、Claude Code 和 Gemini CLI，成本约减半"
+      },
+      "why": {
+        "en": "For frontier models, a harness that decides almost nothing (one bash tool, model-chosen timeouts and a context file the model edits itself) beats the vendors' own heavily engineered harnesses on both score and cost, because prescribed workflows, specialized tools and fixed compaction were built for weaker models and now override better task-specific choices; for lower-tier models the presets still win.",
+        "zh": "对前沿模型来说，一个几乎什么都不替模型决定的 harness（只有一个 bash 工具、超时由模型自定、上下文是模型可自行编辑的文件）在得分和成本上都胜过厂商自家精心设计的 harness，因为预设流程、专用工具和固定阈值压缩原本是为较弱模型设计的，现在反而压过了模型针对具体任务能做出的更好选择；对较低档模型，预设仍然更好。"
+      },
+      "what": {
+        "en": "Mainstream agent harnesses fix the prompt workflow, tool suite, timeouts and memory compaction before the model ever sees a task, and the question is whether those presets still help frontier models.",
+        "zh": "主流 agent harness 在模型看到任务之前就定死了提示流程、工具集、超时和记忆压缩方式，问题是这些预设对前沿模型是否仍有帮助。"
+      },
+      "how": {
+        "en": "Freehand keeps a roughly 200-word descriptive prompt, a single bash interface where the model sets each command's timeout and writes its own scripts, and a transcript file the model can prune, and across Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 and AutomationBench with GPT-6-astra, Claude Opus 5.5 and Gemini 4 Carbon it beats the first-party harness in all 11 settings by 5.1 points on average (63.2% vs 58.4% over the ten Astra/Opus settings, also ahead of Pi, OpenCode and DeepSeek Harness) at 49% lower cost per task. Ablations show re-adding Codex's prompt and tools costs 2.5 to 3.8 points at 53 to 68% higher cost, self-managed context mainly saves money, and on lower-tier models (GPT-6 Sol, Sonnet 5.5, DeepSeek V4.1 Flash) the first-party harnesses lead by 5.1 to 6.7 points.",
+        "zh": "Freehand 只保留约 200 词的描述性提示词、一个由模型自定每条命令超时并自己写脚本的 bash 接口，以及一个模型可以自行删减的 transcript 文件；在 Terminal-Bench 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1 和 AutomationBench 上，搭配 GPT-6-astra、Claude Opus 5.5 和 Gemini 4 Carbon，它在全部 11 个设定上都胜过第一方 harness，平均高 5.1 个百分点（Astra/Opus 十个设定平均 63.2% 对 58.4%，也领先 Pi、OpenCode 和 DeepSeek Harness），每任务成本低 49%。消融实验显示，加回 Codex 的提示词和工具会掉 2.5 到 3.8 个百分点、成本高 53% 到 68%，自管上下文主要是省钱；而在较低档模型（GPT-6 Sol、Sonnet 5.5、DeepSeek V4.1 Flash）上，第一方 harness 反而领先 5.1 到 6.7 个百分点。"
+      },
+      "metric": {
+        "en": "+5.1 pts vs first-party harnesses in 11/11 settings; −49% cost",
+        "zh": "11/11 个设定胜过第一方 harness，平均 +5.1 个百分点；成本 −49%"
+      },
+      "pills": [
+        {
+          "zh": "平均提升",
+          "en": "Avg gain",
+          "value": "+5.1 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "成本",
+          "en": "Cost",
+          "value": "−49%",
+          "tone": "up"
+        },
+        {
+          "zh": "设定",
+          "en": "Settings won",
+          "value": "11/11",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.02442",
+      "authors": "Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai Qiu, Bohan Zhuang, Jihua Zhu, Chong Luo (Microsoft Research, Xi'an Jiaotong University, Zhejiang University, Fudan University)",
+      "handle": "@mstockton",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.02442"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project",
+          "url": "https://microsoft.github.io/FreeHand/"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/microsoft/FreeHand"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/mstockton"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mstockton/status/2128540506749600225"
+        }
+      ]
+    },
+    {
+      "id": "agent-management-science-stanford-northeastern",
+      "edition": "2026-12-03",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Agent Management Science (Stanford × Northeastern): Organizing the Same GPT-6.1 Sol Agents Like a Research Team Lifts Hard ArXivMath From 35% to 78%, and Only 22% of Harness-Optimizer Wins Survive a Re-Run",
+        "zh": "Agent Management Science（斯坦福 × 东北大学）：把同样的 GPT-6.1 Sol agent 像研究团队一样组织，最难的 ArXivMath 题从 35% 升到 78%；而 harness 优化器的“胜出”改动只有 22% 经得起重跑"
+      },
+      "why": {
+        "en": "How agents are organized matters as much as which model they run: separating independent exploration from joint proving and independent judging escapes the idea basins that make agent swarms converge on the same wrong answer, while harness optimizers like GEPA and Meta-Harness mostly keep lucky noise rather than real improvements, because a single noisy evaluation cannot tell the two apart.",
+        "zh": "agent 怎么组织和用哪个模型同样重要：把独立探索、合作证明和独立评审分阶段进行，能跳出让 agent 群体收敛到同一个错误答案的“想法盆地”；而 GEPA、Meta-Harness 这类 harness 优化器保留下来的多半是运气带来的噪声而非真实改进，因为单次带噪评测分不清两者。"
+      },
+      "what": {
+        "en": "Multi-agent systems and agentic self-optimizers are designed mostly by trial and error, and the team asks whether decades of human management science (groupthink, contingency theory, superstitious learning) can give testable design principles.",
+        "zh": "多 agent 系统和 agent 自我优化器目前大多靠试错设计，团队想知道几十年的人类管理学研究（群体思维、权变理论、迷信式学习）能否给出可检验的设计原则。"
+      },
+      "how": {
+        "en": "Their prover runs explore-apart, prove-together, independent-judge and go-back phases, and on the 23 hardest September–October 2026 ArXivMath problems with GPT-6.1 Sol it solves 78% versus 35% for an independent swarm and 57% for the coupled prover alone; agents that read a peer's work every turn gave the same wrong answer 33% of the time versus 11% when independent, and of 150 edits that beat their parent across 43 GEPA, Meta-Harness and AdaEvolve runs on τ²-Bench only 22% stayed better by one standard error on re-evaluation (71% were noise). Caveat: this is a blog post with code and logs, the full paper is still forthcoming, and the math result rests on 23 problems.",
+        "zh": "他们的证明系统分为“分头探索、合作证明、独立评审、回退”几个阶段，在 2026 年 9–10 月最难的 23 道 ArXivMath 题上用 GPT-6.1 Sol 解出 78%，独立 agent 群体只有 35%，只用合作证明为 57%；每轮都读同伴工作的 agent 有 33% 的概率给出同一个错误答案，各自独立时只有 11%；在 τ²-Bench 上 43 次 GEPA、Meta-Harness 和 AdaEvolve 优化中，150 个一度胜过父版本的改动，重新评测后只有 22% 仍高出一个标准误（71% 只是噪声）。注意：目前是附代码和日志的博客，完整论文尚未发布，数学结果只基于 23 道题。"
+      },
+      "metric": {
+        "en": "Hard ArXivMath: 35% → 78%; only 22% of optimizer wins replicate",
+        "zh": "最难 ArXivMath：35% → 78%；优化器胜出改动仅 22% 可复现"
+      },
+      "pills": [
+        {
+          "zh": "求解率",
+          "en": "Solve rate",
+          "value": "35%→78%",
+          "tone": "up"
+        },
+        {
+          "zh": "可复现改动",
+          "en": "Real wins",
+          "value": "22%",
+          "tone": "down"
+        },
+        {
+          "zh": "同错率",
+          "en": "Same wrong answer",
+          "value": "11%→33%",
+          "tone": "down"
+        }
+      ],
+      "authors": "Barrett Lattimer, Derek Chong, Ananjan Nandi, Xu Li, Dilara Soylu, Simon Yu, Jiuding Sun, Christopher D. Manning, Arvind Karunakaran, Weiyan Shi (Northeastern University, Stanford University)",
+      "handle": "@shi_weiyan",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://agent-sciences.org/blog/ams"
+        },
+        {
+          "zh": "结果与日志",
+          "en": "Results repo",
+          "url": "https://github.com/agent-sciences/agent-management-science-results"
+        },
+        {
+          "zh": "系统代码",
+          "en": "Systems",
+          "url": "https://github.com/agent-sciences/systems"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/shi_weiyan"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/shi_weiyan/status/2128217977581355515"
+        },
+        {
+          "zh": "评论",
+          "en": "Commentary",
+          "url": "https://x.com/furukama/status/2128462653660000494"
+        }
+      ]
+    },
+    {
+      "id": "evalopt-evolving-evaluators-human-feedback",
+      "edition": "2026-12-03",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Microsoft's EvalOpt: Evolving an LLM Judge's Prompts, Tools and Scoring Rules From Human Preferences Beats GEPA and Meta-Harness in All 19 Domains",
+        "zh": "微软的 EvalOpt：根据人类偏好进化 LLM 评审的提示词、工具和打分规则，在全部 19 个领域胜过 GEPA 和 Meta-Harness"
+      },
+      "why": {
+        "en": "An evaluator harness can be evolved toward human judgment with little feedback when humans are only asked about pairs where the automatic judges disagree and the optimizer sticks with one diagnosed fix direction instead of jumping after every failed edit, because easy pairs waste labels and premature switching throws away the diagnosis of why an edit did not work.",
+        "zh": "只要只拿自动评审意见相左的样本对去问人，并让优化器沿着一个已诊断的修正方向坚持下去、而不是每次改动失败就换方向，评审 harness 就能用很少的反馈逼近人类判断，因为简单样本对浪费标注，过早换方向则丢掉了“这次改动为何没生效”的诊断。"
+      },
+      "what": {
+        "en": "Proxy metrics and LLM judges for open-ended outputs such as slides, summaries and research ideas often disagree with people, and humans can pick the better of two outputs but cannot write that judgment down as a procedure.",
+        "zh": "幻灯片、摘要、研究想法这类开放式输出，代理指标和 LLM 评审常与人的判断不一致，人能从两个输出中挑出更好的，却难以把这种判断写成评分流程。"
+      },
+      "how": {
+        "en": "With GPT-5.6 Sol frozen, an evolution agent rewrites the evaluator's prompts, tool use, component wiring and scoring rules, spending human labels on pairs where judges disagree (with 20% random anchors) and continuing a fix direction until it confirms, is rejected three times or uses its 18-step budget, keeping diagnostics even when a candidate is rolled back: at matched feedback and search budgets it reaches 69.6% decisive-pair accuracy across 19 domains versus 61.5% for the seed, 64.1% for GEPA, 63.9% for SkillOpt and 63.7% for Meta-Harness, and wins every domain. Caveat: it does not test cross-domain transfer, and downstream generator gains were checked in only four domains.",
+        "zh": "在 GPT-5.6 Sol 固定不变的前提下，一个进化 agent 改写评审的提示词、工具调用、组件连接和打分规则；人类标注只花在评审意见相左的样本对上（另留 20% 随机锚点），每个修正方向会一直推进，直到被确认、连续三次被否决或用完 18 步预算，候选即使被回滚诊断记录也保留：在反馈量和搜索预算相同的条件下，19 个领域的决定性样本对准确率达到 69.6%，初始评审为 61.5%，GEPA 为 64.1%，SkillOpt 为 63.9%，Meta-Harness 为 63.7%，且每个领域都是最高。注意：论文没有测试跨领域迁移，对生成器的下游提升只在四个领域验证过。"
+      },
+      "metric": {
+        "en": "Human-agreement accuracy across 19 domains: 69.6% (GEPA 64.1%)",
+        "zh": "19 个领域与人类一致的准确率：69.6%（GEPA 64.1%）"
+      },
+      "pills": [
+        {
+          "zh": "准确率",
+          "en": "Accuracy",
+          "value": "69.6%",
+          "tone": "up"
+        },
+        {
+          "zh": "相对 GEPA",
+          "en": "vs GEPA",
+          "value": "+5.5 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "领域",
+          "en": "Domains won",
+          "value": "19/19",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.02431",
+      "authors": "Muzhao Tian, Anzhe Cheng, Zezi Zeng, Yifan Yang, Yan Li, Xin Gao, Zisu Huang, Jingwen Xu, Mingxi Cheng, Bei Liu, Kai Qiu, Qi Dai, Dong Chen, Yue Dong, Xiaoqing Zheng, Chong Luo (Microsoft Research, Fudan University and others)",
+      "handle": "@itarutomy",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.02431"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/microsoft/EvalOpt"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project",
+          "url": "https://microsoft.github.io/EvalOpt/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/itarutomy"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/itarutomy/status/2128425257853751543"
+        }
+      ]
+    },
+    {
+      "id": "grounded-rsi-robot-agents-harness-only",
+      "edition": "2026-12-03",
+      "tags": [
+        "harness-search",
+        "rsi"
+      ],
+      "title": {
+        "en": "Grounded RSI of Robot Agents: A Simulated Arm That May Only Rewrite Its Own Harness Gains 18–42 Held-Out Episodes out of 99, but Mostly Learns to Spend Requests, and Safe Recursive Gain Is Not Shown",
+        "zh": "机器人 agent 的有据递归自我改进：只能改写自身 harness 的仿真机械臂在 99 个留出回合中多通过 18–42 个，但主要学会的是怎么花请求，安全的递归提升尚未证明"
+      },
+      "why": {
+        "en": "A robot agent can improve on unseen task families by rewriting only the rules and measured facts in its harness, but the gains come mostly from spending a fixed request budget better rather than from learning about its body, and improving the improver stalls, because noisy single runs and hazards no tool reports (an untracked finger part hitting the table) need protected constraints and repeated paired validation.",
+        "zh": "机器人 agent 只改写 harness 中的规则和实测事实，也能在没见过的任务族上进步，但提升主要来自更会花固定的请求预算，而非更了解自己的身体，“改进改进方法”这一步也卡住了，因为单次运行噪声很大，而且有些危险（没有工具报告的手指部件碰到桌面）必须靠受保护的约束和重复的配对验证来处理。"
+      },
+      "what": {
+        "en": "The paper asks how far a robot agent with a frozen language model can go toward recursive self-improvement when the only thing it may change is its harness, graded on a six-level scale.",
+        "zh": "论文想知道，语言模型冻结、唯一能改的只有 harness 时，机器人 agent 在六级量表上能把递归自我改进推进到哪一级。"
+      },
+      "how": {
+        "en": "A proposer rewrites rules and facts for an agent that drives a simulated six-axis arm through nine tools, each fact must cite a measurement the robot made, and a static gate plus paired three-run validation decide what is kept: kept harnesses pass 18 to 42 more of 99 held-out episodes than the starting harness (level L3), one meta-level step was promoted but its advantage is not resolved over runs (L4), and verified safe recursive gain (L5) is not shown. Caveat: everything is in simulation with one embodiment and task family, ablations are single runs, and some procedure changes were made after seeing held-out results.",
+        "zh": "一个提议器为驱动仿真六轴机械臂（九个工具）的 agent 改写规则和事实，每条事实都必须引用机器人自己测得的数据，再由静态门控加三次配对验证决定保留与否：保留下来的 harness 在 99 个留出回合中比初始 harness 多通过 18 到 42 个（L3 级），元层面有一步被采纳但其优势在多次运行间不显著（L4），经过验证的安全递归提升（L5）没有实现。注意：全部在仿真中进行，只有一种机体和一类任务，消融都是单次运行，部分流程修改是在看过留出结果后做的。"
+      },
+      "metric": {
+        "en": "Held-out episodes gained: +18 to +42 of 99; RSI level reached: L3 (L4 unresolved)",
+        "zh": "留出回合提升：99 个中多 18–42 个；达到 L3（L4 未确定）"
+      },
+      "pills": [
+        {
+          "zh": "留出提升",
+          "en": "Held-out gain",
+          "value": "+18–42/99",
+          "tone": "up"
+        },
+        {
+          "zh": "RSI 级别",
+          "en": "RSI level",
+          "value": "L3",
+          "tone": "flat"
+        },
+        {
+          "zh": "安全递归",
+          "en": "Safe RSI (L5)",
+          "value": "not shown",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.39595",
+      "authors": "Zhanjiang Yang, Xinan Xu",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.39595"
+        },
+        {
+          "zh": "代码",
+          "en": "Repo",
+          "url": "https://github.com/Fibonaccirabbit/GroundedRSI"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2128509948506030164"
+        }
+      ]
+    },
+    {
+      "id": "videorsi-verifiable-self-improvement-code-to-video",
+      "edition": "2026-12-03",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "VideoRSI: Checking the 3D Scene Program Instead of the Video Lets a 27B Director Self-Improve to GPT-6.1-Level Camera and Scene Control",
+        "zh": "VideoRSI：检查 3D 场景程序而不是视频本身，让一个 27B 导演模型自我改进到 GPT-6.1 水平的镜头和场景控制"
+      },
+      "why": {
+        "en": "Self-improvement for code-to-video works when the verifier executes the scene program and checks its 4D object and camera states rather than asking a VLM to judge frames, because the video model faithfully copies program-level layout, motion and camera errors while VLM judges miss most of them, and a non-compensatory filter stops good composition from hiding a collision.",
+        "zh": "code-to-video 的自我改进要奏效，验证器就得执行场景程序、检查其中物体和镜头的 4D 状态，而不是让 VLM 看帧打分，因为视频模型会照搬程序层面的布局、运动和镜头错误，VLM 评审却大多看不出来；而“不可补偿”的过滤规则能防止好构图掩盖穿模。"
+      },
+      "what": {
+        "en": "In code-to-video, an LLM director writes a Three․js scene program that a frozen video model re-renders realistically, and it is hard to verify whether a new program is really better.",
+        "zh": "在 code-to-video 中，LLM 导演编写 Three․js 场景程序，再由冻结的视频模型重绘成写实视频，很难判断一个新程序是否真的更好。"
+      },
+      "how": {
+        "en": "VideoRSI runs each program in a headless browser, records every object's 3D bounds and the camera pose over time, and keeps only trajectories that pass all four checks (geometry, camera, motion readability, spatial grounding), first for rejection-sampling fine-tuning of Qwen3.8-27B and then for verifier-gated harness evolution: the verifier caught 28 of 30 seeded geometry errors where a VLM judge caught 6.7–13.3%, and on an 82-prompt benchmark the improved director reaches 52.6% CIA and 73.2% SSF with 17.3% VIER versus 36.8/57.6/26.8 for the base model and 51.7/72.1/18.4 for GPT-6.1 (Extra-High). Caveat: I read the abstract, method and main results table, and the gains are measured with the team's own metrics.",
+        "zh": "VideoRSI 在无头浏览器中运行每个程序，记录每个物体的 3D 包围盒和镜头随时间的位姿，只保留四项检查（几何、镜头、动作可读性、空间对应）全部通过的轨迹，先用于 Qwen3.8-27B 的拒绝采样微调，再用于验证器把关的 harness 进化：在人为植入的 30 个几何错误中验证器抓到 28 个，VLM 评审只抓到 6.7%–13.3%；在 82 个提示的基准上，改进后的导演模型 CIA 52.6%、SSF 73.2%、VIER 17.3%，基座模型为 36.8/57.6/26.8，GPT-6.1（Extra-High）为 51.7/72.1/18.4。注意：我读了摘要、方法和主结果表，提升用的是团队自己的指标。"
+      },
+      "metric": {
+        "en": "CIA 36.8% → 52.6% (GPT-6.1: 51.7%); VIER 26.8% → 17.3%",
+        "zh": "CIA 36.8% → 52.6%（GPT-6.1：51.7%）；VIER 26.8% → 17.3%"
+      },
+      "pills": [
+        {
+          "zh": "指令遵循",
+          "en": "CIA",
+          "value": "52.6%",
+          "tone": "up"
+        },
+        {
+          "zh": "交互错误",
+          "en": "VIER",
+          "value": "17.3%",
+          "tone": "up"
+        },
+        {
+          "zh": "几何错误检出",
+          "en": "Geometry errors caught",
+          "value": "28/30",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.38151",
+      "authors": "Cheng Chen, Yi Tan, Tianrun Chen, Qi Guo, Xinyao Liao, Deyi Ji, Qi Zhu, Lanyun Zhu, Keyu Wen, Zhenshan Tan, Guosheng Lin, Fayao Liu (NTU, A*STAR, Zhejiang University, Fudan University and others)",
+      "handle": "@itarutomy",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.38151"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project",
+          "url": "https://steller-chen.github.io/VideoRSI/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/itarutomy"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/itarutomy/status/2128440357545521255"
+        }
+      ]
+    },
     {
       "id": "mash-multi-agent-harness-optimization-node-edge-graph",
       "edition": "2026-12-02",
