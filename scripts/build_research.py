@@ -70,11 +70,14 @@ def sources(item: dict, lang: str) -> list[tuple[str, str]]:
     return result
 
 
-def page_head(title: str, lang: str, path: str, alternate: str | None = None) -> str:
+def page_head(title: str, lang: str, path: str, description: str, alternate: str | None = None) -> str:
     canonical = html.escape(SITE + path, quote=True)
+    site_name = '演化日报' if lang == 'zh' else 'Yanhua Daily'
+    summary = text(description)
     alternates = ""
     if alternate:
         links = {lang: path, ("en" if lang == "zh" else "zh"): alternate}
+        links["x-default"] = links["zh"]
         alternates = "\n".join(f'<link rel="alternate" hreflang="{key}" href="{html.escape(SITE + value, quote=True)}">' for key, value in links.items())
     return f'''<!DOCTYPE html>
 <html lang="{'zh-Hans' if lang == 'zh' else 'en'}">
@@ -82,8 +85,16 @@ def page_head(title: str, lang: str, path: str, alternate: str | None = None) ->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{text(title)} · {'演化日报' if lang == 'zh' else 'Yanhua Daily'}</title>
+<title>{text(title)} · {site_name}</title>
+<meta name="description" content="{summary}">
 <link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{'article' if alternate else 'website'}">
+<meta property="og:site_name" content="{site_name}">
+<meta property="og:title" content="{text(title)}">
+<meta property="og:description" content="{summary}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="{'zh_CN' if lang == 'zh' else 'en_US'}">
+<meta name="twitter:card" content="summary">
 {alternates}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/research.css">
@@ -102,7 +113,7 @@ def article(item: dict, edition: dict, lang: str) -> str:
     summary_label = '演化日报摘要' if lang == 'zh' else 'Summary by Yanhua Daily'
     byline = f'<p class="byline">{author_label}{inline_text(item["authors"])}</p>' if item.get("authors") else ""
     edition_label = text(edition.get("label", {}).get(lang) or edition.get("date") or "")
-    return page_head(title, lang, path, f"/research/{ident}/{other}.html") + f'''
+    return page_head(title, lang, path, item["why"][lang], f"/research/{ident}/{other}.html") + f'''
 <body><header class="site-header"><nav aria-label="Navigation"><a class="brand" href="/">{'演化日报' if lang == 'zh' else 'Yanhua Daily'}</a><span><a href="/research/index.html">{labels[5]}</a> · <a href="/research/{ident}/{other}.html" lang="{'en' if other == 'en' else 'zh-Hans'}">{labels[7]}</a></span></nav></header>
 <main><article><p class="edition">{edition_label}</p><h1>{inline_text(title)}</h1><p class="byline">{summary_label}</p>{byline}
 <section class="takeaway"><h2>{labels[0]}</h2><p>{inline_text(item['why'][lang])}</p></section>
@@ -125,7 +136,7 @@ def archive(doc: dict) -> str:
             ident = item["id"]
             rows.append(f'<li><a href="/research/{ident}/zh.html" lang="zh-Hans">{text(item["title"]["zh"])}</a> <span class="separator">/</span> <a href="/research/{ident}/en.html" lang="en">{text(item["title"]["en"])}</a></li>')
         sections.append(f'<section><h2>{text(edition["label"]["zh"])} / {text(edition["label"]["en"])}</h2><ul class="archive-list">{"".join(rows)}</ul></section>')
-    return page_head("研究归档 / Research archive", "zh", "/research/index.html") + '''
+    return page_head("研究归档 / Research archive", "zh", "/research/index.html", "按日期浏览演化日报的中英文研究摘要。Browse Yanhua Daily research summaries in Chinese and English by edition.") + '''
 <body><header class="site-header"><nav><a class="brand" href="/">演化日报 · Yanhua Daily</a><a href="/">阅读器 / Reader</a></nav></header><main><h1>研究归档 <span lang="en">/ Research archive</span></h1><p>按日期浏览中英文研究摘要。 <span lang="en">Browse research summaries in Chinese and English by edition.</span></p>''' + "\n".join(sections) + '\n</main><footer><a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a></footer></body></html>\n'
 
 
