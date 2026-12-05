@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-05",
+      "date": "2026-12-05",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-05",
+        "en": "05 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-03",
       "date": "2026-12-03",
       "slot": "",
@@ -442,6 +451,286 @@
     }
   ],
   "items": [
+    {
+      "id": "waiting-for-godel-editor-advantage",
+      "edition": "2026-12-05",
+      "tags": [
+        "harness-search",
+        "rsi"
+      ],
+      "title": {
+        "en": "Waiting for Gödel (Inherent Labs): Agents That Rewrite Their Own Harness Score Higher, but They Do Not Get Better at Improving Themselves",
+        "zh": "Waiting for Gödel（Inherent Labs）：改写自身 harness 的 agent 分数更高，但并没有变得更会“改进自己”"
+      },
+      "why": {
+        "en": "Self-editing agents really do get better at the tasks, but the evolved versions are not reliably better editors than the agents they started as, because the base model decides which edits are worth making and the evolved harness mostly just makes those edits cheaper (fewer tokens per edit).",
+        "zh": "自我修改的 agent 确实在任务上变强了，但进化后的版本作为“编辑者”并不比起点版本可靠地更好，因为决定改什么的是底座模型，进化出的 harness 主要只是让同样的修改更省（每次编辑用更少 token）。"
+      },
+      "what": {
+        "en": "Accelerating benchmark scores are the usual sign people look for, but they are neither necessary nor sufficient evidence of recursive self-improvement, because every self-edit changes both the editor and the thing being edited.",
+        "zh": "人们通常把 benchmark 分数加速上涨当作递归自我改进（RSI）的信号，但这既不必要也不充分，因为每次自我修改都同时改变了“编辑者”和“被编辑对象”。"
+      },
+      "how": {
+        "en": "The paper defines editor advantage: the initial editor and an evolved editor each edit the same target agents under matched budgets (3 shared targets, 3 attempts each), and the gap in post-edit reward isolates improvement-at-improving; across five models (Claude Opus 5.5, Sonnet 5.5, Kimi K3.1 Pro, Kimi K3, GLM-5.3-Flash) on Polyglot, Terminal-Bench 2.0 and ARC-AGI-3, every model raised held-out validation reward, but editor advantages were small, varied and often not distinguishable from zero, even with explicit selection for editing ability, while evolved editors mostly used fewer tokens per edit. They also reproduced the Hyperagents self-modified-editor advantage, then showed that adding one sentence telling the fixed editor where the evaluation logs are largely closes that gap; I read the full paper (method, results, Hyperagents rerun and discussion) and the Inherent Labs blog post.",
+        "zh": "论文定义了 editor advantage：初始编辑者和进化后的编辑者在相同预算下修改同一批目标 agent（3 个共享目标，各 3 次尝试），二者修改后奖励的差值就单独衡量了“改进能力本身的提升”；在五个模型（Claude Opus 5.5、Sonnet 5.5、Kimi K3.1 Pro、Kimi K3、GLM-5.3-Flash）和 Polyglot、Terminal-Bench 2.0、ARC-AGI-3 三个基准上，所有模型都提高了留出验证集奖励，但 editor advantage 很小、波动大、常常与零无法区分，即使显式按编辑能力做选择也一样，而进化后的编辑者大多每次编辑用更少 token。他们还复现了 Hyperagents 里自我修改编辑者的优势，然后发现只要在固定编辑者的提示里加一句“评测日志在哪里”，这个差距就大幅缩小；我读了论文全文（方法、结果、Hyperagents 复现和讨论）以及 Inherent Labs 的博客。"
+      },
+      "metric": {
+        "en": "5 models × 3 benchmarks: all improve on tasks; editor advantage small and inconsistent; fewer tokens per edit",
+        "zh": "5 个模型 × 3 个基准：任务分数全部提升；editor advantage 小且不稳定；每次编辑 token 更少"
+      },
+      "pills": [
+        {
+          "zh": "任务分数",
+          "en": "Task reward",
+          "value": "all ↑",
+          "tone": "up"
+        },
+        {
+          "zh": "编辑者优势",
+          "en": "Editor advantage",
+          "value": "≈0",
+          "tone": "flat"
+        },
+        {
+          "zh": "每次编辑 token",
+          "en": "Tokens per edit",
+          "value": "↓",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.06167",
+      "authors": "Anja Surina, Thomas Foster, Louis Kirsch, Edward Hughes (Inherent Laboratories, EPFL)",
+      "handle": "@AnjaSurina",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.06167"
+        },
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://inherentlabs.ai/research/waiting-for-godel"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/AnjaSurina"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/AnjaSurina/status/2128872532161814638"
+        }
+      ]
+    },
+    {
+      "id": "guard-regret-guided-harness-rsi",
+      "edition": "2026-12-05",
+      "tags": [
+        "harness-search",
+        "rsi"
+      ],
+      "title": {
+        "en": "Google Cloud's GUARD: Regret-Guided Harness Evolution Keeps Self-Improving Agents From Breaking What Already Worked, and Halves Tokens per Task",
+        "zh": "Google Cloud 的 GUARD：用 regret 引导 harness 进化，让自我改进的 agent 不再把已经会的东西改坏，并把每任务 token 减半"
+      },
+      "why": {
+        "en": "A harness can keep improving itself without reference answers if each edit is judged by what it newly broke separately from what is still unsolved, because mixing those two signals is what makes reflective self-editing overwrite old skills, bloat memory and drift below its starting point.",
+        "zh": "只要把每次修改“新弄坏了什么”和“还有什么没解决”分开评估，harness 就能在没有参考答案的情况下持续自我改进，因为正是把这两种信号混在一起，才让反思式自我编辑覆盖旧技能、撑大记忆，最后跌到起点以下。"
+      },
+      "what": {
+        "en": "Agents that keep editing one persistent harness of prompts, skills, tool rules and memory, without external graders, often get worse over time through over-triggering rules, catastrophic forgetting and memory pollution.",
+        "zh": "在没有外部评分器的情况下持续修改同一个由提示、技能、工具规则和记忆组成的 harness，agent 往往会因为规则过度触发、灾难性遗忘和记忆污染而越改越差。"
+      },
+      "how": {
+        "en": "Before each task the agent writes a self-check checklist, an Analyze stage separates edit-induced regressions from remaining gaps and pins rules that already work, a Propose stage scores parallel candidate edits by GRPO-style group-relative fitness, and a Soft-HURT gate promotes an edit only when gains outweigh regressions; with a single frozen Gemini 4 it reaches 80.8% on the EvoHarnessBench hosted split versus 71.9% for no evolution (p=0.008) and 74.5% for Meta-Harness (p=0.11, 43 tasks), at 54.5% fewer tokens per task, and on Drift Gauntlet it is the only method that improves monotonically (73.2% vs 69.9% baseline, 72.4% GEPA, 71.2% Meta-Harness) with zero block drops and zero forgetting. Caveat: the gains over the strongest baselines are a few points on small test sets, and the paper lists no public code; I read the method, experimental setup, main results and conclusion.",
+        "zh": "每个任务开始前 agent 先写一份自检清单；Analyze 阶段把修改引起的退化和尚未解决的缺口分开，并“钉住”已经有效的规则；Propose 阶段用 GRPO 式组内相对分数比较多个并行候选修改；Soft-HURT 闸门只在收益大于退化时才采纳修改；只用一个冻结的 Gemini 4，它在 EvoHarnessBench hosted 测试集上达到 80.8%，不进化的基线为 71.9%（p=0.008），Meta-Harness 为 74.5%（p=0.11，共 43 个任务），每任务 token 少 54.5%；在 Drift Gauntlet 上它是唯一单调提升的方法（73.2%，基线 69.9%，GEPA 72.4%，Meta-Harness 71.2%），零次区块下降、零遗忘。注意：相对最强基线的提升只有几个百分点，测试集也小，论文没有给出公开代码；我读了方法、实验设置、主要结果和结论。"
+      },
+      "metric": {
+        "en": "EvoHarnessBench 71.9% → 80.8% (Meta-Harness 74.5%); tokens −54.5%; 0 forgetting on Drift Gauntlet",
+        "zh": "EvoHarnessBench 71.9% → 80.8%（Meta-Harness 74.5%）；token −54.5%；Drift Gauntlet 零遗忘"
+      },
+      "pills": [
+        {
+          "zh": "准确率",
+          "en": "Accuracy",
+          "value": "80.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "每任务 token",
+          "en": "Tokens/task",
+          "value": "−54.5%",
+          "tone": "up"
+        },
+        {
+          "zh": "遗忘",
+          "en": "Forgetting",
+          "value": "0.00pp",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2611.23476",
+      "authors": "Minghe Zhang, Xuetao Kang, Yifei Ming, Yanfei Chen, Han Yu, Yufan Zhuang, Chen-Yu Lee (Google Cloud)",
+      "handle": "@anshuman1",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.23476"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/anshuman1"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/anshuman1/status/2128779380948377637"
+        }
+      ]
+    },
+    {
+      "id": "copanion-trustworthy-autoresearch",
+      "edition": "2026-12-05",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "MSRA's Copanion: An Auto-Research Agent That Registers Evidence for Every Claim Beats AI-Scientist-v2 and Codex While Making Its Work Far Easier to Audit",
+        "zh": "微软亚洲研究院的 Copanion：为每个结论登记证据的自动科研 agent，胜过 AI-Scientist-v2 和 Codex，同时让人更容易核查它的工作"
+      },
+      "why": {
+        "en": "Autonomous research gets both better and more trustworthy when the agent evolves its methods from accumulated experimental insight and must attach checkable evidence to every claim, because that keeps it out of local ruts and stops polished but unsupported results from slipping through.",
+        "zh": "让 agent 根据积累的实验洞见来进化方法，并要求每个结论都附上可核查的证据，自动科研就会同时变得更强、更可信，因为这样既能避免陷在局部方向里，也能挡住看起来漂亮却没有依据的结果。"
+      },
+      "what": {
+        "en": "Current auto-research systems stall in local exploration, produce hallucinated or poorly validated findings, and generate trajectories too long for researchers to inspect or steer.",
+        "zh": "现有自动科研系统常常困在局部探索里，产出幻觉或验证不足的结论，而且研究轨迹长到研究者难以检查和干预。"
+      },
+      "how": {
+        "en": "Copanion combines Pareto- and insight-guided tree search over methods, structured evidence contracts that are validated automatically, generative-UI progress reports, human steering and budget-aware execution; on Scientist-Bench it scores 3.36 overall (+7.0% relative over the strongest baseline), in 70 hours of LLM post-training it reaches 50% on 50 GPQA questions versus 40% for Codex (dropping Pareto guidance or insight refinement falls to 28% and 18%), and its evidence completeness is 85.3% at L0 versus 71.3% for AI-Scientist-v2 with 2.55 file reads per claim versus 5.28 for Codex. Caveat: paper-review scores are model-judged, the GPQA test is only 50 questions, and the code link currently points to a coming-soon repository; I read the abstract, system design, main results and the evidence-audit table.",
+        "zh": "Copanion 把基于 Pareto 和洞见引导的方法树搜索、自动校验的结构化证据契约、生成式 UI 进度报告、人工引导和预算感知执行结合在一起；在 Scientist-Bench 上总分 3.36（比最强基线相对高 7.0%）；在 70 小时的 LLM 后训练任务中，50 道 GPQA 题达到 50%，Codex 为 40%（去掉 Pareto 引导或洞见精炼分别降到 28% 和 18%）；证据完整度 L0 为 85.3%，AI-Scientist-v2 为 71.3%，每个结论只需读 2.55 个文件，Codex 需要 5.28 个。注意：论文评审分由模型打分，GPQA 测试只有 50 道题，代码链接目前指向“即将发布”的仓库；我读了摘要、系统设计、主要结果和证据审计表。"
+      },
+      "metric": {
+        "en": "Scientist-Bench +7.0%; GPQA post-training 40% → 50% vs Codex; evidence completeness 85.3%",
+        "zh": "Scientist-Bench +7.0%；GPQA 后训练 40% → 50%（对比 Codex）；证据完整度 85.3%"
+      },
+      "pills": [
+        {
+          "zh": "研究质量",
+          "en": "Research quality",
+          "value": "+7.0%",
+          "tone": "up"
+        },
+        {
+          "zh": "GPQA",
+          "en": "GPQA",
+          "value": "50%",
+          "tone": "up"
+        },
+        {
+          "zh": "每结论读文件",
+          "en": "File reads/claim",
+          "value": "2.55",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.04936",
+      "authors": "Xiaohe Bo, Ruifeng Hu, Jianxun Lian, Haotian Li, Ji Zhu, Hao Liao, Xu Chen (Renmin University of China, Shenzhen University, Microsoft Research Asia)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.04936"
+        },
+        {
+          "zh": "代码（即将发布）",
+          "en": "Code (coming soon)",
+          "url": "https://aka.ms/research-ai-agent"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2128758893278802002"
+        }
+      ]
+    },
+    {
+      "id": "rebranch-retrospective-branching",
+      "edition": "2026-12-05",
+      "tags": [
+        "rsi"
+      ],
+      "title": {
+        "en": "ReBranch (ISCAS): Training Agents to Say Where a Failed Run Went Wrong and What to Do Instead Beats GRPO by 8.7 Points With One Revision",
+        "zh": "ReBranch（中科院软件所）：训练 agent 指出失败轨迹在哪一步出错、该换成什么动作，一次修正后比 GRPO 高 8.7 个百分点"
+      },
+      "why": {
+        "en": "Failed runs become useful training data once the agent learns to name the exact step to revisit and a concrete replacement action, because rerunning that branch with the real task reward tells it which revisions actually work, something a single end-of-episode reward cannot.",
+        "zh": "一旦 agent 学会指出该回到哪一步、换成哪个具体动作，失败轨迹就变成了有用的训练数据，因为用真实任务奖励重跑这个分支，能告诉它哪些修正真的有效，而单个回合末奖励做不到这一点。"
+      },
+      "what": {
+        "en": "A terminal reward says an interaction failed but not where to intervene or what to try, so agents waste the evidence that later observations reveal about earlier choices.",
+        "zh": "回合末奖励只告诉 agent 失败了，却不说该在哪里干预、该尝试什么，于是后面观察到的、关于早先决策的证据都被浪费了。"
+      },
+      "how": {
+        "en": "Given a completed history, the policy proposes a revision position and a replacement action, each proposal is executed as an independent branch and scored with the original reward, and branch rewards update only the proposal tokens while the improved policy keeps collecting fresh failures online; with Qwen3-4B across WebShop, ALFWorld and ScienceWorld it averages 78.1% success directly and 88.3% with one revision, +1.7 and +8.7 points over GRPO, reaching 90.6% on WebShop and 74.3% on ScienceWorld with revision. Caveat: the authors note it needs restorable environments and extra branch compute, and the main results have no paired uncertainty estimates; I read the abstract, method summary, limitations and conclusion.",
+        "zh": "给定一条完整的历史，策略提出要修改的位置和替换动作，每个提议都作为独立分支执行并用原任务奖励打分，分支奖励只更新提议部分的 token，改进后的策略再在线收集新的失败；用 Qwen3-4B 在 WebShop、ALFWorld、ScienceWorld 上，直接执行平均成功率 78.1%，一次修正后 88.3%，分别比 GRPO 高 1.7 和 8.7 个百分点，修正后 WebShop 达到 90.6%、ScienceWorld 达到 74.3%。注意：作者指出它需要可恢复的环境和额外的分支计算，主要结果也没有配对的不确定性估计；我读了摘要、方法概述、局限和结论。"
+      },
+      "metric": {
+        "en": "Avg SR 78.1% direct / 88.3% with one revision (+1.7 / +8.7 pp vs GRPO)",
+        "zh": "平均成功率：直接 78.1% / 一次修正 88.3%（比 GRPO +1.7 / +8.7 个百分点）"
+      },
+      "pills": [
+        {
+          "zh": "一次修正成功率",
+          "en": "SR with revision",
+          "value": "88.3%",
+          "tone": "up"
+        },
+        {
+          "zh": "对比 GRPO",
+          "en": "vs GRPO",
+          "value": "+8.7pp",
+          "tone": "up"
+        },
+        {
+          "zh": "WebShop",
+          "en": "WebShop",
+          "value": "90.6%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.01870",
+      "authors": "Jie Deng, Dan Liu, Libo Zhang (Institute of Software, Chinese Academy of Sciences; University of Chinese Academy of Sciences)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.01870"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2129160232798474647"
+        }
+      ]
+    },
     {
       "id": "freehand-minimal-harness-bitter-lesson",
       "edition": "2026-12-03",
