@@ -19,6 +19,15 @@ window.YANHUA_DIGESTS = {
   },
   "editions": [
     {
+      "id": "2026-12-06",
+      "date": "2026-12-06",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-06",
+        "en": "06 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-05",
       "date": "2026-12-05",
       "slot": "",
@@ -451,6 +460,221 @@ window.YANHUA_DIGESTS = {
     }
   ],
   "items": [
+    {
+      "id": "h-search-stateful-search-harness",
+      "edition": "2026-12-06",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "H-Search (Ant Group): Keeping Search State in the Harness, Not the Context, Lets a 27B Model Out-Retrieve Much Larger Search Agents",
+        "zh": "H-Search（蚂蚁集团）：把搜索状态放在 harness 里而不是上下文里，让 27B 模型的检索效果超过大得多的搜索 agent"
+      },
+      "why": {
+        "en": "A search agent finds far more of the right evidence when the harness keeps an explicit, structured record of the plan, candidates, chosen evidence and budget and shows the model only that current state, because replaying the growing history buries early evidence and makes the model rebuild its progress at every step.",
+        "zh": "如果 harness 显式维护一份结构化记录（查询计划、候选文档、已选证据和剩余预算），每次只把当前状态给模型看，搜索 agent 能找到多得多的正确证据，因为不断重放越来越长的历史会把早期证据淹没，还逼着模型每一步都重新拼出自己的进度。"
+      },
+      "what": {
+        "en": "LLMs are stateless between calls, so multi-turn search agents usually drag the whole interaction history along and train only on final-answer rewards, which loses evidence and gives little feedback on which intermediate decision went wrong.",
+        "zh": "LLM 在两次调用之间没有状态，所以多轮搜索 agent 通常拖着整段交互历史走，并且只用最终答案奖励来训练，结果既丢证据，也几乎得不到“哪一步决策错了”的反馈。"
+      },
+      "how": {
+        "en": "Each model call is a self-contained decision over the harness-held state with state-dependent action limits, and training uses on-policy self-distillation in which a frozen copy of the starting model, given privileged information on gold-evidence coverage and whether it is safe to stop, gives token-level guidance on the student's own trajectories; with untrained Qwen3.6-27B the harness alone reaches 76.3% average recall on five Wikipedia QA benchmarks versus 62.3% (CoRAG-style) and 64.7% (FrugalRAG-style) workflows, dropping the structured state falls to 46.7%, and after training it reaches 79.8%, 11.2 points above FrugalRAG trained on the same backbone and 7.8 above GLM-5.2 with Search-R1. Caveat: the metric is document recall rather than answer accuracy, the evaluation is Wikipedia-only, and code is only in the supplementary material; I read the abstract, introduction, experiments, harness ablations and conclusion.",
+        "zh": "每次模型调用都是基于 harness 所保存状态的一个独立决策，并按状态限制可选动作；训练用 on-policy self-distillation：一个冻结的初始模型副本拿到特权信息（标准证据覆盖了多少、现在停下是否安全），沿学生自己的轨迹给出 token 级指导；用未训练的 Qwen3.6-27B，仅换 harness 就在五个 Wikipedia 问答基准上达到 76.3% 平均召回，CoRAG 式流程为 62.3%，FrugalRAG 式为 64.7%，去掉结构化状态则跌到 46.7%；训练后达到 79.8%，比同底座训练的 FrugalRAG 高 11.2 个百分点，比 GLM-5.2 + Search-R1 高 7.8 个百分点。注意：指标是文档召回而不是答案准确率，只在 Wikipedia 上评测，代码只在补充材料里；我读了摘要、引言、实验、harness 消融和结论。"
+      },
+      "metric": {
+        "en": "Harness only 64.7% → 76.3% recall; trained 79.8% (+11.2 pp vs same-backbone FrugalRAG)",
+        "zh": "仅换 harness 召回 64.7% → 76.3%；训练后 79.8%（比同底座 FrugalRAG +11.2 个百分点）"
+      },
+      "pills": [
+        {
+          "zh": "平均召回",
+          "en": "Avg recall",
+          "value": "79.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "仅 harness",
+          "en": "Harness only",
+          "value": "+11.6pp",
+          "tone": "up"
+        },
+        {
+          "zh": "去掉状态",
+          "en": "No state",
+          "value": "46.7%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.39796",
+      "authors": "Jiayuan Wang, Kaikai Wang, Weijun Huang, Jingkai Shao, Chen Shu, Xiaowen Zhang, Sutong Wang, Qingshi Zhou, Chen Yao, Shiping Wang (Ant Group, Fuzhou University)",
+      "handle": "@cv_usk",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.39796"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/cv_usk"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/cv_usk/status/2129539097634947514"
+        }
+      ]
+    },
+    {
+      "id": "economics-of-llm-program-search-sfpg",
+      "edition": "2026-12-06",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Meta's Economics of LLM-Driven Program Search: At Equal Cost, a Plain Greedy Loop Matches OpenEvolve, ShinkaEvolve and CodeEvolve, and a Stronger Model Matters Most",
+        "zh": "Meta 的 LLM 程序搜索经济学：同等成本下，朴素的 greedy 循环就能追平 OpenEvolve、ShinkaEvolve 和 CodeEvolve，最重要的是用更强的模型"
+      },
+      "why": {
+        "en": "Fancy evolutionary search machinery mostly looks better only because it is credited per attempt, and at equal token cost a simple loop that keeps building on the best program does as well, because those systems spend up to 4.3 times more tokens per attempt on archives, inspirations and prompt rewriting while the proposer model drives most of the gain.",
+        "zh": "花哨的进化搜索机制之所以显得更好，主要是因为按“尝试次数”计成本；按同等 token 成本算，一直在最优程序上继续改的简单循环就一样好，因为这些系统每次尝试要多花最多 4.3 倍 token 在档案、灵感程序和改写提示上，而真正带来大部分提升的是提出修改的模型。"
+      },
+      "what": {
+        "en": "Program-search papers vary the model, search method and budget one at a time and count cost differently (attempts, calls, dollars), so nobody can say how a fixed budget should be split between them.",
+        "zh": "程序搜索论文通常一次只改模型、搜索方法或预算中的一项，而且计成本的方式各不相同（尝试次数、调用次数、美元），所以没人说得清固定预算该怎么在三者之间分配。"
+      },
+      "how": {
+        "en": "The authors score 20 tasks in six domains, 7 search methods and 9 Claude, Codex and Qwen models in one shared environment, count cost in attempts, net tokens and price-weighted token rate units (TRU), and find half the tasks too saturated to rank anything; on tasks with headroom no evolutionary system clearly beats Greedy or Parallel Greedy at equal cost, a stronger model beats a better method for Claude and Qwen, and going from 1,000 to 3,000 attempts with Sonnet tripled cost with no clear gain. Their Strong-First Parallel Greedy (SFPG), which gives each chain's first 30 attempts to Opus 5.5 or GPT-5.6 Sol and the rest to Haiku 4.5 or Luna, matches the published systems on held-out tasks at 0.16–0.70 times their TRU, though its quality lead is only 0.4–3.7 points of headroom and no interval excludes zero; I read the abstract, introduction, SFPG results, discussion, limitations and conclusion, and found no public code link.",
+        "zh": "作者在同一个评分环境中测试了六个领域的 20 个任务、7 种搜索方法和 9 个 Claude、Codex、Qwen 模型，用尝试次数、净 token 和按价格加权的 token rate units（TRU）三种口径计成本，发现一半任务已经饱和、根本排不出名次；在还有提升空间的任务上，同等成本下没有哪个进化系统明显胜过 Greedy 或 Parallel Greedy，对 Claude 和 Qwen 来说换更强的模型比换更好的方法收益更大，而 Sonnet 从 1,000 次尝试加到 3,000 次，成本翻三倍却没有明显提升。他们提出的 Strong-First Parallel Greedy（SFPG）让每条链前 30 次尝试用 Opus 5.5 或 GPT-5.6 Sol，之后交给 Haiku 4.5 或 Luna，在留出任务上以已发表系统 0.16–0.70 倍的 TRU 达到同等质量，不过质量领先只有 0.4–3.7 个百分点的 headroom，且没有一个置信区间排除零；我读了摘要、引言、SFPG 结果、讨论、局限和结论，没有找到公开代码链接。"
+      },
+      "metric": {
+        "en": "Greedy ≈ evolutionary systems at equal cost; SFPG same quality at 0.16–0.70× TRU",
+        "zh": "同等成本下 Greedy ≈ 进化系统；SFPG 以 0.16–0.70× TRU 达到同等质量"
+      },
+      "pills": [
+        {
+          "zh": "成本",
+          "en": "Cost (TRU)",
+          "value": "0.16–0.70×",
+          "tone": "up"
+        },
+        {
+          "zh": "质量领先",
+          "en": "Quality lead",
+          "value": "+0.4–3.7pp",
+          "tone": "flat"
+        },
+        {
+          "zh": "饱和任务",
+          "en": "Saturated tasks",
+          "value": "10/20",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.04951",
+      "authors": "Tuyen (Harry) Tran, Raffay Hamid (Meta)",
+      "handle": "@rohanpaul_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.04951"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/rohanpaul_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/rohanpaul_ai/status/2129397109963301027"
+        },
+        {
+          "zh": "X 原帖（SciFi）",
+          "en": "X Post (SciFi)",
+          "url": "https://x.com/SciFi/status/2129379195239256395"
+        }
+      ]
+    },
+    {
+      "id": "openai-exotic-four-spheres-poincare",
+      "edition": "2026-12-06",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "OpenAI's Internal Model Claims a Disproof of the Smooth 4D Poincaré Conjecture, but Only the Headline Is in Lean and No Topologist Has Checked It Yet",
+        "zh": "OpenAI 内部模型声称推翻了光滑四维 Poincaré 猜想，但只有核心结论有 Lean 形式化，目前还没有拓扑学家核验"
+      },
+      "why": {
+        "en": "An unreleased OpenAI model has produced a serious-looking claimed counterexample to one of topology's biggest open problems, but whether it counts as autonomous discovery still depends on human topologists and an independent Lean check, because the 177-page argument is unreviewed and the formal proof covers only the main claim and uses a different route.",
+        "zh": "一个未发布的 OpenAI 模型给出了一个看起来很认真的反例，声称解决了拓扑学最大的开放问题之一，但它算不算自主科学发现，还要看人类拓扑学家和独立的 Lean 检查，因为这篇 177 页的论证没有经过评审，形式化证明也只覆盖主结论，而且走的是另一条路线。"
+      },
+      "what": {
+        "en": "The smooth four-dimensional Poincaré conjecture, the last open case of Poincaré, asks whether every smooth homotopy 4-sphere is diffeomorphic to the standard 4-sphere.",
+        "zh": "光滑四维 Poincaré 猜想是 Poincaré 猜想唯一还没解决的情形，问的是每个光滑同伦四维球面是否都与标准四维球面微分同胚。"
+      },
+      "how": {
+        "en": "On 4 December OpenAI added six manuscripts (family 381) to its openai/math repo: the lead paper builds 'knot-bar' homotopy spheres from pairs of satellite knots and uses Khovanov skein lasagna modules to show that pairs of parallel tori give infinitely many independent classes, which cannot happen on standard S^4, while a companion paper reaches exotic spheres independently via nonabelian monopoles; the accompanying Lean proof states only that a smooth 4-manifold exists that is homeomorphic but not diffeomorphic to S^4. The repo says its 736 manuscripts came from about 4,000 posed problems at roughly three hours of ChatGPT Pro thinking each, about 42% of top-line results are formalized, and earlier batches had withdrawals; I read the repo README and history, the lead paper's abstract and opening section, and the Fathom report, not the full 177 pages.",
+        "zh": "OpenAI 于 12 月 4 日在 openai/math 仓库加入六篇稿件（第 381 族）：主论文用成对的卫星纽结构造“knot-bar”同伦球面，再用 Khovanov skein lasagna module 证明成对的平行环面给出无穷多个线性无关的类，而这在标准 S^4 上不可能发生；另一篇配套论文则通过非阿贝尔 monopole 独立得到奇异球面；附带的 Lean 证明只陈述“存在一个与 S^4 同胚但不微分同胚的光滑四维流形”。仓库称其 736 篇稿件来自约 4,000 道题，每道大约用三小时 ChatGPT Pro 思考算力，约 42% 的主结果已形式化，之前的批次也有撤稿；我读了仓库 README 和更新历史、主论文的摘要和开篇章节，以及 Fathom 的报道，没有读完全部 177 页。"
+      },
+      "metric": {
+        "en": "6 manuscripts, 177-page lead paper; Lean covers headline only; unreviewed",
+        "zh": "6 篇稿件，主论文 177 页；Lean 只覆盖主结论；未经评审"
+      },
+      "pills": [
+        {
+          "zh": "稿件",
+          "en": "Manuscripts",
+          "value": "6",
+          "tone": "flat"
+        },
+        {
+          "zh": "主论文",
+          "en": "Lead paper",
+          "value": "177 pp",
+          "tone": "flat"
+        },
+        {
+          "zh": "形式化",
+          "en": "Lean",
+          "value": "headline only",
+          "tone": "flat"
+        }
+      ],
+      "authors": "OpenAI (unnamed internal model)",
+      "handle": "@murtuza_merc",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+        },
+        {
+          "zh": "仓库",
+          "en": "Repo",
+          "url": "https://github.com/openai/math"
+        },
+        {
+          "zh": "报道",
+          "en": "Article",
+          "url": "https://www.fathom.news/openai-poincare-conjecture/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/murtuza_merc"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/murtuza_merc/status/2129289871068123274"
+        }
+      ]
+    },
     {
       "id": "waiting-for-godel-editor-advantage",
       "edition": "2026-12-05",
