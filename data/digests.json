@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-07",
+      "date": "2026-12-07",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-07",
+        "en": "07 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-06",
       "date": "2026-12-06",
       "slot": "",
@@ -460,6 +469,367 @@
     }
   ],
   "items": [
+    {
+      "id": "mini-frontier-lab-meta-fair",
+      "edition": "2026-12-07",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Meta FAIR's Mini-Frontier-Lab: Frontier Coding Agents Reach the Expert Bar on Real LLM-Training Research in Only 3.4% of Runs",
+        "zh": "Meta FAIR 的 Mini-Frontier-Lab：前沿编码 agent 在真实的大模型训练研究任务上只有 3.4% 的运行达到专家线"
+      },
+      "why": {
+        "en": "Today's best coding agents can already train a working small chat model from random weights, but they rarely match expert recipes on open-ended LLM research, mainly because after seeing a result they keep tuning their first approach instead of trying a new idea.",
+        "zh": "当今最强的编码 agent 已经能从随机权重训出一个能用的小聊天模型，但在开放式大模型研究任务上很少能达到专家配方的水平，主要原因是它们看到结果后总在原方案上继续调参，而不是换一个新思路。"
+      },
+      "what": {
+        "en": "Most recursive self-improvement benchmarks give an agent one short task and one or no GPU, far from the multi-GPU, multi-stage work of training frontier models.",
+        "zh": "大多数递归自我改进（RSI）基准只给 agent 一个短任务、一张或零张 GPU，离前沿模型那种多 GPU、多阶段的训练工作差得很远。"
+      },
+      "how": {
+        "en": "The benchmark has 29 open-ended tasks rebuilt from public verl, vLLM, slime and TRL pull requests and papers (pretraining, mid-training, RL, alignment, systems, serving) on one 8×H100/H200 node for 3–14 hours, each scored against a human-set Frontier bar, and chain-of-environments links tasks so one stage's checkpoint feeds the next. Across 8 agents × 29 tasks × 2 runs, Fable 5.2 in Claude Code reaches the bar in 3.4% of runs and GPT-6.2 Astra in Codex closes the most of the gap (43.7% vs 40.4%); in the 54-hour full loop, 5 of 7 agents trained a working 0.97–2.14B chat model, the best reaching a mini-AA index of 37.4/100 (GSM8K 48.7%, HumanEval 27.4%), and agents pivoted to a new approach after only about 4% of results; I read the full abstract, introduction, analysis and discussion of the report, the project site and the repo README.",
+        "zh": "基准包含 29 个开放式任务，根据 verl、vLLM、slime、TRL 的公开 PR 和论文重建（预训练、中期训练、RL、对齐、系统、推理服务），每个任务在一台 8×H100/H200 节点上跑 3–14 小时，并以人类专家设定的 Frontier bar 评分；chain-of-environments 把任务串起来，上一阶段的 checkpoint 作为下一阶段的起点。8 个 agent × 29 个任务 × 2 次运行中，Claude Code 里的 Fable 5.2 有 3.4% 的运行达标，Codex 里的 GPT-6.2 Astra 缩小差距最多（43.7% 对 40.4%）；在 54 小时的完整流程中，7 个 agent 里有 5 个从零训出了可用的 0.97–2.14B 聊天模型，最好的 mini-AA 指数为 37.4/100（GSM8K 48.7%，HumanEval 27.4%），而 agent 只在约 4% 的结果之后转向新方案；我读了报告的摘要、引言、分析和讨论部分，以及项目网站和仓库 README。"
+      },
+      "metric": {
+        "en": "Best Frontier rate 3.4% (2/58 runs); best gap closed 43.7%; full-loop best mini-AA 37.4",
+        "zh": "最高达标率 3.4%（58 次中 2 次）；最多缩小差距 43.7%；完整流程最佳 mini-AA 37.4"
+      },
+      "pills": [
+        {
+          "zh": "达标率",
+          "en": "Frontier rate",
+          "value": "3.4%",
+          "tone": "down"
+        },
+        {
+          "zh": "任务",
+          "en": "Tasks",
+          "value": "29",
+          "tone": "flat"
+        },
+        {
+          "zh": "转向新方案",
+          "en": "Pivots",
+          "value": "~4%",
+          "tone": "down"
+        }
+      ],
+      "authors": "Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, Zhifei Li et al. (Meta FAIR, Meta TBD, Stanford, UC Berkeley, Princeton, UW)",
+      "handle": "@JiachengZhu_ML",
+      "links": [
+        {
+          "zh": "报告",
+          "en": "Report",
+          "url": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf"
+        },
+        {
+          "zh": "仓库",
+          "en": "Repo",
+          "url": "https://github.com/facebookresearch/Mini-Frontier-Lab"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project site",
+          "url": "https://mini-frontier-lab.ai/"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/JiachengZhu_ML"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/JiachengZhu_ML/status/2129615097903317421"
+        },
+        {
+          "zh": "X 原帖（Zhifei Li）",
+          "en": "X Post (Zhifei Li)",
+          "url": "https://x.com/andylizf/status/2129638437670306036"
+        }
+      ]
+    },
+    {
+      "id": "s-code-verified-experience-shared-skills",
+      "edition": "2026-12-07",
+      "tags": [
+        "harness-search",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "S-Code: Turning a Coding Agent's Own Verified Repairs into Short Lessons Lifts Success on Recurring Tasks by 11–12 Points",
+        "zh": "S-Code：把编码 agent 自己验证过的修复变成短经验，在重复类任务上成功率提高 11–12 个百分点"
+      },
+      "why": {
+        "en": "A coding harness gets better with use when it keeps only lessons from repairs the agent itself verified (a failing check that passes after an edit) and gates who may reuse them, because that signal needs no judge or ground truth, but the gain mostly shows up when new tasks resemble the old ones.",
+        "zh": "如果编码 harness 只保留 agent 自己验证过的修复经验（一个失败的检查在改代码后通过），并控制谁可以复用这些经验，它就会越用越好，因为这种信号不需要评审模型或标准答案；但提升主要出现在新任务和旧任务相似的时候。"
+      },
+      "what": {
+        "en": "Coding agents hit the same kinds of failure across sessions, yet each new session starts without what earlier ones learned, and shared memories can leak secrets or carry injected instructions.",
+        "zh": "编码 agent 在不同会话里反复遇到同类失败，但每个新会话都不记得之前学到的东西，而共享记忆又可能泄露机密或夹带注入的指令。"
+      },
+      "how": {
+        "en": "When a check fails, the agent edits and the same check passes, one tool-free model call distills a candidate Experience (lesson plus applicability condition) that enters later sessions of the same actor and workspace only after approval, and a published Skill reaches other agents only after two independent evaluators report qualifying results; on two recurring coding and terminal suites (36 targets, three source histories), Experiences beat no memory by 10.6 and 12.0 points at 24 and 48 calls (significant after Holm correction) with 22–23% fewer calls per solved task. Caveat: the margin over a summary memory built from the same runs (4.6 and 6.9 points) was not significant (p=0.20 and 0.095), all runs used one model, and the nine public benchmarks were adapted subsets; I read the abstract, introduction, transfer results, discussion and conclusion.",
+        "zh": "当一个检查失败、agent 改了代码、同一个检查又通过时，一次不带工具的模型调用会提炼出候选 Experience（经验加适用条件），经批准后才进入同一用户和工作区的后续会话；发布的 Skill 要有两个独立评估者报告合格结果，才会推给其他 agent；在两套重复类编码和终端任务上（36 个目标、三段来源历史），Experiences 在 24 次和 48 次调用预算下分别比无记忆高 10.6 和 12.0 个百分点（经 Holm 校正后显著），每个解决的任务少用 22–23% 的调用。注意：相对于用同样运行记录做的摘要记忆，领先 4.6 和 6.9 个百分点但不显著（p=0.20 和 0.095），全部只用一个模型，九个公开基准是改编后的子集；我读了摘要、引言、迁移结果、讨论和结论。"
+      },
+      "metric": {
+        "en": "+10.6 / +12.0 pp vs no memory; 22–23% fewer calls per solved task",
+        "zh": "比无记忆 +10.6 / +12.0 个百分点；每个解决的任务少 22–23% 调用"
+      },
+      "pills": [
+        {
+          "zh": "成功率提升",
+          "en": "Success gain",
+          "value": "+12.0pp",
+          "tone": "up"
+        },
+        {
+          "zh": "调用节省",
+          "en": "Calls saved",
+          "value": "22–23%",
+          "tone": "up"
+        },
+        {
+          "zh": "对比摘要记忆",
+          "en": "vs summary memory",
+          "value": "+6.9pp (n.s.)",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.07455",
+      "authors": "Guangyuan Wang, Wei Deng, Langlin Wan, Yinling Zhang, Shilong Liu (Mila, McGill, CMU, Ohio State, Columbia, Princeton)",
+      "handle": "@ComputerPapers",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.07455"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/sai-foundation/s-code"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/ComputerPapers"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ComputerPapers/status/2129929130737058189"
+        }
+      ]
+    },
+    {
+      "id": "harness-sensitivity-audit-amazon",
+      "edition": "2026-12-07",
+      "tags": [
+        "harness-search",
+        "evaluation"
+      ],
+      "title": {
+        "en": "Amazon's Harness Sensitivity Audit: One Success Rate Hides How Much the Harness Steers an Agent",
+        "zh": "Amazon 的 Harness Sensitivity Audit：单一成功率掩盖了 harness 对 agent 行为的影响有多大"
+      },
+      "why": {
+        "en": "Small harness choices change agent behaviour far more than a single success rate shows, because agents act on what the harness tells them, so a silent empty result gets answered anyway while an explicit error gets re-checked, and look-alike tools get called by name.",
+        "zh": "harness 的小选择对 agent 行为的影响远比单一成功率显示的大，因为 agent 是按 harness 告诉它的信息行事的：工具静默返回空结果时 agent 照样作答，返回明确错误时才会重新查询，名字相似的工具也会被误调用。"
+      },
+      "what": {
+        "en": "Agents are ranked by one task success rate under one harness, though deployed harnesses differ in how they list tools, report failures and retry.",
+        "zh": "agent 通常只在一个 harness 下用一个任务成功率来排名，但实际部署的 harness 在列工具、报错和重试方式上各不相同。"
+      },
+      "how": {
+        "en": "HSA changes one of 19 harness settings at a time and counts a change only if it moves success beyond reruns of the unchanged harness, while also reading which tools are called, whether values come from observed data, re-checking and recovery; on SOP-Bench across 11 models, 30 look-alike tools cost up to 9 points (24 when shuffled in), agents filled unknowable fields in 94–100% of runs, an explicit error drew 17–73 points more re-queries than a silent blank, and a short re-query rule won back 57–70% of the success lost to transient blanks. Effects differ by model in 18 of 19 changes, and the HSA code is promised only on acceptance; I read the abstract, all results sections, conclusion and limitations.",
+        "zh": "HSA 每次只改 19 个 harness 设置中的一个，只有当成功率的变化超出原 harness 重复运行的噪声时才算数，同时观察调用了哪些工具、取值是否来自看到的数据、是否重新核查以及能否恢复；在 SOP-Bench 上测 11 个模型，30 个仿冒工具最多让成功率下降 9 个百分点（混排时 24 个），agent 在 94–100% 的运行中填写了无从得知的字段，明确的报错比静默空结果多引发 17–73 个百分点的重新查询，一条简短的重新查询规则能挽回 57–70% 因临时空结果损失的成功率。19 项改动中有 18 项的效果因模型而异，HSA 代码要等论文接收后才发布；我读了摘要、全部结果章节、结论和局限。"
+      },
+      "metric": {
+        "en": "Look-alike tools −9 pp (−24 shuffled); errors +17–73 pp re-queries; re-query rule recovers 57–70%",
+        "zh": "仿冒工具 −9 个百分点（混排 −24）；报错多 17–73 个百分点重查；重查规则挽回 57–70%"
+      },
+      "pills": [
+        {
+          "zh": "仿冒工具",
+          "en": "Look-alike tools",
+          "value": "−24pp",
+          "tone": "down"
+        },
+        {
+          "zh": "编造字段",
+          "en": "Invented fields",
+          "value": "94–100%",
+          "tone": "down"
+        },
+        {
+          "zh": "重查规则",
+          "en": "Re-query rule",
+          "value": "57–70%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.06911",
+      "authors": "Rohith Nama, Sai Muralidhar Jayanti, Mohammad Rostami, Rahul Nama, Subhrangshu Nandi (Amazon)",
+      "handle": "@arkyyang",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.06911"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arkyyang"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arkyyang/status/2129950900806717449"
+        }
+      ]
+    },
+    {
+      "id": "harness-shift-evidence-guided-revision",
+      "edition": "2026-12-07",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "HARNESS-SHIFT: Asking for Labels Where Candidate Harness Edits Disagree Helps Little Once Simple Baselines Are Counted",
+        "zh": "HARNESS-SHIFT：在候选 harness 修改意见分歧处请求标注，一旦计入简单基线，帮助很有限"
+      },
+      "why": {
+        "en": "Choosing which cases to label by where competing harness edits disagree can pick the right rule to persist, but on real workflow logs most of the gain comes from simply looking at disagreement cases or from earlier labels, because several edits that pass the same regression tests differ only on a few inputs.",
+        "zh": "根据相互竞争的 harness 修改在哪里产生分歧来挑选标注样本，确实能选出应该保存的规则，但在真实流程日志上，大部分收益其实来自直接查看分歧样本或使用更早的标注，因为通过同一组回归测试的几种修改只在少数输入上有差别。"
+      },
+      "what": {
+        "en": "In self-evolving agents, several edits to a harness rule can pass the same regression tests yet behave differently after a workflow shift, so it is unclear which to keep.",
+        "zh": "在自我进化 agent 中，对 harness 规则的几种修改可能都通过同一组回归测试，但在流程变化后表现不同，所以不清楚该保留哪一个。"
+      },
+      "how": {
+        "en": "The procedure requests outcomes only where admissible edits disagree and saves their consensus with the original policy as a fallback; a symbolic selector recovered the target in all 19 identifiable simulated episodes with 54 labels (a local LLM managed 13), but on ticket logs active selection beat passive sampling by only 3.99 and 0.33 points (the second interval includes zero), random sampling among disagreement cases explained 207 of 288 extra correct predictions, and earlier-period labels matched both results. I read the abstract, introduction, related work, discussion, limitations and conclusion; code is in the arXiv ancillary files.",
+        "zh": "该方法只在可接受的修改之间存在分歧的地方请求结果，并把它们与原策略的共识保存为后备；符号选择器在全部 19 个可识别的模拟场景中用 54 个标注找回了目标规则（本地 LLM 只成功 13 个），但在工单日志上，主动选择只比被动采样高 3.99 和 0.33 个百分点（后者置信区间包含零），288 个额外正确预测中有 207 个可由在分歧样本中随机采样解释，用更早时期的标注也能达到同样结果。我读了摘要、引言、相关工作、讨论、局限和结论；代码在 arXiv 附件中。"
+      },
+      "metric": {
+        "en": "Active vs passive +3.99 / +0.33 pp; earlier labels match both",
+        "zh": "主动 vs 被动 +3.99 / +0.33 个百分点；更早的标注也能追平"
+      },
+      "pills": [
+        {
+          "zh": "可识别场景",
+          "en": "Identifiable",
+          "value": "19/24",
+          "tone": "flat"
+        },
+        {
+          "zh": "工单提升",
+          "en": "Ticket gain",
+          "value": "+3.99pp",
+          "tone": "up"
+        },
+        {
+          "zh": "小提升",
+          "en": "Small gain",
+          "value": "+0.33pp",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.06385",
+      "authors": "Muralidhar Kurni (Anantha Lakshmi Institute of Technology & Sciences), Ramesh Krishnamaneni (IBM)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.06385"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2129811084232061362"
+        }
+      ]
+    },
+    {
+      "id": "learned-behavior-ambient-authority",
+      "edition": "2026-12-07",
+      "tags": [
+        "memory-skills"
+      ],
+      "title": {
+        "en": "Learned Behavior as Ambient Authority: Self-Evolving Agents Leak 1.7–3.2× More Denied Data Without Any Attack, and Scoping Lessons Fixes It",
+        "zh": "学到的行为即环境权限：自我进化 agent 在没有任何攻击的情况下多泄露 1.7–3.2 倍被拒数据，给经验加作用域就能解决"
+      },
+      "why": {
+        "en": "Self-evolving agents start leaking data they should withhold even when nobody attacks them, because a lesson learned while serving one authorization context is reused in every other context, and tagging each lesson with the context it came from removes the extra leakage exactly.",
+        "zh": "即使没有人攻击，自我进化 agent 也会开始泄露本该拒绝提供的数据，因为在一个授权上下文里学到的经验会被用到所有其他上下文中；给每条经验打上来源上下文的标签，就能完全消除这部分额外泄露。"
+      },
+      "what": {
+        "en": "Agents that write their own procedures and memory notes reuse them on later requests, but nothing limits a lesson to the role, purpose and consent under which it was learned.",
+        "zh": "自己撰写流程和记忆笔记的 agent 会在后续请求中复用它们，但没有任何机制把一条经验限制在学到它时的角色、目的和授权范围内。"
+      },
+      "how": {
+        "en": "With feedback that rewarded only task completion and no poisoned data, six generations of learning multiplied policy-denied releases at never-learned contexts by 1.7–3.2 on six open models (7B–32B), with 59–79% of the rise appearing at the first consolidation into memory notes; binding each artifact to its origin's policy key and filtering before retrieval matched the pre-learning agent in all 3,672 out-of-scope comparisons, merely stating the scope in the prompt removed only 30% and 64%, and confinement cost 2–8 points of raw task completion but matched or beat unconfined learning on tasks completed without a denied release. Two preregistered studies (1,280 lineages) plus MIMIC-IV and PKDD'99 records; I read the abstract, results on leakage and on the cost of confinement, and the conclusion.",
+        "zh": "在只奖励完成任务、没有任何数据投毒的条件下，六代学习让六个开源模型（7B–32B）在从未学习过的上下文中泄露被拒数据的次数增加到 1.7–3.2 倍，其中 59–79% 的增幅在第一次把经验整合进记忆笔记时就已出现；把每个产物绑定到其来源的策略键并在检索前过滤后，在全部 3,672 次越界比较中都与学习前的 agent 一致，只在 prompt 里写明作用域只消除了 30% 和 64% 的增幅；限制作用域让原始任务完成率降低 2–8 个百分点，但按“完成且未泄露被拒数据”计算，与不加限制的学习持平或更好。两项预注册研究（1,280 条学习谱系）外加 MIMIC-IV 和 PKDD'99 真实记录；我读了摘要、泄露结果、限制作用域的代价以及结论。"
+      },
+      "metric": {
+        "en": "Denied releases ×1.7–3.2 after 6 generations; scoping removes the rise in 3,672/3,672 checks",
+        "zh": "6 代后被拒数据泄露 ×1.7–3.2；作用域限制在 3,672/3,672 次检查中消除增幅"
+      },
+      "pills": [
+        {
+          "zh": "泄露倍数",
+          "en": "Leak ratio",
+          "value": "1.7–3.2×",
+          "tone": "down"
+        },
+        {
+          "zh": "作用域修复",
+          "en": "Scoped fix",
+          "value": "3,672/3,672",
+          "tone": "up"
+        },
+        {
+          "zh": "任务代价",
+          "en": "Task cost",
+          "value": "−2–8pp",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.07857",
+      "authors": "Faouzi El Yagoubi, Alejandro Quintero et al. (Polytechnique Montréal)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.07857"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2129820270047203451"
+        },
+        {
+          "zh": "X 原帖（评论）",
+          "en": "X Post (commentary)",
+          "url": "https://x.com/eforus_overseer/status/2129934596884300102"
+        }
+      ]
+    },
     {
       "id": "h-search-stateful-search-harness",
       "edition": "2026-12-06",
