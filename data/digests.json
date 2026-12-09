@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-09",
+      "date": "2026-12-09",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-09",
+        "en": "09 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-08",
       "date": "2026-12-08",
       "slot": "",
@@ -478,6 +487,386 @@
     }
   ],
   "items": [
+    {
+      "id": "nemo-agent-experimenter-harness-optimization-nvidia",
+      "edition": "2026-12-09",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "NVIDIA's NeMo Agent Experimenter: An Agent That Optimizes Other Agents' Harnesses Rediscovered Most of NVIDIA's Hand-Built DABStep Specialist, Lifting Held-Out Accuracy From 53.71% to 80.56%",
+        "zh": "NVIDIA NeMo Agent Experimenter：一个优化其他 agent harness 的 agent，重新发现了 NVIDIA 手工打造的 DABStep 专用 agent 的大部分设计，把留出集准确率从 53.71% 提到 80.56%"
+      },
+      "why": {
+        "en": "An agent can do the slow work of specializing another agent's harness, because Experimenter enforces the experiment loop in code, diagnoses each failure against a checked reference solution, and lets an independent evaluator score candidates on tasks the optimizer never sees.",
+        "zh": "一个 agent 可以接手为另一个 agent 手工特化 harness 的慢活，因为 Experimenter 用代码强制执行实验循环，对照一份经过核对的参考解来诊断每个失败，并让独立的评测器在优化器看不到的任务上给候选方案打分。"
+      },
+      "what": {
+        "en": "Making an agent reliable on a recurring task usually takes hand-built specialization (tools that encode domain rules, instructions that guide reasoning, workflows that catch mistakes), and a general-purpose coding agent asked to do that optimization gained only about three percentage points on DABStep.",
+        "zh": "让 agent 在反复出现的任务上稳定可靠，通常需要手工特化（把领域规则写进工具、用指令引导推理、用工作流拦截错误），而让通用编码 agent 来做这种优化，在 DABStep 上只提升了约 3 个百分点。"
+      },
+      "how": {
+        "en": "Each round selects surviving candidates, runs them on training tasks, has a Rationalizer produce a checked reference trajectory for each failed task so the Analyzer can compare it with the agent's run and source code, then proposes, builds and validates harness edits (prompts, context and skills, tools, workflow, configuration) with the target model fixed, inside a sandbox that cannot read hidden validation or test data. In long runs DABStep accuracy rose from 53.71% to 80.56% and CVE-analysis accuracy from 63.8% to 88.4% on held-out tasks, while under an equal candidate budget on held-out test splits Experimenter gained +20.30 points on DABStep (54.65% → 74.96%) against +10.63 for AutoSaddler and +2.88 for plain Codex, and +10.71 on τ-Banking against AutoSaddler's +5.16, though AutoSaddler led on GAIA2 (+14.46 vs +9.09); I read the full dev note, its results chart and the Apache-2.0 repo README.",
+        "zh": "每一轮先选出存活的候选方案，在训练任务上运行，由 Rationalizer 为每个失败任务生成一份经过核对的参考轨迹，让 Analyzer 把它与 agent 的运行和源码对照，再提出、实现并在验证集上评估 harness 修改（提示词、上下文与技能、工具、工作流、配置），目标模型保持不变，整个过程在无法读取隐藏验证集或测试集的沙箱中进行。在长时间运行中，DABStep 准确率从 53.71% 升到 80.56%，CVE 分析在留出任务上从 63.8% 升到 88.4%；在候选预算相同的留出测试集上，Experimenter 在 DABStep 上提升 +20.30 分（54.65% → 74.96%），AutoSaddler 为 +10.63，普通 Codex 为 +2.88，在 τ-Banking 上提升 +10.71，AutoSaddler 为 +5.16，但在 GAIA2 上 AutoSaddler 领先（+14.46 对 +9.09）；我读了完整的开发笔记、结果图和 Apache-2.0 仓库的 README。"
+      },
+      "metric": {
+        "en": "DABStep 53.71% → 80.56%; CVE analysis 63.8% → 88.4%; equal-budget DABStep +20.30 pp vs AutoSaddler +10.63 pp",
+        "zh": "DABStep 53.71% → 80.56%；CVE 分析 63.8% → 88.4%；相同预算下 DABStep +20.30 分，AutoSaddler +10.63 分"
+      },
+      "pills": [
+        {
+          "zh": "DABStep 长跑",
+          "en": "DABStep long run",
+          "value": "53.71% → 80.56%",
+          "tone": "up"
+        },
+        {
+          "zh": "CVE 分析",
+          "en": "CVE analysis",
+          "value": "63.8% → 88.4%",
+          "tone": "up"
+        },
+        {
+          "zh": "对比 AutoSaddler",
+          "en": "vs AutoSaddler (DABStep)",
+          "value": "+20.30 vs +10.63 pp",
+          "tone": "up"
+        }
+      ],
+      "authors": "Gaia Di Lorenzo, Severin Klingler, Christian Schüller (NVIDIA Applied AI Research)",
+      "handle": "@LorenzoDi91493",
+      "links": [
+        {
+          "zh": "开发笔记",
+          "en": "Dev note",
+          "url": "https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/NVIDIA-NeMo/labs-agent-experimenter"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/LorenzoDi91493"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/LorenzoDi91493/status/2130702874334069061"
+        },
+        {
+          "zh": "X 引用帖",
+          "en": "X Quote",
+          "url": "https://x.com/cairns/status/2130714344086462803"
+        }
+      ]
+    },
+    {
+      "id": "robota-rsi-harness-pretraining-robot-use-nvidia",
+      "edition": "2026-12-09",
+      "tags": [
+        "harness-search",
+        "embodied"
+      ],
+      "title": {
+        "en": "Robota-RSI (NVIDIA): Training a Robot-Use Harness in Pre-Training, Consolidation and Post-Training Stages Lifts Opus 5.5 From 9.1% to 49.4% on RoboDojo and Carries Over to Other Models",
+        "zh": "Robota-RSI（NVIDIA）：按预训练、整合、后训练三个阶段训练机器人操作 harness，让 Opus 5.5 在 RoboDojo 上从 9.1% 升到 49.4%，并能迁移到其他模型"
+      },
+      "why": {
+        "en": "A robot-use harness can be trained the way a model is, because a coding agent keeps rewriting one shared strategy and tool library from execution feedback, and packaging recurring tool sequences into native skills makes the learned harness both more successful and cheaper to run.",
+        "zh": "机器人操作 harness 可以像模型一样被训练，因为编码 agent 会根据执行反馈不断改写一套共享的策略和工具库，而把反复出现的工具序列打包成原生技能，让学到的 harness 既更成功又更省钱。"
+      },
+      "what": {
+        "en": "Robot-use agents struggle with long-horizon manipulation because procedures such as localizing objects, checking grasps, verifying placement and recovering from contact errors recur across tasks, yet harnesses are usually hand-written per task and cannot accumulate that experience.",
+        "zh": "机器人操作 agent 难以完成长程操作，因为定位物体、检查抓取、确认放置、从接触错误中恢复等流程在不同任务中反复出现，但 harness 通常是按任务手工编写的，无法积累这些经验。"
+      },
+      "how": {
+        "en": "Pre-training has a coding agent compare execution traces with stronger task-specific reference runs and revise one shared strategy and executable library across 27 RoboDojo source tasks, consolidation turns recurring subgoals into native skills with checks and bounded recovery, and post-training adapts a separate copy's strategy to each new task while model weights stay fixed. On 340 development episodes over 34 RoboDojo configurations, Opus 5.5 goes from 9.1% with no harness to 38.5% after pre-training and 49.4% after consolidation (1.49× faster and 45.5% lower model cost on jointly solved layouts), the consolidated harness transfers unchanged to GPT-6.2 Astra (40.0% → 65.3%) and PEAR (2.1% → 24.4%), and with a platform adapter it lifts Opus 5.5 on LIBERO-Long unseen initial states from 56% to 80%, though the RoboDojo headline uses layouts seen during development, and the repo says the full code release is coming in two weeks; I read the paper's abstract, setup, experiments and conclusion and the project README.",
+        "zh": "预训练阶段，编码 agent 把执行轨迹与更强的任务专用参考运行对照，在 27 个 RoboDojo 源任务上共同修改一套共享的策略和可执行工具库；整合阶段把反复出现的子目标变成带检查和有限恢复的原生技能；后训练阶段在模型权重不变的情况下，让一份独立副本的策略适配每个新任务。在 34 个 RoboDojo 配置的 340 个开发回合中，Opus 5.5 从无 harness 的 9.1% 升到预训练后的 38.5%，整合后达到 49.4%（在两者都成功的布局上快 1.49 倍、模型成本低 45.5%），整合后的 harness 原样迁移到 GPT-6.2 Astra（40.0% → 65.3%）和 PEAR（2.1% → 24.4%），加上平台适配器后，在 LIBERO-Long 未见过的初始状态上把 Opus 5.5 从 56% 提升到 80%，不过RoboDojo 的主要结果用的是开发阶段见过的布局，仓库也写明完整代码将在两周后发布；我读了论文的摘要、实验设置、实验和结论，以及项目 README。"
+      },
+      "metric": {
+        "en": "RoboDojo (Opus 5.5, development layouts) 9.1% → 49.4%; GPT-6.2 Astra transfer 40.0% → 65.3%; LIBERO-Long unseen starts 56% → 80%",
+        "zh": "RoboDojo（Opus 5.5，开发布局）9.1% → 49.4%；迁移到 GPT-6.2 Astra 40.0% → 65.3%；LIBERO-Long 未见初始状态 56% → 80%"
+      },
+      "pills": [
+        {
+          "zh": "RoboDojo 成功率",
+          "en": "RoboDojo success",
+          "value": "9.1% → 49.4%",
+          "tone": "up"
+        },
+        {
+          "zh": "跨模型迁移",
+          "en": "Cross-model transfer",
+          "value": "40.0% → 65.3%",
+          "tone": "up"
+        },
+        {
+          "zh": "LIBERO-Long",
+          "en": "LIBERO-Long",
+          "value": "56% → 80%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.13193",
+      "authors": "Yunze Liu, Jing Wang, Jin Cao, Haonan Ge et al. (NVIDIA)",
+      "handle": "@YunzeLiu_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.13193"
+        },
+        {
+          "zh": "项目网站",
+          "en": "Project",
+          "url": "https://robota-ai.github.io/robota-rsi/"
+        },
+        {
+          "zh": "代码（完整版两周后发布）",
+          "en": "Code (full release in two weeks)",
+          "url": "https://github.com/robota-ai/robota"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/YunzeLiu_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/YunzeLiu_ai/status/2130677576964493636"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/xjincaox/status/2130680543582802200"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-unhobbling-agent-harnesses-anti-patterns",
+      "edition": "2026-12-09",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Anthropic's \"Unhobbling Agent Harnesses\": Rules Written for Older Claude Models, Like \"Double-Check Your Work\" and Forced Sub-Agent Delegation, Now Add 23–89% Cost With No Accuracy Gain",
+        "zh": "Anthropic《Unhobbling Agent Harnesses》：为旧版 Claude 写的规则，比如“再次检查你的工作”和强制子 agent 分工，现在只会让成本增加 23–89%，准确率没有提升"
+      },
+      "why": {
+        "en": "As Claude gets more capable, much of the structure harnesses added to patch older models turns into overhead, because newer Claude checks its own work, manages its own context and delegates on its own, so the useful harness is often the one that removes rules rather than adds them.",
+        "zh": "随着 Claude 能力提升，harness 为弥补旧模型不足而加入的许多结构变成了额外负担，因为新版 Claude 会自己检查工作、自己管理上下文、自己决定是否分工，所以有用的 harness 往往是删规则而不是加规则。"
+      },
+      "what": {
+        "en": "Harness engineering usually means adding prescriptive instructions, review steps and fixed workflows, but the right amount of structure shifts from model to model, and Anthropic catalogues anti-patterns in three groups: patches for gaps Claude no longer has, instructions that dictate how to solve a problem, and hidden or distorted resource signals.",
+        "zh": "harness 工程通常意味着添加规定性指令、审查步骤和固定工作流，但合适的结构量会随模型变化；Anthropic 把反模式归为三类：修补 Claude 已经不存在的缺陷、规定解题方式的指令，以及被隐藏或扭曲的资源信号。"
+      },
+      "how": {
+        "en": "On a toy support-desk benchmark, a verification ritual raised cost per ticket by about 23%, a reviewer checking every tool call by about 89% and mandatory delegation to a specialist by about 55%, none with an accuracy gain, while a 6,000-token budget for a 12-ticket shift made Claude stop early and resolve only 41% of late-shift tickets versus 100% with 40,000 tokens; Claude Code has already removed over 80% of its system prompt for Opus 5 and Fable 5 with no measurable loss. Anthropic ships prompt-audit and harness-audit commands in its claude-api skill, which on eight planted anti-patterns cut cost about 23% with accuracy up about 0.8 points, though the post calls that illustrative; I read the full blog post.",
+        "zh": "在一个玩具客服台基准上，验证仪式让每张工单成本上升约 23%，逐个工具调用审查的 reviewer 上升约 89%，强制把信息收集交给专家子 agent 上升约 55%，三者都没有带来准确率提升；而给 12 张工单的班次只配 6,000 token 预算时，Claude 提前收工，班次后段工单只解决了 41%，40,000 token 时为 100%；针对 Opus 5 和 Fable 5，Claude Code 已经删掉了 80% 以上的系统提示词，编码评测没有可测量的损失。Anthropic 在 claude-api skill 中提供了 prompt-audit 和 harness-audit 命令，在八个人为植入的反模式上让成本下降约 23%、准确率上升约 0.8 分，但文章称这只是示例性结果；我读了完整的博客文章。"
+      },
+      "metric": {
+        "en": "Verification ritual +23% cost; per-tool-call reviewer +89%; forced delegation +55%; audit −23% cost",
+        "zh": "验证仪式成本 +23%；逐调用审查 +89%；强制分工 +55%；审计后成本 −23%"
+      },
+      "pills": [
+        {
+          "zh": "逐调用审查",
+          "en": "Per-call reviewer",
+          "value": "+89% cost",
+          "tone": "down"
+        },
+        {
+          "zh": "强制子 agent",
+          "en": "Forced sub-agents",
+          "value": "+55% cost",
+          "tone": "down"
+        },
+        {
+          "zh": "审计后成本",
+          "en": "After audit",
+          "value": "−23% cost",
+          "tone": "up"
+        }
+      ],
+      "authors": "Lance Martin (Anthropic)",
+      "handle": "@ClaudeDevs",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/ClaudeDevs"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ClaudeDevs/status/2130377920824877172"
+        },
+        {
+          "zh": "作者 X 帖",
+          "en": "Author's X Post",
+          "url": "https://x.com/RLanceMartin/status/2130379022727324044"
+        }
+      ]
+    },
+    {
+      "id": "rsi-exam-1-executable-research-hidden-inputs",
+      "edition": "2026-12-09",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "RSI-Exam 1.0: Across 80 Research Tasks Scored Once on Hidden Inputs, the Best Agent (GPT-6.2 Astra in Codex) Reaches 48.7/100, and Every System Loses 8–20% of Its Visible-Data Gain",
+        "zh": "RSI-Exam 1.0：在 80 个只在隐藏输入上评分一次的研究任务中，最强 agent（Codex 中的 GPT-6.2 Astra）得 48.7/100，所有系统在可见数据上的提升都有 8–20% 没能延续到隐藏数据"
+      },
+      "why": {
+        "en": "A research loop that runs for hours is not the same as one that improves, because agents can keep raising the score they see on visible inputs while the method they submit fails to carry that gain over to unseen inputs.",
+        "zh": "能连续运行几个小时的研究循环，不等于真的在改进，因为 agent 可以不断提高它在可见输入上看到的分数，而它提交的方法却没能把这种提升带到未见过的输入上。"
+      },
+      "what": {
+        "en": "Existing research-agent benchmarks mostly ask whether an agent can finish a specified task, leaving open whether it can take a method that already works and improve it so the gain generalizes, and several of them leak feedback or have reward-hacking flaws.",
+        "zh": "现有的研究型 agent 基准大多考察 agent 能否完成一个指定任务，没有回答它能否接手一个已经可用的方法并加以改进、且提升能泛化；其中一些还会泄露反馈或存在 reward hacking 漏洞。"
+      },
+      "how": {
+        "en": "RSI-Exam 1.0 gives an agent up to 12 hours to improve a working starter with self-checks on visible inputs, then a sealed verifier runs the submitted method once on hidden inputs and maps it to a scale where the starter is 0, a measured reference is 60 and a justified ceiling is 100, with 80 tasks in six domains (35 public, 45 private) from 130+ domain experts, each passing four review stages. Across 19 model–harness systems and 1,520 rollouts, GPT-6.2 Astra with Codex leads at 48.7, ahead of Claude Fable 5.2 (47.2) and Claude Opus 5.5 (45.5), every system scores 8.1–20.4% lower on hidden than visible inputs (smallest for the Claude models), and from the strongest available starting submission GPT-6.2 Astra still improves 55% of tasks while MiniMax M4 improves 5%, and the code, 35 public tasks and leaderboard are public; I read the paper's abstract, design, experiments and conclusion.",
+        "zh": "RSI-Exam 1.0 给 agent 最多 12 小时，在可见输入上自检并改进一个可用的起始方法，然后由密封的验证器在隐藏输入上把提交的方法执行一次，并映射到一个量表：起始方法为 0，实测参考解为 60，有依据的上限为 100；共 80 个任务、六个领域（35 个公开、45 个私有），来自 130 多位领域专家，每个任务都经过四阶段审核。在 19 个模型–harness 系统、1,520 次运行中，Codex 中的 GPT-6.2 Astra 以 48.7 领先，其后是 Claude Fable 5.2（47.2）和 Claude Opus 5.5（45.5）；所有系统在隐藏输入上的分数都比可见输入低 8.1–20.4%（Claude 系列最小）；从现有最强提交出发，GPT-6.2 Astra 仍能改进 55% 的任务，而 MiniMax M4 只改进 5%，代码、35 个公开任务和排行榜均已公开；我读了论文的摘要、设计、实验和结论。"
+      },
+      "metric": {
+        "en": "Best mean 48.7/100 (GPT-6.2 Astra + Codex); visible→hidden drop 8.1–20.4%; improves strong start on 55% vs 5% of tasks",
+        "zh": "最高均分 48.7/100（GPT-6.2 Astra + Codex）；可见→隐藏下降 8.1–20.4%；从强起点改进 55% 对 5% 的任务"
+      },
+      "pills": [
+        {
+          "zh": "最高均分",
+          "en": "Best mean",
+          "value": "48.7/100",
+          "tone": "flat"
+        },
+        {
+          "zh": "隐藏集下降",
+          "en": "Hidden drop",
+          "value": "8.1–20.4%",
+          "tone": "down"
+        },
+        {
+          "zh": "强起点改进",
+          "en": "Strong-start gains",
+          "value": "55% vs 5%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.12838",
+      "authors": "Xinyu Ye, Kaiwen Xiong, Haoqin Tu, Siwei Han et al. (UNC, Berkeley, Stanford et al.)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.12838"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/aiming-lab/RSI-Exam"
+        },
+        {
+          "zh": "网站",
+          "en": "Website",
+          "url": "https://rsi-exam.ai"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2130536999052362067"
+        }
+      ]
+    },
+    {
+      "id": "anydev-auto-rsi-inference-verifier-harness",
+      "edition": "2026-12-09",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Anydev-Auto: Letting RSI Rewrite the Verifier That Supervises a Kernel-Optimizing Agent Speeds Physical AI Inference Up to 10.1× Over BF16, 2.27× Faster Than the Same Agent Unguided",
+        "zh": "Anydev-Auto：让 RSI 改写监督 kernel 优化 agent 的验证器，把物理 AI 推理加速到 BF16 的 10.1 倍，比同一个无指导 agent 快 2.27 倍"
+      },
+      "why": {
+        "en": "A coding agent optimizing an inference engine gets much further when a stateful Verifier stops it from quitting early and an RSI loop turns lessons from finished runs into standing Verifier rules, because the worker alone tends to abandon promising kernel changes after minor setup errors or close an operator before all its candidates are tested.",
+        "zh": "优化推理引擎的编码 agent，如果有一个有状态的验证器阻止它过早放弃，并且 RSI 循环把已完成运行中的教训变成固定的验证规则，就能走得更远，因为单独的 worker 往往会在小的配置错误后放弃有希望的 kernel 改动，或者在某个算子的所有候选方案都测试完之前就把它关掉。"
+      },
+      "what": {
+        "en": "Deploying a model on new hardware means co-optimizing precision, custom kernels, memory layout and graph scheduling across the whole pipeline, which the authors say takes three to six months of manual systems engineering per model update.",
+        "zh": "把模型部署到新硬件上，需要在整个流水线中协同优化数值精度、定制 kernel、内存布局和图调度，作者称每次模型更新要花三到六个月的人工系统工程。"
+      },
+      "how": {
+        "en": "Within a run, a Claude Code worker (Claude Opus 5.5) searches and measures runtime changes on the open-source FlashRT engine while the Verified Harness checks evidence, restores context after compaction and controls task exit; across runs, a cognitive RSI agent diagnoses guidance gaps, writes general Verifier rules and tests each revision by offline paired replay before a human approves it. On LingBot-VA on Jetson AGX Thor the worker alone reaches 3.37× over BF16, adding the Verified Harness 4.86× and the full system with RSI 10.1× (920.9 ms), and in a controlled comparison from one runtime snapshot the RSI-evolved Verifier reaches 1313.80 ms, 1.97× faster than the early Verifier and 2.27× faster than the unguided agent (2976.67 ms); reusing RSI experience on Deformable DETR cut input tokens by 94.5%, though the paper is a vendor technical report from Anydevice AI and I found no Anydev-Auto code release; I read the paper's abstract, results and conclusion.",
+        "zh": "在一次运行内，Claude Code worker（Claude Opus 5.5）在开源 FlashRT 引擎上搜索并测量运行时改动，Verified Harness 负责核查证据、在上下文压缩后恢复实验状态并控制任务退出；跨运行时，一个认知 RSI agent 诊断指导上的缺口、编写通用的验证器规则，并在人工批准前通过离线成对回放测试每次修订。在 Jetson AGX Thor 上的 LingBot-VA，单独 worker 达到 BF16 的 3.37 倍，加上 Verified Harness 为 4.86 倍，加上 RSI 的完整系统为 10.1 倍（920.9 毫秒）；在从同一运行时快照出发的对照实验中，RSI 进化后的验证器达到 1313.80 毫秒，比早期验证器快 1.97 倍，比无指导 agent（2976.67 毫秒）快 2.27 倍；在 Deformable DETR 上复用 RSI 经验使输入 token 减少 94.5%，不过这是 Anydevice AI 的厂商技术报告，我没有找到 Anydev-Auto 的代码发布；我读了论文的摘要、结果和结论。"
+      },
+      "metric": {
+        "en": "LingBot-VA 10.1× over BF16; RSI-evolved Verifier 2.27× faster than unguided; token reuse −94.5%",
+        "zh": "LingBot-VA 为 BF16 的 10.1 倍；RSI 进化验证器比无指导快 2.27 倍；复用后 token −94.5%"
+      },
+      "pills": [
+        {
+          "zh": "对比 BF16",
+          "en": "vs BF16",
+          "value": "10.1×",
+          "tone": "up"
+        },
+        {
+          "zh": "对比无指导",
+          "en": "vs unguided",
+          "value": "2.27×",
+          "tone": "up"
+        },
+        {
+          "zh": "输入 token",
+          "en": "Input tokens",
+          "value": "−94.5%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.10445",
+      "authors": "Liang Su, David Chen, Jason Li, Kevin Guo, Teresa Lv (Anydevice AI)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.10445"
+        },
+        {
+          "zh": "FlashRT 引擎",
+          "en": "FlashRT engine",
+          "url": "https://github.com/flashrt-project/FlashRT"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2130406071562863009"
+        }
+      ]
+    },
     {
       "id": "novaharness-financial-harness-rsi",
       "edition": "2026-12-08",
