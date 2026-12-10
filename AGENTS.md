@@ -31,7 +31,8 @@ A clean checkout has no `research/` directory. Tests that read those pages error
 
 - One edition per date. The first `append` of a date creates it at the front of the file. A later `append` of the same date prepends the new cards and keeps that morning's cards. `--replace-edition` overwrites the date.
 - The schedule is 09:00 and 18:00 UTC+0. Write those times as UTC+0.
-- One email language per subscriber, `zh` or `en`. The daily send is one run a day, in the evening, started by hand from the Pages workflow. A push syncs Resend and does not send. The send script skips a language that already has a live broadcast for that day.
+- One email language per subscriber, `zh` or `en`. The daily digest job runs `python3 scripts/send_newsletter_resend.py --send` once a day, around 18:00 UTC, after it publishes and syncs. It checks Resend broadcasts first, and the script's guard refuses a second send for the same day. A push to `main` syncs Resend and does not send. The Pages `workflow_dispatch` input `send_newsletter` is only a manual fallback.
+- A card may set `short_title` to `{"zh", "en"}`. The daily digest job may write it. When a language has a non-empty short title, that research page's `<title>` uses it; otherwise the title is shortened for a search result. The heading stays the full `title`. `check` requires both languages when the field is present.
 - The reader has no mark-read control and no bookmark control.
 - A card permalink is `https://yanhua.ai/?mode=deck#<id>` (`&lang=en` when the page is English).
 - A card uses only the topic ids in `tags` at the top of `data/digests.json`. `check` and `append` reject any other tag. Add a new topic to that list first.

@@ -27,6 +27,7 @@ An edition file looks like:
       "edition": "2026-10-28",
       "tags": ["harness-search"],
       "title": {"zh": "……", "en": "……"},
+      "short_title": {"zh": "短标题", "en": "Short title"},
       "what": {"zh": "一句问题。", "en": "One sentence on the problem."},
       "how": {"zh": "一两句机制，关键数字放这里。", "en": "One or two sentences on the mechanism and the key numbers."},
       "why": {"zh": "一句人话结论。", "en": "One human-readable sentence stating the conclusion."},
@@ -39,6 +40,11 @@ An edition file looks like:
     }
   ]
 }
+
+short_title is optional. The daily digest job may write it. When a language's
+value is non-empty, that research page uses it as <title>; otherwise the
+page shortens title. The visible heading stays the full title. If the
+field is present, check requires a non-empty zh and en.
 
 Each calendar date is one edition. append canonicalizes the id to that
 date, clears slot, and strips 早间版 / 晚间版 / Morning / Evening from
@@ -176,6 +182,10 @@ def problems(doc: dict) -> list[str]:
                 count = sentence_count(str(block[lang]))
                 if not lo <= count <= hi:
                     errors.append(f"{ident}: {key}.{lang} has {count} sentences, want {lo}-{hi}")
+        short = item.get("short_title")
+        if short is not None:
+            if not isinstance(short, dict) or not str(short.get("zh", "")).strip() or not str(short.get("en", "")).strip():
+                errors.append(f"{ident}: short_title needs non-empty zh and en")
         if not item.get("tags"):
             errors.append(f"{ident}: no tags")
         for tag in item.get("tags") or []:

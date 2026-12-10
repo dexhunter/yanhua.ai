@@ -127,6 +127,36 @@ class StaticResearchTests(unittest.TestCase):
         self.assertEqual(build_research.shorten('Short title', 60), 'Short title')
         self.assertEqual(build_research.shorten('Evolving a harness lets a frozen model win ' * 3, 60), 'Evolving a harness lets a frozen model win Evolving a…')
 
+    def test_short_title_is_optional_and_used_for_the_document_title(self):
+        import update_digest
+        item = copy.deepcopy(self.item)
+        item['short_title'] = {'en': 'Search & Evolve <fast>', 'zh': '短标题'}
+        page = build_research.article(item, self.edition, 'en')
+        self.assertIn('<title>Search &amp; Evolve &lt;fast&gt; · Yanhua Daily</title>', page)
+        self.assertIn(f'<h1>{build_research.inline_text(item["title"]["en"])}</h1>', page)
+        doc = Links()
+        doc.feed(page)
+        meta = {attrs.get('property') or attrs.get('name'): attrs['content'] for tag, attrs in doc.tags if tag == 'meta' and 'content' in attrs}
+        self.assertEqual(meta['og:title'], item['title']['en'])
+        zh = build_research.article(item, self.edition, 'zh')
+        self.assertIn('<title>短标题 · 演化日报</title>', zh)
+        self.assertIn(f'<h1>{build_research.inline_text(item["title"]["zh"])}</h1>', zh)
+
+        blank = copy.deepcopy(self.item)
+        blank['title']['en'] = 'Evolving a harness lets a frozen model win ' * 3
+        blank['short_title'] = {'en': '   ', 'zh': ''}
+        fallen = build_research.article(blank, self.edition, 'en')
+        self.assertEqual(fallen.split('<title>')[1].split(' · ')[0], 'Evolving a harness lets a frozen model win Evolving a…')
+        self.assertIn(f'<h1>{blank["title"]["en"]}</h1>', fallen)
+
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        dataset['items'][0]['short_title'] = {'zh': '短标题', 'en': 'Short title'}
+        self.assertEqual(update_digest.problems(dataset), [])
+        dataset['items'][0]['short_title'] = 'Short title'
+        self.assertIn('short_title', update_digest.problems(dataset)[0])
+        dataset['items'][0]['short_title'] = {'zh': '短标题'}
+        self.assertTrue(any('short_title' in line for line in update_digest.problems(dataset)))
+
     def test_robots_states_signals_and_not_found_page_is_not_indexed(self):
         robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
         rules = [line for line in robots.splitlines() if line and not line.startswith('#')]

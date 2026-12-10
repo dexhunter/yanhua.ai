@@ -72,7 +72,7 @@ GitHub Pages 从仓库根目录发布这些静态文件。`CNAME` 是 `yanhua.ai
 
 晚上把当天这一版经 Resend 寄出，每位读者每天只收一封，而且只用一种语言。页面上每天只有一期，09:00 与 18:00（UTC+0）各往这一期前面追加一次。订阅时在小窗里选邮件语言（中文或 English，默认跟随当前页面语言）。中文邮件的发件人是 `演化日报 <digest@yanhua.ai>`，标题形如 `演化日报 · 2026-11-11 · 9 篇`；英文邮件的发件人是 `Yanhua Daily <digest@yanhua.ai>`，标题形如 `Yanhua Daily · 11 Nov 2026 · 9 papers`。正文、链接文字和页脚都只用所选语言。页面上没有常驻订阅按钮。滚到靠近页尾时，右下角用 `dialog.show()` 打开一扇不挡阅读的小窗。表单 `POST` 到 [https://subscribe.yanhua.ai](https://subscribe.yanhua.ai)，正文是 `{email, lang, source}`，`lang` 为 `zh` 或 `en`。Worker 把语言记在 Resend 联系人属性 `lang` 上，并让联系人只留在一个语言分组里（`Email language: 中文` 或 `Email language: English`）；没有语言记录的旧订阅者按中文处理。`RESEND_API_KEY` 只放在 Worker 和 GitHub Actions 里。
 
-普通的 Pages 部署只同步带 `subscribe` 标签的 Issue。要发信，在 Actions 里手动运行 workflow，并勾上 “Email the latest edition through Resend”。
+普通的 Pages 部署只同步带 `subscribe` 标签的 Issue，并不发信。每日摘要任务在发布并同步之后，于大约 18:00 UTC 运行一次 `python3 scripts/send_newsletter_resend.py --send`。它会先检查 Resend 里已有的广播，脚本的防护也会拒绝同一天的第二次发送。workflow_dispatch 的 “Email the latest edition through Resend” 只是手动补发。
 
 ### ❯ RSS / JSON
 

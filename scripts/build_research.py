@@ -27,6 +27,16 @@ def text(value: object) -> str:
     return html.escape(plain(value), quote=True)
 
 
+def search_title(item: dict, lang: str) -> str:
+    """Document title for a card: its short title when that language has one, otherwise a cut of the full title."""
+    block = item.get("short_title")
+    if isinstance(block, dict):
+        value = plain(block.get(lang) or "").strip()
+        if value:
+            return value
+    return shorten(item["title"][lang], 60)
+
+
 def shorten(value: object, width: int) -> str:
     """Cut text to what a search result shows, at a word or punctuation break; a CJK character counts as two."""
     value = plain(value).strip()
@@ -148,12 +158,12 @@ def structured_data(item: dict, edition: dict, lang: str, path: str) -> str:
     return f'<script type="application/ld+json">{body}</script>\n'
 
 
-def page_head(title: str, lang: str, path: str, description: str, alternate: str | None = None, extra: str = "", kind: str = "") -> str:
+def page_head(title: str, lang: str, path: str, description: str, alternate: str | None = None, extra: str = "", kind: str = "", document_title: str | None = None) -> str:
     canonical = html.escape(SITE + path, quote=True)
     site_name = '演化日报' if lang == 'zh' else 'Yanhua Daily'
     summary = text(description)
     short_summary = html.escape(shorten(description, 160), quote=True)
-    short_title = html.escape(shorten(title, 60), quote=True)
+    short_title = html.escape(shorten(title, 60) if document_title is None else document_title, quote=True)
     alternates = ""
     if alternate:
         links = {lang: path, ("en" if lang == "zh" else "zh"): alternate}
@@ -224,7 +234,7 @@ def article(item: dict, edition: dict, lang: str, tags: list[dict] | None = None
             for other, other_edition in related
         )
         related_section = f'\n<section class="related"><h2>{"相关摘要" if lang == "zh" else "Related summaries"}</h2><ul class="archive-list">{rows}</ul></section>'
-    return page_head(title, lang, path, item["why"][lang], f"/research/{ident}/{other}.html", structured_data(item, edition, lang, path)) + f'''
+    return page_head(title, lang, path, item["why"][lang], f"/research/{ident}/{other}.html", structured_data(item, edition, lang, path), document_title=search_title(item, lang)) + f'''
 <body><header class="site-header"><nav aria-label="Navigation"><a class="brand" href="/">{'演化日报' if lang == 'zh' else 'Yanhua Daily'}</a><span><a href="/research/index.html">{labels[5]}</a> · <a href="/research/{ident}/{other}.html" lang="{'en' if other == 'en' else 'zh-Hans'}">{labels[7]}</a></span></nav></header>
 <main><article><p class="edition">{edition_label}</p><h1>{inline_text(title)}</h1><p class="byline">{summary_label}</p>{byline}{topics}
 <section class="takeaway"><h2>{labels[0]}</h2><p>{inline_text(item['why'][lang])}</p></section>
