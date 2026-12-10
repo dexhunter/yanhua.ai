@@ -1,6 +1,6 @@
 # Workflow
 
-`data/digests.json` is the source of truth for editions and cards. There is no `digest.json` at the repository root. The page’s first file, `data/digests.js`, is `window.YANHUA_DIGESTS`: the full edition list and the cards from the newest 7 editions. Older cards are `window.YANHUA_DIGESTS_ARCHIVE` in the committed file `data/digests-archive.js`.
+`data/digests.json` is the source of truth for editions and cards. There is no `digest.json` at the repository root. The page’s first file, `data/digests.js`, is `window.YANHUA_DIGESTS`: the full edition list and the cards from the newest 7 editions. Older cards are `window.YANHUA_DIGESTS_ARCHIVE` in `data/digests-archive.js`. The build writes both files and neither is committed.
 
 On 2026-12-10 the file held 48 editions and 344 cards, from `2026-10-22` through `2026-12-10`. Every edition `id` is the calendar date. `slot` is `""`. `label.zh` is that date and `label.en` is the same day as `10 Dec 2026`.
 
@@ -102,23 +102,25 @@ python3 scripts/update_digest.py build
 
 `build` validates, then writes the outputs below. On this dataset it prints `built 344 cards, 48 editions`.
 
-### Files the build rewrites and that are committed
+### Files the build writes
+
+None of these is committed. `.gitignore` lists them, and the Pages workflow builds them before the artifact is uploaded. A clean checkout has none of them, so run `build` before opening the page locally.
 
 | Path | What `build` writes |
 | --- | --- |
+| `index.html` | The homepage, from `index.template.html`: the block between `<!-- latest-edition:start -->` and `<!-- latest-edition:end -->` is filled in, and `/assets/app.css`, `/assets/app.js`, `/data/config.js`, and `/data/digests.js` get a `?v=` token |
 | `data/digests.js` | `window.YANHUA_DIGESTS`: every edition, the cards from the newest 7 (`RECENT_EDITIONS`), and an `archive` pointer at the older file. Compact JSON. |
 | `data/digests-archive.js` | `window.YANHUA_DIGESTS_ARCHIVE`: the cards outside those 7 editions. Compact JSON. |
 | `feed.xml` | RSS 2.0 feed of the newest 60 cards (`FEED_ITEMS`) |
 | `feed.json` | JSON Feed 1.1 of those same 60 cards |
-| `index.html` | The block between `<!-- latest-edition:start -->` and `<!-- latest-edition:end -->`, and a new `?v=` token on `/assets/app.css`, `/assets/app.js`, `/data/config.js`, and `/data/digests.js` |
+
+`index.template.html` is the committed source of the homepage. Its latest-edition block is empty and its asset URLs carry no token. Edit the homepage there; `build` overwrites `index.html`.
 
 On 2026-12-10 the first file held 32 cards and the archive held 312. The edition list in the first file is still all 48 dates. `archive.src` is `/data/digests-archive.js?v={token}` and `archive.count` is the number of older cards. `index.html` loads `digests.js` only. The reader loads the archive script from that `src`.
 
-The cache token is `{newest edition id}-{UTC time}` in the form `2026-12-10-20261210T213158Z`. Every build changes it, including a build that did not change the digest, and the same token is written into `archive.src`. Commit that rewrite only when you meant to publish a new stamp.
+The cache token is `{newest edition id}-{hash}` in the form `2026-12-10-cbb797eb0276`. The hash is the first 12 hex digits of a SHA-256 over the digest, `assets/app.css`, `assets/app.js`, and `data/config.js`. The same inputs give the same token and the same files, so a second build changes nothing. The same token is written into `archive.src`.
 
-### Files the build creates and git ignores
-
-`.gitignore` ignores `/research/` and `/sitemap.xml`. They are recreated by the Pages workflow before the artifact is uploaded.
+The research archive and the sitemap are written by `scripts/build_research.py`:
 
 | Path | What it is |
 | --- | --- |
@@ -167,7 +169,7 @@ python3 -m unittest discover -s tests
 
 The suite is `tests/test_research.py` (17 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, the 7-edition split and the 60-card feeds, named sources, topic pages and related summaries, the unknown-tag check, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
 
-`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 17 tests pass. Restore `index.html` and `data/digests.js` afterwards if the only change is the `?v=` token.
+`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. Tests that read `index.html`, `data/digests.js`, or the feeds error the same way. After `build` on this tree, all 17 tests pass, and `git status` is clean.
 
 ## Pages
 
@@ -176,7 +178,7 @@ The suite is `tests/test_research.py` (17 tests): escaping, mentions, Open Graph
 1. Check out the repository.
 2. Run `python3 scripts/update_digest.py build`.
 3. Run `python3 -m unittest discover -s tests`. A failing test stops the run before anything is uploaded.
-4. Upload the repository root as the Pages artifact and deploy it. The upload includes the `research/` tree and `sitemap.xml` just generated.
+4. Upload the repository root as the Pages artifact and deploy it. The upload includes everything the build just wrote: `index.html`, the two data files, the feeds, the `research/` tree, and `sitemap.xml`.
 5. On a push to `main`, after the deploy, POST the newest edition's URLs to `https://api.indexnow.org/indexnow`. The list is `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, and `/research/<id>/zh.html` plus `/research/<id>/en.html` for every card whose edition is `editions[0]`. The key is the public file `1f3e590c6cbfc4f83996f08315c473e9.txt` at the repository root, and `keyLocation` is that file on `https://yanhua.ai/`. The step is `continue-on-error`, so a failure does not fail the deploy. A manual dispatch does not run it.
 6. On a push to `main`, delete remote branches named `cursor/…` or `build-trigger-…` when they are the head of a closed or merged pull request, or when their commits are already contained in `main`. The head of an open pull request is kept.
 7. Run `python3 scripts/send_newsletter_resend.py --sync-only`, except when this run is a manual dispatch with `send_newsletter` checked.

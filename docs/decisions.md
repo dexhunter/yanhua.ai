@@ -1,6 +1,6 @@
 # Decisions
 
-Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#25](https://github.com/dexhunter/yanhua.ai/pull/25). Open pull requests are not decisions. The entry for [#25](https://github.com/dexhunter/yanhua.ai/pull/25) was written inside that pull request, so it reached `main` only when the pull request merged.
+Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#27](https://github.com/dexhunter/yanhua.ai/pull/27). Open pull requests are not decisions. The entries for [#25](https://github.com/dexhunter/yanhua.ai/pull/25) and [#27](https://github.com/dexhunter/yanhua.ai/pull/27) were each written inside their pull request, so each reached `main` only when its pull request merged.
 
 ## 2026-10-27 — The site is the bilingual daily, and the cards are in git
 
@@ -110,3 +110,12 @@ Search indexing is allowed. Using the pages as input to an AI answer is allowed.
 - A research page links up to five related summaries, chosen by shared topics and then by nearness in file order.
 - Source links on research pages name the source: `Paper: arXiv:2610.00000`, `Code: owner/repo`, `X Post: @handle`, or the host name.
 - The Pages workflow runs the tests after the build. A failing test stops the deploy.
+
+## 2026-12-10 — Nothing the build writes is committed
+
+[#27](https://github.com/dexhunter/yanhua.ai/pull/27).
+
+- `index.html`, `data/digests.js`, `data/digests-archive.js`, `feed.xml`, and `feed.json` are gitignored, like `research/` and `sitemap.xml` before them. The Pages workflow builds all of them before each deploy. The daily job already committed only `data/digests.json`, so the committed copies were out of date between pull requests.
+- The homepage source is `index.template.html`. `build` writes `index.html` from it. Homepage edits go in the template.
+- The `?v=` cache token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. It replaced a token that held the build time. The same inputs give the same files, and a build leaves `git status` clean.
+- A clean checkout has no homepage until `build` has been run.
