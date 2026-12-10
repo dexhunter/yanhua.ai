@@ -26,7 +26,7 @@ GitHub Pages 从仓库根目录发布这些静态文件。`CNAME` 是 `yanhua.ai
 
 ## ❯❯ 核心追踪方向 · Core Coverage
 
-日报沿着四条线读文献、仓库和帖子。筛选器里的标签更细：`harness-search`、`co-evolution`、`verification`、`agentic-rl`、`embodied`、`memory-skills`。读的时候仍落在这张表上。
+日报沿着四条线读文献、仓库和帖子。筛选器里的标签更细：`harness-search`、`co-evolution`、`verification`、`agentic-rl`、`embodied`、`memory-skills`、`autoresearch`。读的时候仍落在这张表上。
 
 | **Agent Harness Search · 智能体框架搜索** | **Recursive Self-Improvement (RSI) · 递归自我改进** |
 | --- | --- |

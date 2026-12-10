@@ -21,11 +21,11 @@ python3 -m unittest discover -s tests
 | `feed.xml`, `feed.json` | yes, newest 60 cards |
 | `index.html` (latest-edition block and `?v=` tokens) | yes |
 | `404.html`, `robots.txt` | yes, not generated |
-| `research/**`, `sitemap.xml` | no, gitignored; the Pages workflow builds them before upload |
+| `research/**` (summaries and topic pages), `sitemap.xml` | no, gitignored; the Pages workflow builds them before upload |
 
 The `?v=` token includes the current UTC time, so `build` dirties `index.html` and the archive URL inside `data/digests.js` even when the digest is unchanged. Commit a build only when the digest or the generated copy is meant to change.
 
-A clean checkout has no `research/` directory. One test reads those pages and errors until `build` has been run. After a build used only to run tests, restore `index.html` and `data/digests.js` if the cache token was the only edit.
+A clean checkout has no `research/` directory. Tests that read those pages error until `build` has been run. The Pages workflow runs the tests after its build and does not deploy if one fails. After a build used only to run tests, restore `index.html` and `data/digests.js` if the cache token was the only edit.
 
 ## Rules already decided
 
@@ -34,6 +34,7 @@ A clean checkout has no `research/` directory. One test reads those pages and er
 - One email language per subscriber, `zh` or `en`. The daily send is one run a day, in the evening, started by hand from the Pages workflow. A push syncs Resend and does not send. The send script skips a language that already has a live broadcast for that day.
 - The reader has no mark-read control and no bookmark control.
 - A card permalink is `https://yanhua.ai/?mode=deck#<id>` (`&lang=en` when the page is English).
+- A card uses only the topic ids in `tags` at the top of `data/digests.json`. `check` and `append` reject any other tag. Add a new topic to that list first.
 - A real `@handle` is a link to X. `PR@1`, `pass@1`, and `Best@1` stay text.
 - `robots.txt` is committed. After the content-signal comments it sets `User-agent: *`, `Content-Signal: search=yes,ai-input=yes,ai-train=no`, and `Allow: /`, then the `Sitemap:` line. `ai-input=yes` is intentional. The build does not regenerate the file.
 - Open pull requests are not decisions. Leave them out of `docs/decisions.md` until they are merged.

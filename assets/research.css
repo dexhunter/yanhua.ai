@@ -17,6 +17,8 @@ p { margin: .5rem 0 1rem; }
 .takeaway p { font-family: 'Noto Serif SC', Georgia, serif; font-size: 1.15rem; margin: 0; }
 .sources, .archive-list { padding-left: 1.4rem; }
 .sources li, .archive-list li { margin: .75rem 0; }
+.topics { color: #55557a; }
+.topic-list p { margin: .25rem 0 0; }
 .separator { color: #55557a; }
 footer { border-top: 1px solid #dcdcef; }
-@media (prefers-color-scheme: dark) { :root { color: #ebeaf7; background: #11111c; } a, .takeaway h2 { color: #bdb8ff; } .site-header { background: #1a1a2a; border-color: #2f2e48; } .takeaway { background: #24223f; border-color: #2f2e48; } .edition, .byline, .separator { color: #b0afcf; } footer { border-color: #2f2e48; } }
+@media (prefers-color-scheme: dark) { :root { color: #ebeaf7; background: #11111c; } a, .takeaway h2 { color: #bdb8ff; } .site-header { background: #1a1a2a; border-color: #2f2e48; } .takeaway { background: #24223f; border-color: #2f2e48; } .edition, .byline, .separator, .topics { color: #b0afcf; } footer { border-color: #2f2e48; } }

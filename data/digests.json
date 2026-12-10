@@ -493,6 +493,13 @@
         "zh": "记忆与技能",
         "en": "Memory & Skills"
       }
+    },
+    {
+      "id": "autoresearch",
+      "label": {
+        "zh": "自动科研",
+        "en": "Autoresearch"
+      }
     }
   ],
   "items": [
@@ -1732,7 +1739,7 @@
       "edition": "2026-12-07",
       "tags": [
         "harness-search",
-        "evaluation"
+        "verification"
       ],
       "title": {
         "en": "Amazon's Harness Sensitivity Audit: One Success Rate Hides How Much the Harness Steers an Agent",
@@ -2153,8 +2160,7 @@
       "id": "waiting-for-godel-editor-advantage",
       "edition": "2026-12-05",
       "tags": [
-        "harness-search",
-        "rsi"
+        "harness-search"
       ],
       "title": {
         "en": "Waiting for Gödel (Inherent Labs): Agents That Rewrite Their Own Harness Score Higher, but They Do Not Get Better at Improving Themselves",
@@ -2226,8 +2232,7 @@
       "id": "guard-regret-guided-harness-rsi",
       "edition": "2026-12-05",
       "tags": [
-        "harness-search",
-        "rsi"
+        "harness-search"
       ],
       "title": {
         "en": "Google Cloud's GUARD: Regret-Guided Harness Evolution Keeps Self-Improving Agents From Breaking What Already Worked, and Halves Tokens per Task",
@@ -2366,7 +2371,7 @@
       "id": "rebranch-retrospective-branching",
       "edition": "2026-12-05",
       "tags": [
-        "rsi"
+        "agentic-rl"
       ],
       "title": {
         "en": "ReBranch (ISCAS): Training Agents to Say Where a Failed Run Went Wrong and What to Do Instead Beats GRPO by 8.7 Points With One Revision",
@@ -2669,8 +2674,7 @@
       "id": "grounded-rsi-robot-agents-harness-only",
       "edition": "2026-12-03",
       "tags": [
-        "harness-search",
-        "rsi"
+        "harness-search"
       ],
       "title": {
         "en": "Grounded RSI of Robot Agents: A Simulated Arm That May Only Rewrite Its Own Harness Gains 18–42 Held-Out Episodes out of 99, but Mostly Learns to Spend Requests, and Safe Recursive Gain Is Not Shown",
@@ -5846,8 +5850,7 @@
     {
       "id": "language-models-rewrite-their-own-weights",
       "tags": [
-        "rsi",
-        "self-modification"
+        "co-evolution"
       ],
       "title": {
         "en": "Language Models Can Rewrite Their Own Weights: A 27B Model Edits Itself Without Gradients and Gets 6.6 Points Better, but Smaller Models Break Themselves",
@@ -5919,8 +5922,7 @@
     {
       "id": "anthropic-claude-vp-vnp-lean-proof",
       "tags": [
-        "autonomous-discovery",
-        "formal-math"
+        "autoresearch"
       ],
       "title": {
         "en": "Anthropic Posts a Claude-Discovered, Lean-Checked Proof Claiming VP ≠ VNP Over Every Field, With No Human Mathematician Check Yet",
@@ -10233,7 +10235,6 @@
       "edition": "2026-11-14",
       "tags": [
         "autoresearch",
-        "scientific-discovery",
         "harness-search",
         "verification"
       ],
@@ -10442,9 +10443,7 @@
       "id": "multiloop-multi-agent-harness-evolution",
       "edition": "2026-11-14",
       "tags": [
-        "harness-search",
-        "multi-agent",
-        "deep-research"
+        "harness-search"
       ],
       "title": {
         "zh": "MultiLoop：编码 agent 自动改多智能体 harness，DeepSearchQA 提到 71.88%，但编排类失败基本没修好",
@@ -10518,7 +10517,7 @@
       "edition": "2026-11-14",
       "tags": [
         "harness-search",
-        "skills",
+        "memory-skills",
         "agentic-rl"
       ],
       "title": {
@@ -10586,9 +10585,7 @@
       "id": "dr-rtl-self-improving-rtl-synthesis-agents",
       "edition": "2026-11-14",
       "tags": [
-        "self-improving",
-        "skills",
-        "algorithm-discovery"
+        "memory-skills"
       ],
       "title": {
         "zh": "Dr. RTL：自改进芯片 RTL 优化 agent 在商用综合之上再把 WNS 改善 21.3%",
@@ -10655,9 +10652,7 @@
       "id": "agentssl-mle-agents-unlabeled-data",
       "edition": "2026-11-14",
       "tags": [
-        "autoresearch",
-        "mle-agents",
-        "program-search"
+        "autoresearch"
       ],
       "title": {
         "zh": "AgentSSL：MLE agent 写出的半监督程序 12 个设置里赢 8 个，但挑错程序最多掉 47%",
@@ -10729,9 +10724,7 @@
       "id": "agent-guided-xc-functional-discovery",
       "edition": "2026-11-14",
       "tags": [
-        "autoresearch",
-        "scientific-discovery",
-        "chemistry"
+        "autoresearch"
       ],
       "title": {
         "zh": "LLM agent 发现的 13 参数交换关联泛函 O159，在自洽验证后仍比 ωB97M-V 测试误差低 11.7%",
@@ -11118,7 +11111,7 @@
       "id": "cosmos-recursive-self-improvement-development-system",
       "edition": "2026-11-13",
       "tags": [
-        "recursive-self-improvement"
+        "co-evolution"
       ],
       "title": {
         "zh": "Cosmos Institute《Recursive, Self, Improvement》：深度学习时代 RSI 的“自我”是训练一代代模型的研发系统，不存在 RSI “开始”的单一时刻",
@@ -14195,7 +14188,6 @@
       "id": "metr-anthropic-rd-acceleration-spending-axis",
       "edition": "2026-11-08",
       "tags": [
-        "recursive-self-improvement",
         "verification"
       ],
       "title": {
@@ -14272,8 +14264,7 @@
       "id": "last-ai-built-humans-rsi-ladder",
       "edition": "2026-11-07",
       "tags": [
-        "harness-search",
-        "recursive-self-improvement"
+        "harness-search"
       ],
       "title": {
         "zh": "《人类建造的最后一款 AI》：L5「改改进机制」证据仍薄，真正该守住的是独立评分器与验收门槛",
@@ -15687,8 +15678,7 @@
       "id": "exo-runtime-harness-self-improvement",
       "edition": "2026-11-05",
       "tags": [
-        "harness-search",
-        "recursive-self-improvement"
+        "harness-search"
       ],
       "title": {
         "en": "Exo: Collapse Offline Harness Search into Safe Runtime Self-Editing During the Task",
@@ -15756,8 +15746,7 @@
       "id": "care-grounded-rsi-customer-service",
       "edition": "2026-11-05",
       "tags": [
-        "recursive-self-improvement",
-        "production-agents"
+        "agentic-rl"
       ],
       "title": {
         "en": "CARE: Grounded Production RSI Cuts Bad Cases Below a Frontier Incumbent After Five Self-Distillation Rounds",
@@ -15825,7 +15814,7 @@
       "edition": "2026-11-05",
       "tags": [
         "harness-search",
-        "evaluation"
+        "verification"
       ],
       "title": {
         "en": "The Harness Is the Model: Scaffold Choice Moves Banking Conduct Compliance by up to 11.5 Points and Flips Rankings",
@@ -15967,8 +15956,7 @@
       "id": "latent-harness-compile-activation-shifts",
       "edition": "2026-11-05",
       "tags": [
-        "harness-search",
-        "activation-steering"
+        "harness-search"
       ],
       "title": {
         "en": "Latent Harness: Compile External Harness Behaviors into Rank-8 Activation Shifts That Need No Prompt Tokens",
@@ -16036,8 +16024,7 @@
       "id": "paretosaddler-quality-cost-harness-search",
       "edition": "2026-11-05",
       "tags": [
-        "harness-search",
-        "multi-objective"
+        "harness-search"
       ],
       "title": {
         "en": "ParetoSaddler: Keep Credible Quality–Cost Harness Patches Alive During Search, Apply Deployment Preference Only at the End",
@@ -16109,7 +16096,6 @@
       "id": "pyrua-real-embodied-rsi",
       "edition": "2026-11-05",
       "tags": [
-        "rsi",
         "embodied"
       ],
       "title": {
@@ -16177,8 +16163,7 @@
       "id": "dim-event-timeline-harness-release",
       "edition": "2026-11-05",
       "tags": [
-        "harness",
-        "open-source"
+        "harness-search"
       ],
       "title": {
         "en": "dim: An Open-Source Event-Timeline Agent Harness for Environment Sensing, History Recall, and Branching Focus",
@@ -16240,8 +16225,7 @@
       "id": "freeform-harness-mobile-open-extensions",
       "edition": "2026-11-05",
       "tags": [
-        "harness",
-        "mobile"
+        "harness-search"
       ],
       "title": {
         "en": "FreeForm Harness: A Mobile-Native Open Extension Substrate Where Device-Local Admission Keeps Trust On-Phone",
