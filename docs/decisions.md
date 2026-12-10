@@ -1,8 +1,8 @@
 # Decisions
 
-Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#23](https://github.com/dexhunter/yanhua.ai/pull/23). Open pull requests are not decisions.
+Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#24](https://github.com/dexhunter/yanhua.ai/pull/24). Open pull requests are not decisions.
 
-As of 2026-12-10, [#24](https://github.com/dexhunter/yanhua.ai/pull/24) (`feat/seo-followup`) and [#25](https://github.com/dexhunter/yanhua.ai/pull/25) (`feat/seo-topics`) were still open. They are not recorded below.
+[#24](https://github.com/dexhunter/yanhua.ai/pull/24) merged on 2026-12-10 (merge commit [`2c5e2a4`](https://github.com/dexhunter/yanhua.ai/commit/2c5e2a4d8101c3b595a7757a95af1aea7b31faef)). [#25](https://github.com/dexhunter/yanhua.ai/pull/25) (`feat/seo-topics`) is still open and is not a decision.
 
 ## 2026-10-27 — The site is the bilingual daily, and the cards are in git
 
@@ -28,7 +28,7 @@ The pull request's browser check posted `lang: "both"`. The one-language rule be
 
 ## 2026-10-27 — One email for the day's cards
 
-[#10](https://github.com/dexhunter/yanhua.ai/pull/10) stopped mailing a single edition as a short list and rendered every card for the date in one letter. `--preview` writes that letter locally and does not call Resend. The current letter is one language per reader, and its card links are `https://yanhua.ai/?mode=deck#<id>`. Both of those came later.
+[#10](https://github.com/dexhunter/yanhua.ai/pull/10) stopped mailing a single edition as a short list and rendered every card for the date in one letter. `--preview` writes that letter locally and does not call Resend. The current letter is one language per reader, and its card links are `https://yanhua.ai/?mode=deck#<id>`. Both of those came later. The daily send is one run a day, in the evening.
 
 ## 2026-10-27 — No mark-read and no bookmark
 
@@ -75,8 +75,28 @@ The title of [#21](https://github.com/dexhunter/yanhua.ai/pull/21) matches this 
 [#23](https://github.com/dexhunter/yanhua.ai/pull/23) made the pages readable without JavaScript.
 
 - `build` writes the newest edition into `index.html` between the `latest-edition` markers. The reader replaces that block after it loads.
-- Research pages carry schema.org `Article` data and a dated `<time>` tag. Sitemap entries carry `lastmod` from the edition date. `og:image` is `assets/banner.png`. The homepage carries schema.org `WebSite` data.
-- Feed item links point at `/research/<id>/zh.html`. Item ids stay `https://yanhua.ai/#<id>`, and the RSS guid is `isPermaLink="false"`.
-- Cloudflare serves the committed `robots.txt` as written, so the content-signal comments that used to be prepended are now in the file, above the `Sitemap:` line. The file still sets no crawler rules.
+- Research pages carry schema.org `Article` data and a dated `<time>` tag. Sitemap entries carry `lastmod` from the edition date. `og:image` was `assets/banner.png`. The homepage carries schema.org `WebSite` data. [#24](https://github.com/dexhunter/yanhua.ai/pull/24) points `og:image` at `assets/banner.jpg`.
+- Feed item links point at `/research/<id>/zh.html`. Item ids stay `https://yanhua.ai/#<id>`, and the RSS guid is `isPermaLink="false"`. [#24](https://github.com/dexhunter/yanhua.ai/pull/24) limits each feed to the newest 60 cards.
+- Cloudflare serves the committed `robots.txt` as written, so the content-signal comments that used to be prepended are now in the file, above the `Sitemap:` line. That commit set no crawler rules. [#24](https://github.com/dexhunter/yanhua.ai/pull/24) added them.
 
-[#22](https://github.com/dexhunter/yanhua.ai/pull/22) had described those comments as something Cloudflare would prepend to the committed file. [#23](https://github.com/dexhunter/yanhua.ai/pull/23) is the later decision: the comments live in the committed file.
+[#22](https://github.com/dexhunter/yanhua.ai/pull/22) had described those comments as something Cloudflare would prepend to the committed file. [#23](https://github.com/dexhunter/yanhua.ai/pull/23) put the comments in the committed file.
+
+## 2026-12-10 — Shorter search titles, a lighter first load, crawler rules, and IndexNow
+
+[#24](https://github.com/dexhunter/yanhua.ai/pull/24), merge commit [`2c5e2a4`](https://github.com/dexhunter/yanhua.ai/commit/2c5e2a4d8101c3b595a7757a95af1aea7b31faef).
+
+- On a research page, `<title>` and the meta description are cut to what a search result shows: width about 60 and 160, a CJK character counting as two, at a word or punctuation break, then an ellipsis. The heading, the Open Graph title and description, and the Article headline and description keep the full text.
+- `data/digests.js` holds the full edition list and the cards from the newest 7 editions. Older cards are the committed file `data/digests-archive.js`. The reader loads that file after the first paint. A link to a later page, or to a card that is not in the first file, waits for it before painting.
+- `og:image` on the homepage and on research pages, and the Article `image`, are `assets/banner.jpg`. `assets/banner.png` remains for the README.
+- Feeds carry the newest 60 cards. Item ids stay `https://yanhua.ai/#<id>`.
+- `404.html` is the not-found page. It is marked `noindex` and links to the latest edition and the research archive.
+- After a deploy from a push to `main`, the Pages workflow sends the homepage, the research archive, and both language URLs of the newest edition to IndexNow. The key file `1f3e590c6cbfc4f83996f08315c473e9.txt` is public by design. The step continues on error. A manual dispatch does not run it.
+- `robots.txt` states rules between the content-signal comments and the `Sitemap:` line:
+
+```
+User-agent: *
+Content-Signal: search=yes,ai-input=yes,ai-train=no
+Allow: /
+```
+
+Search indexing is allowed. Using the pages as input to an AI answer is allowed. Training is not. `ai-input=yes` was set on purpose in [`af32113`](https://github.com/dexhunter/yanhua.ai/commit/af32113f2fca68213a39bc67c87afbce900da125), after the owner agreed to it. The first commit on the pull request had left `ai-input` unset.

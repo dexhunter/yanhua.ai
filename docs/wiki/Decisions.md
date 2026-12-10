@@ -15,3 +15,5 @@ These are in `main`. Open pull requests are not included.
 - Bilingual static research archive and sitemap, generated at deploy and gitignored. ([#21](https://github.com/dexhunter/yanhua.ai/pull/21))
 - Homepage canonical URL, Open Graph tags, and a `Sitemap:` line in `robots.txt`. ([#22](https://github.com/dexhunter/yanhua.ai/pull/22))
 - Crawler-readable homepage, Article data, sitemap `lastmod`, feed links to `/research/<id>/zh.html` with the old ids kept, and the content-signal comments restored in `robots.txt`. ([#23](https://github.com/dexhunter/yanhua.ai/pull/23))
+- Shorter search titles, newest 7 editions in `data/digests.js` with older cards in `data/digests-archive.js`, `og:image` `assets/banner.jpg`, feeds of the newest 60 cards, `404.html` marked `noindex`, and IndexNow after a deploy from `main`. `robots.txt` allows search and AI answers and refuses training: `Content-Signal: search=yes,ai-input=yes,ai-train=no` with `Allow: /`. `ai-input=yes` was set on purpose. ([#24](https://github.com/dexhunter/yanhua.ai/pull/24))
+- The daily send is one run a day, in the evening.
