@@ -1,8 +1,6 @@
 # Decisions
 
-Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#24](https://github.com/dexhunter/yanhua.ai/pull/24). Open pull requests are not decisions.
-
-[#24](https://github.com/dexhunter/yanhua.ai/pull/24) merged on 2026-12-10 (merge commit [`2c5e2a4`](https://github.com/dexhunter/yanhua.ai/commit/2c5e2a4d8101c3b595a7757a95af1aea7b31faef)). [#25](https://github.com/dexhunter/yanhua.ai/pull/25) (`feat/seo-topics`) is still open and is not a decision.
+Dated record of decisions that are in `main`. Each entry is a merged pull request or a commit that landed on `main`, checked against the tree after [#25](https://github.com/dexhunter/yanhua.ai/pull/25). Open pull requests are not decisions. The entry for [#25](https://github.com/dexhunter/yanhua.ai/pull/25) was written inside that pull request, so it reached `main` only when the pull request merged.
 
 ## 2026-10-27 — The site is the bilingual daily, and the cards are in git
 
@@ -100,3 +98,15 @@ Allow: /
 ```
 
 Search indexing is allowed. Using the pages as input to an AI answer is allowed. Training is not. `ai-input=yes` was set on purpose in [`af32113`](https://github.com/dexhunter/yanhua.ai/commit/af32113f2fca68213a39bc67c87afbce900da125), after the owner agreed to it. The first commit on the pull request had left `ai-input` unset.
+
+## 2026-12-10 — Topic pages, a fixed topic list, and tests before a deploy
+
+[#25](https://github.com/dexhunter/yanhua.ai/pull/25).
+
+- A card uses only the topic ids listed in `tags` in `data/digests.json`. `check` and `append` reject any other tag. A new topic is added to that list first.
+- The topics are `harness-search`, `co-evolution`, `verification`, `agentic-rl`, `embodied`, `memory-skills`, and `autoresearch`. Autoresearch (自动科研) became the seventh because 61 cards already carried the tag.
+- 24 cards had tags outside the list. `harness` became `harness-search`, `skills` became `memory-skills`, `evaluation` became `verification`, and `autonomous-discovery` became `autoresearch`. Other tags outside the list were dropped where the card kept a listed topic. Four cards were left with none and were given the closest topic: `rebranch-retrospective-branching` and `care-grounded-rsi-customer-service` are `agentic-rl`; `language-models-rewrite-their-own-weights` and `cosmos-recursive-self-improvement-development-system` are `co-evolution`.
+- Each topic has a page per language at `/research/topic/<tag>/zh.html` and `en.html`, linked from the archive and from every summary with that topic, and listed in the sitemap.
+- A research page links up to five related summaries, chosen by shared topics and then by nearness in file order.
+- Source links on research pages name the source: `Paper: arXiv:2610.00000`, `Code: owner/repo`, `X Post: @handle`, or the host name.
+- The Pages workflow runs the tests after the build. A failing test stops the deploy.

@@ -1,6 +1,6 @@
 # Documentation
 
-演化日报 / Yanhua Daily is the bilingual site at <https://yanhua.ai>. These pages describe the repository on `main` after pull request [#24](https://github.com/dexhunter/yanhua.ai/pull/24) (merged 2026-12-10, commit `2c5e2a4`).
+演化日报 / Yanhua Daily is the bilingual site at <https://yanhua.ai>. These pages describe the repository on `main` after pull request [#25](https://github.com/dexhunter/yanhua.ai/pull/25).
 
 | Page | What it records |
 | --- | --- |

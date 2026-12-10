@@ -43,9 +43,9 @@ Both READMEs describe the CLI. [README.en.md](../README.en.md) also describes th
 }
 ```
 
-`why` is the sentence at the top of the card. `what` is the problem. `how` is the mechanism and the evidence. `pills[].tone` is `up`, `down`, or `flat`. `pills[].value` may be a string or `{"zh", "en"}`.
+`why` is the sentence at the top of the card. `what` is the problem. `how` is the mechanism and the evidence. `pills[].tone` is `up`, `down`, or `flat`. 19 older pills carry `neutral`, which `assets/app.css` does not style. `pills[].value` may be a string or `{"zh", "en"}`.
 
-The reader filters on `tags`. The READMEs name `harness-search`, `co-evolution`, `verification`, `agentic-rl`, `embodied`, and `memory-skills`. The dataset also carries finer tags, including `autoresearch` and `formal-math`.
+`tags` holds topic ids. The seven topics are listed in `tags` at the top of `data/digests.json`: `harness-search`, `co-evolution`, `verification`, `agentic-rl`, `embodied`, `memory-skills`, and `autoresearch`. The reader filters on them and each one has a topic page. A card may use only those ids. To use a new one, add it to that list first, with a `zh` and an `en` label.
 
 ## Append
 
@@ -86,12 +86,13 @@ python3 scripts/update_digest.py check
 - `title`, `what`, `how`, `why`, or `metric` lacks a non-empty `zh` or `en`
 - `what` or `why` is not exactly one sentence, or `how` is not one or two sentences, in either language
 - `tags` is empty
+- a tag is not one of the topic ids in the document's `tags` list
 - the card has no paper, repository, post, or other source link
 - no link matches `https://x.com/<handle>/status/<id>` or the `twitter.com` form of that URL
 
 A sentence boundary is `。！？` or `.` `!` `?`. A dot between digits (`1.5`) is not a boundary. A dot after a digit counts when it is at the end of the text or before whitespace.
 
-`scripts/build_research.py` also requires every item `id` to be a unique URL-safe slug: one leading letter or digit, then only letters, digits, `_`, and `-`.
+`scripts/build_research.py` also requires every item `id` to be a unique URL-safe slug: one leading letter or digit, then only letters, digits, `_`, and `-`. Topic ids must have the same form.
 
 ## Build
 
@@ -124,8 +125,10 @@ The cache token is `{newest edition id}-{UTC time}` in the form `2026-12-10-2026
 | `research/index.html` | Archive index, Chinese and English titles for every card |
 | `research/<id>/zh.html` | Chinese summary |
 | `research/<id>/en.html` | English summary |
+| `research/topic/<tag>/zh.html` | Chinese page for one topic |
+| `research/topic/<tag>/en.html` | English page for one topic |
 | `research/.generated-pages.json` | Manifest of paths this generator owns |
-| `sitemap.xml` | Sitemap for the homepage, the archive, and every summary |
+| `sitemap.xml` | Sitemap for the homepage, the archive, every summary, and every topic page |
 
 The generator deletes a previous page only when its path is in that manifest and the new build no longer emits it. Any other file under `research/` is left in place. If a path it wants to write already exists and is not in the manifest, the build stops. A symlink at `research/`, the manifest, `sitemap.xml`, or a page path also stops the build.
 
@@ -137,9 +140,13 @@ The latest-edition block is plain HTML: the site title and description, then eac
 
 Each research page has Open Graph tags taken from the full `why`, `hreflang` alternates for `zh`, `en`, and `x-default` (the Chinese page), schema.org `Article` data (the full headline and description, language, url, `image`, `datePublished` from the edition date, sources, and the card's `authors` as `creditText` on the paper), and a `<time datetime="YYYY-MM-DD">`. The `<title>` and the meta description are shortened for a search result: about 60 and 160 width units, a CJK character counting as two, cut at a space or at `，。；：、` when that break sits in the last 40 percent of the cut, then an ellipsis. The heading and the Open Graph title and description keep the full text. `og:image` and the Article `image` are `https://yanhua.ai/assets/banner.jpg`. `assets/banner.png` stays in the README. The Chinese page's reader link is `/#<id>`. The English page's reader link is `/?lang=en#<id>`. A hash opens the flash-card deck unless the URL also has `mode=reader`.
 
+Under the byline a research page links its topics. After the sources it links up to five related summaries: the cards that share the most topics with it, and among equals the nearest in file order. A card that shares no topic is not listed. Each source link names what it points at, after the label from the card: `Paper: arXiv:2610.00000`, `Code: owner/repo`, `X Post: @handle`, or the site's host name for any other link. The Chinese page joins them with `：`.
+
+Each topic has `/research/topic/<tag>/zh.html` and `/research/topic/<tag>/en.html`. The page lists every card with that topic, in file order (newest first), each with its edition date and its `why`, and links to the other topics. The two languages are `hreflang` alternates and `x-default` is the Chinese page. The archive index links every topic in both languages. A topic with no cards gets no page.
+
 The reader paints from the newest 7 editions, then loads `digests-archive.js`. A link with `page` greater than 1, or a hash that is not already one of those cards, waits for the archive before the first paint.
 
-`sitemap.xml` lists `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, and every summary. `lastmod` is the edition date. The homepage and the archive use the newest edition date.
+`sitemap.xml` lists `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, every summary, and every topic page. A summary's `lastmod` is its edition date. A topic page's is the date of its newest card. The homepage and the archive use the newest edition date.
 
 The feeds carry the newest 60 cards, in file order. Each item:
 
@@ -158,9 +165,9 @@ The copy-link control on a card writes `https://yanhua.ai/?mode=deck#<id>`, and 
 python3 -m unittest discover -s tests
 ```
 
-The suite is `tests/test_research.py` (14 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, the 7-edition split and the 60-card feeds, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
+The suite is `tests/test_research.py` (17 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, the 7-edition split and the 60-card feeds, named sources, topic pages and related summaries, the unknown-tag check, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
 
-`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. After `build` on this tree, all 14 tests pass. Restore `index.html` and `data/digests.js` afterwards if the only change is the `?v=` token.
+`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 17 tests pass. Restore `index.html` and `data/digests.js` afterwards if the only change is the `?v=` token.
 
 ## Pages
 
@@ -168,11 +175,12 @@ The suite is `tests/test_research.py` (14 tests): escaping, mentions, Open Graph
 
 1. Check out the repository.
 2. Run `python3 scripts/update_digest.py build`.
-3. Upload the repository root as the Pages artifact and deploy it. The upload includes the `research/` tree and `sitemap.xml` just generated.
-4. On a push to `main`, after the deploy, POST the newest edition's URLs to `https://api.indexnow.org/indexnow`. The list is `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, and `/research/<id>/zh.html` plus `/research/<id>/en.html` for every card whose edition is `editions[0]`. The key is the public file `1f3e590c6cbfc4f83996f08315c473e9.txt` at the repository root, and `keyLocation` is that file on `https://yanhua.ai/`. The step is `continue-on-error`, so a failure does not fail the deploy. A manual dispatch does not run it.
-5. On a push to `main`, delete remote branches named `cursor/…` or `build-trigger-…` when they are the head of a closed or merged pull request, or when their commits are already contained in `main`. The head of an open pull request is kept.
-6. Run `python3 scripts/send_newsletter_resend.py --sync-only`, except when this run is a manual dispatch with `send_newsletter` checked.
-7. On that manual dispatch, run `python3 scripts/send_newsletter_resend.py --send` instead of the sync-only step. `--send` syncs and then sends.
+3. Run `python3 -m unittest discover -s tests`. A failing test stops the run before anything is uploaded.
+4. Upload the repository root as the Pages artifact and deploy it. The upload includes the `research/` tree and `sitemap.xml` just generated.
+5. On a push to `main`, after the deploy, POST the newest edition's URLs to `https://api.indexnow.org/indexnow`. The list is `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, and `/research/<id>/zh.html` plus `/research/<id>/en.html` for every card whose edition is `editions[0]`. The key is the public file `1f3e590c6cbfc4f83996f08315c473e9.txt` at the repository root, and `keyLocation` is that file on `https://yanhua.ai/`. The step is `continue-on-error`, so a failure does not fail the deploy. A manual dispatch does not run it.
+6. On a push to `main`, delete remote branches named `cursor/…` or `build-trigger-…` when they are the head of a closed or merged pull request, or when their commits are already contained in `main`. The head of an open pull request is kept.
+7. Run `python3 scripts/send_newsletter_resend.py --sync-only`, except when this run is a manual dispatch with `send_newsletter` checked.
+8. On that manual dispatch, run `python3 scripts/send_newsletter_resend.py --send` instead of the sync-only step. `--send` syncs and then sends.
 
 A push to `main` publishes the site, notifies IndexNow, and syncs subscribers. It does not send the day's email. The daily send is one run a day, in the evening: start the workflow by hand and check “Email the latest edition through Resend”.
 
