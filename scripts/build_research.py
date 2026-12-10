@@ -13,12 +13,22 @@ SITE = "https://yanhua.ai"
 RESEARCH = ROOT / "research"
 MANIFEST = RESEARCH / ".generated-pages.json"
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\Z")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 MARKDOWN_HANDLE = re.compile(r"\[@([^]]+)\]\(https?://[^)]+\)")
 INLINE_MENTION = re.compile(r"\[@([A-Za-z0-9_]{1,15})\]\(([^()\s]*)\)")
 
 
+def plain(value: object) -> str:
+    return MARKDOWN_HANDLE.sub(r"@\1", str(value))
+
+
 def text(value: object) -> str:
-    return html.escape(MARKDOWN_HANDLE.sub(r"@\1", str(value)), quote=True)
+    return html.escape(plain(value), quote=True)
+
+
+def edition_date(edition: dict) -> str | None:
+    date = str(edition.get("date") or "")
+    return date if DATE_RE.match(date) else None
 
 
 def safe_url(value: object) -> str | None:
@@ -70,7 +80,37 @@ def sources(item: dict, lang: str) -> list[tuple[str, str]]:
     return result
 
 
-def page_head(title: str, lang: str, path: str, description: str, alternate: str | None = None) -> str:
+def structured_data(item: dict, edition: dict, lang: str, path: str) -> str:
+    """schema.org description of one summary page, safe to place inside a script tag."""
+    site_name = '演化日报' if lang == 'zh' else 'Yanhua Daily'
+    publisher = {"@type": "Organization", "name": site_name, "url": SITE + "/"}
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": plain(item["title"][lang]),
+        "description": plain(item["why"][lang]),
+        "inLanguage": "zh-Hans" if lang == "zh" else "en",
+        "url": SITE + path,
+        "mainEntityOfPage": SITE + path,
+        "author": publisher,
+        "publisher": publisher,
+    }
+    if edition_date(edition):
+        data["datePublished"] = edition_date(edition)
+    based_on = [{"@type": "CreativeWork", "name": plain(label), "url": url} for url, label in sources(item, lang)]
+    if based_on and item.get("authors"):
+        # The authors wrote the source, not this summary: credit them on the paper when there is one.
+        paper = next((work for work in based_on if "arxiv.org/" in work["url"]), based_on[0])
+        paper["creditText"] = plain(item["authors"])
+    if based_on:
+        data["isBasedOn"] = based_on
+    body = json.dumps(data, ensure_ascii=False)
+    for char in "<>&":
+        body = body.replace(char, f"\\u{ord(char):04x}")
+    return f'<script type="application/ld+json">{body}</script>\n'
+
+
+def page_head(title: str, lang: str, path: str, description: str, alternate: str | None = None, extra: str = "") -> str:
     canonical = html.escape(SITE + path, quote=True)
     site_name = '演化日报' if lang == 'zh' else 'Yanhua Daily'
     summary = text(description)
@@ -94,11 +134,14 @@ def page_head(title: str, lang: str, path: str, description: str, alternate: str
 <meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{'zh_CN' if lang == 'zh' else 'en_US'}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE}/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 {alternates}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/research.css">
-</head>'''
+{extra}</head>'''
 
 
 def article(item: dict, edition: dict, lang: str) -> str:
@@ -113,7 +156,10 @@ def article(item: dict, edition: dict, lang: str) -> str:
     summary_label = '演化日报摘要' if lang == 'zh' else 'Summary by Yanhua Daily'
     byline = f'<p class="byline">{author_label}{inline_text(item["authors"])}</p>' if item.get("authors") else ""
     edition_label = text(edition.get("label", {}).get(lang) or edition.get("date") or "")
-    return page_head(title, lang, path, item["why"][lang], f"/research/{ident}/{other}.html") + f'''
+    if edition_date(edition):
+        edition_label = f'<time datetime="{edition_date(edition)}">{edition_label}</time>'
+    reader = f"/#{ident}" if lang == "zh" else f"/?lang=en#{ident}"
+    return page_head(title, lang, path, item["why"][lang], f"/research/{ident}/{other}.html", structured_data(item, edition, lang, path)) + f'''
 <body><header class="site-header"><nav aria-label="Navigation"><a class="brand" href="/">{'演化日报' if lang == 'zh' else 'Yanhua Daily'}</a><span><a href="/research/index.html">{labels[5]}</a> · <a href="/research/{ident}/{other}.html" lang="{'en' if other == 'en' else 'zh-Hans'}">{labels[7]}</a></span></nav></header>
 <main><article><p class="edition">{edition_label}</p><h1>{inline_text(title)}</h1><p class="byline">{summary_label}</p>{byline}
 <section class="takeaway"><h2>{labels[0]}</h2><p>{inline_text(item['why'][lang])}</p></section>
@@ -121,7 +167,7 @@ def article(item: dict, edition: dict, lang: str) -> str:
 <section><h2>{labels[2]}</h2><p>{inline_text(item['how'][lang])}</p></section>
 <section><h2>{labels[3]}</h2><p>{inline_text(item['metric'][lang])}</p></section>
 <section><h2>{labels[4]}</h2><ul class="sources">{source_links}</ul></section>
-</article></main><footer><a href="/">{labels[6]}</a> · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a></footer></body></html>\n'''
+</article></main><footer><a href="{reader}">{labels[6]}</a> · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a></footer></body></html>\n'''
 
 
 def archive(doc: dict) -> str:
@@ -180,6 +226,9 @@ def write_research(doc: dict) -> None:
         if target.parent != RESEARCH and target.parent.is_dir() and not any(target.parent.iterdir()):
             target.parent.rmdir()
     MANIFEST.write_text(json.dumps(sorted(str(p) for p in pages), indent=2) + "\n", encoding="utf-8")
-    urls = [SITE + "/", SITE + "/research/index.html"] + [SITE + "/research/" + str(p) for p in pages if p != Path("index.html")]
-    entries = "\n".join(f"  <url><loc>{xml_escape(url)}</loc></url>" for url in urls)
+    dates = {item["id"]: edition_date(editions[item["edition"]]) for item in doc["items"]}
+    newest = max(filter(None, dates.values()), default=None)
+    urls = [(SITE + "/", newest), (SITE + "/research/index.html", newest)]
+    urls += [(SITE + "/research/" + str(p), dates[p.parts[0]]) for p in pages if p != Path("index.html")]
+    entries = "\n".join(f"  <url><loc>{xml_escape(url)}</loc>{f'<lastmod>{date}</lastmod>' if date else ''}</url>" for url, date in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n', encoding="utf-8")
