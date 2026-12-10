@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build and extend the Yanhua daily digest.
 
-Source of truth: data/digests.json
-Regenerates:     data/digests.js, data/digests-archive.js, feed.xml, feed.json, bilingual research/
-                 pages, sitemap.xml, and in index.html the latest-edition block
-                 and the ?v= cache token on local assets
+Source of truth: data/digests.json, and index.template.html for the homepage
+Writes:          index.html, data/digests.js, data/digests-archive.js, feed.xml,
+                 feed.json, bilingual research/ pages and sitemap.xml. All of
+                 them are git-ignored; the Pages workflow builds them.
 
 Usage
 -----
@@ -53,6 +53,7 @@ item ids are updated in place, so a re-run is idempotent. Pass
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -74,7 +75,9 @@ JSON_FEED = ROOT / "feed.json"
 RECENT_EDITIONS = 7
 # Feed readers keep what they have already fetched, so the feeds carry only the newest cards.
 FEED_ITEMS = 60
+TEMPLATE = ROOT / "index.template.html"
 INDEX = ROOT / "index.html"
+HASHED_ASSETS = (ROOT / "assets" / "app.css", ROOT / "assets" / "app.js", ROOT / "data" / "config.js")
 SITE = "https://yanhua.ai"
 ASSET_RE = re.compile(
     r'(?P<prefix>(?:href|src)=")/(?P<path>assets/app\.css|assets/app\.js|data/config\.js|data/digests\.js)(?:\?v=[^"]*)?"'
@@ -306,25 +309,17 @@ def item_html(item: dict) -> str:
 
 
 def cache_token(doc: dict) -> str:
+    """Newest edition id plus a hash of the cards and the page's own assets: the same inputs give the same token."""
     edition = ""
     editions = doc.get("editions") or []
     if editions and isinstance(editions[0], dict):
         edition = re.sub(r"[^A-Za-z0-9._-]", "", str(editions[0].get("id") or ""))
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    digest = hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    for path in HASHED_ASSETS:
+        if path.is_file():
+            digest.update(path.read_bytes())
+    stamp = digest.hexdigest()[:12]
     return f"{edition}-{stamp}" if edition else stamp
-
-
-def bust_asset_urls(token: str) -> None:
-    if not INDEX.is_file():
-        return
-    html = INDEX.read_text(encoding="utf-8")
-
-    def repl(match: re.Match[str]) -> str:
-        return f'{match.group("prefix")}/{match.group("path")}?v={token}"'
-
-    updated, count = ASSET_RE.subn(repl, html)
-    if count and updated != html:
-        INDEX.write_text(updated, encoding="utf-8")
 
 
 def latest_edition_html(doc: dict) -> str:
@@ -356,19 +351,18 @@ def latest_edition_html(doc: dict) -> str:
     return f'<section class="noscript" id="latest-edition">{intro}<h2>{heading}</h2>\n' + "\n".join(cards) + "\n</section>"
 
 
-def write_home(doc: dict) -> None:
-    """Fill the marked block in index.html; the app replaces it once it has loaded."""
-    if not INDEX.is_file():
+def write_home(doc: dict, token: str) -> None:
+    """Write index.html from index.template.html: the newest edition as text, and the cache token on local assets."""
+    if not TEMPLATE.is_file():
         return
-    html = INDEX.read_text(encoding="utf-8")
+    html = TEMPLATE.read_text(encoding="utf-8")
+    html = ASSET_RE.sub(lambda match: f'{match.group("prefix")}/{match.group("path")}?v={token}"', html)
     block = latest_edition_html(doc)
-    updated = HOME_RE.sub(lambda match: f"{match.group(1)}\n{block}\n{match.group(2)}", html)
-    if updated != html:
-        INDEX.write_text(updated, encoding="utf-8")
+    html = HOME_RE.sub(lambda match: f"{match.group(1)}\n{block}\n{match.group(2)}", html)
+    INDEX.write_text(html, encoding="utf-8")
 
 
-def write_js(doc: dict) -> None:
-    token = cache_token(doc)
+def write_js(doc: dict, token: str) -> None:
     recent = {edition["id"] for edition in doc["editions"][:RECENT_EDITIONS]}
     first = [item for item in doc["items"] if item["edition"] in recent]
     rest = [item for item in doc["items"] if item["edition"] not in recent]
@@ -381,7 +375,6 @@ def write_js(doc: dict) -> None:
 
     JS.write_text(f"window.YANHUA_DIGESTS = {dump(head)};\n", encoding="utf-8")
     JS_ARCHIVE.write_text(f"window.YANHUA_DIGESTS_ARCHIVE = {dump(rest)};\n", encoding="utf-8")
-    bust_asset_urls(token)
 
 
 def write_feeds(doc: dict) -> None:
@@ -467,8 +460,9 @@ def build() -> int:
         print("\n".join(found), file=sys.stderr)
         return 1
     write_research(doc)
-    write_js(doc)
-    write_home(doc)
+    token = cache_token(doc)
+    write_js(doc, token)
+    write_home(doc, token)
     write_feeds(doc)
     print(f"built {len(doc['items'])} cards, {len(doc['editions'])} editions")
     return 0
