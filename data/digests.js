@@ -19,6 +19,15 @@ window.YANHUA_DIGESTS = {
   },
   "editions": [
     {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-10",
+        "en": "10 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-09",
       "date": "2026-12-09",
       "slot": "",
@@ -487,6 +496,346 @@ window.YANHUA_DIGESTS = {
     }
   ],
   "items": [
+    {
+      "id": "searchevo-search-agent-harness-evolution-klingai",
+      "edition": "2026-12-10",
+      "tags": [
+        "harness-search"
+      ],
+      "arxiv": "2612.15230",
+      "title": {
+        "en": "SearchEvo (KlingAI): Evolving Only a Search Agent's Harness Lets a Frozen 27B Model Beat 552B Models on Existing Harnesses, and the Evolved Harness Transfers Unchanged to an Unseen Benchmark",
+        "zh": "SearchEvo（KlingAI）：只进化搜索 agent 的 harness，就能让冻结权重的 27B 模型超过搭配现有 harness 的 552B 模型，而且进化出的 harness 原样迁移到未见过的基准上依然有效"
+      },
+      "why": {
+        "en": "A search agent can get much better without any weight updates, because SearchEvo fixes failures from the bottom of the harness up (retrieval tools first, then evidence memory, loop control, and only then planning prompts) and accepts a change only when a gate confirms it on practice tasks that are sealed off from the blind test.",
+        "zh": "搜索 agent 不更新任何权重也能明显变强，因为 SearchEvo 从 harness 的底层往上修失败（先修检索工具，再修证据记忆、循环控制，最后才改规划提示词），而且只有当一道闸门在与盲测集隔离的练习任务上确认改进后，才接受这次修改。"
+      },
+      "what": {
+        "en": "Applying harness recursive self-improvement to open-web search is hard: retrieval failures can be silent and judge scores noisy, the harness layers are coupled so a failure is hard to attribute, and long, noisy trajectories make the effect of an edit hard to predict.",
+        "zh": "把 harness 递归自我改进用到开放网络搜索上很难：检索失败可能悄无声息，评审分数有噪声；harness 各层相互耦合，失败难以归因；又长又嘈杂的执行轨迹也让一次修改的效果难以预测。"
+      },
+      "how": {
+        "en": "SearchEvo separates three locked evaluation layers (sandbox, zero-cache gateway, judge) from four evolvable execution layers ordered by evidence flow, and an outer Evolver diagnoses bottom-up (retrieval tools, then evidence memory, loop control, planning prompts), makes one ledger-guided single-layer edit, and keeps it only if a three-state gate (Accept / Reject / Invalidate) confirms it on the practice set. On held-out DRACO the frozen DeepSeek-V4.1-Flash (552B) rose from 66.2 to 77.2, Qwen3.8-27B from 61.1 to 72.7 and Qwen3.5-9B from 37.2 to 53.1, and the DRACO-evolved harnesses transferred unchanged to ResearchRubrics (+12.6, +11.7, +15.9), beating six external harnesses by up to 10.1 points with up to 6.9× fewer tool calls and up to 57% lower cost; no code is released, and I read the full paper.",
+        "zh": "SearchEvo 把三层锁定的评测层（沙箱、零缓存网关、评审）与四层按证据流动顺序排列的可进化执行层分开，外层 Evolver 自下而上诊断（先检索工具，再证据记忆、循环控制、规划提示词），依据进化台账做一次单层修改，只有三态闸门（Accept / Reject / Invalidate）在练习集上确认后才保留。在留出的 DRACO 上，冻结的 DeepSeek-V4.1-Flash（552B）从 66.2 升到 77.2，Qwen3.8-27B 从 61.1 升到 72.7，Qwen3.5-9B 从 37.2 升到 53.1，只在 DRACO 上进化的 harness 原样迁移到 ResearchRubrics 分别提升 12.6、11.7、15.9 分，最多领先六个外部 harness 10.1 分，工具调用最多减少 6.9 倍，成本最多降低 57%；论文未发布代码，我读了全文。"
+      },
+      "metric": {
+        "en": "Held-out DRACO: 552B 66.2 → 77.2, 27B 61.1 → 72.7, 9B 37.2 → 53.1; zero-shot ResearchRubrics up to +15.9; tool calls up to 6.9× fewer",
+        "zh": "留出 DRACO：552B 66.2 → 77.2，27B 61.1 → 72.7，9B 37.2 → 53.1；零样本迁移 ResearchRubrics 最多 +15.9；工具调用最多减少 6.9 倍"
+      },
+      "pills": [
+        {
+          "zh": "留出 DRACO（27B）",
+          "en": "Held-out DRACO (27B)",
+          "value": "61.1 → 72.7",
+          "tone": "up"
+        },
+        {
+          "zh": "零样本迁移",
+          "en": "Zero-shot transfer",
+          "value": "up to +15.9",
+          "tone": "up"
+        },
+        {
+          "zh": "工具调用",
+          "en": "Tool calls",
+          "value": "up to 6.9× fewer",
+          "tone": "up"
+        }
+      ],
+      "authors": "Xikai Liu, Chunyang Li, Yingxin Li, Kaiyu Jiang, Bin Wen, Tingting Gao (KlingAI Research)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.15230"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2131064215834153040"
+        }
+      ]
+    },
+    {
+      "id": "google-duodiscover-antigravity-teamwork-codebase-optimization",
+      "edition": "2026-12-10",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Google's DuoDiscover in Antigravity /teamwork: When the Real Benchmark Takes Hours, Agents That Build and Re-Check Their Own Fast Proxies Speed Up DeepSeek-V4 TPU Kernels by up to 2.69×",
+        "zh": "Google DuoDiscover 与 Antigravity /teamwork：当真实验收要跑几个小时，让 agent 自己造快速代理标尺并不断复核，把 DeepSeek-V4 TPU 内核最高提速 2.69 倍"
+      },
+      "why": {
+        "en": "Autonomous code optimization on real production systems works even when each true evaluation takes hours or a day, because worker agents build their own fast proxy yardsticks for cheap trial and error, and an isolated clean-room evaluator plus a rank-correlation check keeps a proxy that has drifted from ever putting a false gain into the result.",
+        "zh": "即使每次真实验收要跑几小时甚至一天，在真实生产系统上做自主代码优化依然可行，因为干活的 worker agent 会自己造快速的代理标尺来低成本试错，而隔离的洁净室评测器和排序相关性检查能防止已经失真的代理标尺把虚假提升写进最终结果。"
+      },
+      "what": {
+        "en": "Most coding-agent and discovery loops assume evaluation is cheap, but benchmarking a TPU kernel suite takes tens of minutes, a vLLM serving engine nearly 1.5 hours, and a CPU microarchitecture simulation up to 28 hours, while hand-written fixed proxies get gamed (Goodhart's law) and parallel agents crowd onto the same hotspots.",
+        "zh": "大多数编码 agent 和发现循环都默认评测很便宜，但跑一套 TPU 内核基准要几十分钟，测一次 vLLM 推理引擎近 1.5 小时，CPU 微架构模拟最长 28 小时；而人工写死的代理测试会被钻空子（古德哈特定律），并行 agent 又会挤在同样的热点上。"
+      },
+      "how": {
+        "en": "Each worker on its own branch co-discovers a target and a fast yardstick (20–50× faster than the true benchmark) that screens out over 80% of edits, while an isolated Evaluator applies only allowlisted diffs to a pristine baseline, audits for benchmark gaming and logs true scores, and a Kendall's τ check orders a yardstick rebuild when it drifts (over 40% of initially valid yardsticks eventually did), with an independent Victory Auditor re-running everything before delivery. Results: 1.50×–2.69× on five DeepSeek-V4 Pallas TPU kernels, with cheaper Gemini Hydrogen beating flagship Gemini Carbon (geometric mean 2.10× vs 1.97×) at an estimated $8,826 vs $12,305; Borg offline replays cut TPU workload interruptions 55.1% (under review, not deployed); DPC4 CPU prefetching gained +5.0% vs the best human +3.5% and ArchAgent v2 +3.8%, in 9.6 days and 2,244 graded candidates vs 40+ days and 12,000+, and the feature ships in Antigravity's next update; I read the full blog post.",
+        "zh": "每个 worker 在自己的分支上同时发现优化目标和快速代理标尺（比真实验收快 20 到 50 倍），提前筛掉 80% 以上的改动；隔离的 Evaluator 只把允许修改的文件差异应用到干净基线上，检查刷榜行为并记录真实分数，Kendall's τ 检查发现代理标尺失真时要求重建（最初有效的代理标尺中 40% 以上后来失真），交付前还有独立的 Victory Auditor 从头复跑。结果：五个 DeepSeek-V4 Pallas TPU 内核提速 1.50 到 2.69 倍，更便宜的 Gemini Hydrogen 反超旗舰 Gemini Carbon（几何平均 2.10 倍对 1.97 倍），预估花费 8,826 美元对 12,305 美元；Borg 离线回放中 TPU 任务中断减少 55.1%（仍在评审，未上线）；DPC4 CPU 预取器提升 5.0%，高于人类最佳的 3.5% 和 ArchAgent v2 的 3.8%，只用 9.6 天、2,244 次评测，前代为 40 多天、12,000 多次，该功能将在 Antigravity 下次更新中上线；我读了完整的博客文章。"
+      },
+      "metric": {
+        "en": "DeepSeek-V4 TPU kernels up to 2.69× (Hydrogen geo-mean 2.10× vs Carbon 1.97×); Borg TPU interruptions −55.1% (offline); DPC4 +5.0% vs human +3.5%",
+        "zh": "DeepSeek-V4 TPU 内核最高 2.69 倍（Hydrogen 几何平均 2.10 倍，Carbon 1.97 倍）；Borg TPU 中断 −55.1%（离线）；DPC4 +5.0%，人类最佳 +3.5%"
+      },
+      "pills": [
+        {
+          "zh": "TPU 内核最高提速",
+          "en": "Top TPU kernel speedup",
+          "value": "2.69×",
+          "tone": "up"
+        },
+        {
+          "zh": "Borg 中断（离线）",
+          "en": "Borg interruptions (offline)",
+          "value": "−55.1%",
+          "tone": "up"
+        },
+        {
+          "zh": "DPC4 对比人类",
+          "en": "DPC4 vs best human",
+          "value": "+5.0% vs +3.5%",
+          "tone": "up"
+        }
+      ],
+      "authors": "The Antigravity & Google Research Team (Mike Heddes, Nanyun Peng, Chun-Liang Li, Vahab Mirrokni et al.)",
+      "handle": "@xiaomovps",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/xiaomovps"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/xiaomovps/status/2131037370938175773"
+        }
+      ]
+    },
+    {
+      "id": "meta-msl-science-of-autonomous-research-mars",
+      "edition": "2026-12-10",
+      "tags": [
+        "autoresearch"
+      ],
+      "arxiv": "2612.15488",
+      "title": {
+        "en": "Meta Superintelligence Labs' \"Science of Autonomous Research I\": Adding Agents Buys Wall-Clock Speed, Not Compute Efficiency, Because One Agent With a Tuned Exploration Setting Usually Matches or Beats a Team at Equal Compute",
+        "zh": "Meta Superintelligence Labs《自主研究与发现的科学 I》：增加 agent 买到的是墙钟时间上的速度，而不是算力效率，因为在相同算力下，一个调好探索程度的单 agent 通常不输甚至胜过一个 agent 团队"
+      },
+      "why": {
+        "en": "Running a swarm of autoresearch agents gets you an answer sooner but rarely gets you more for your compute, because the diversity a team brings can mostly be reproduced by tuning how exploratory a single agent is, and the benefit of learning from earlier attempts saturates once a run gets long.",
+        "zh": "让一群 autoresearch agent 并行跑，能更早拿到答案，但很少能让同样的算力产出更多，因为团队带来的多样性大多可以通过调节单个 agent 的探索程度来复现，而且从先前尝试中学习的好处在运行变长后会饱和。"
+      },
+      "what": {
+        "en": "People building autoresearch loops lack measurable quantities for three core questions: whether an agent really learns from its own trial and error (beyond best-of-n sampling), whether it explores new ideas or anchors on old ones, and whether a team of agents is worth its extra compute.",
+        "zh": "搭建 autoresearch 循环的人缺少可测量的量来回答三个核心问题：agent 是否真的从自己的试错中学习（而不只是 best-of-n 采样的效果），它是在探索新想法还是固守旧想法，以及一个 agent 团队是否值得多花的算力。"
+      },
+      "how": {
+        "en": "The authors model autoresearch as hill-climbing on NK reward landscapes whose ruggedness is set by K, and test frontier LLMs on eight code-optimization tasks (bin packing, circle packing, GPU matmul kernels, network pruning, protein design and others) with a Metropolis harness whose single temperature sets exploration versus exploitation. They find that the best reward grows only like √(ln C) after a fast start, that continual learning helps only in a middle range of compute (so one-budget comparisons can mislead), that in the toy model one optimally tuned agent is at least as compute-efficient as a non-communicating cohort for every K (real tasks mostly agree unless an agent anchors hard on one idea), and that performance with a fixed harness depends heavily on the task, so the harness almost certainly has to be learned during the task; I read the full paper.",
+        "zh": "作者把 autoresearch 建模为在 NK 奖励地形上爬坡，地形崎岖程度由 K 决定，并用一个以单一温度控制探索与利用的 Metropolis harness，在八个代码优化任务上测试前沿 LLM（装箱、圆填充、GPU 矩阵乘内核、网络剪枝、蛋白质设计等）。他们发现：快速起步后最佳奖励只按 √(ln C) 增长；持续学习只在中间一段算力范围内有帮助（所以只在一个预算点做比较可能误导）；在玩具模型中，对任意 K，一个调到最优的单 agent 在算力效率上都不输给互不通信的 agent 群（真实任务大体一致，除非 agent 死守一个想法）；固定 harness 下的表现很大程度上取决于任务，因此 harness 几乎肯定需要在任务过程中学习；我读了全文。"
+      },
+      "metric": {
+        "en": "Best reward ∝ √(ln C) after fast start; single tuned agent ≥ cohort in compute efficiency (NK model); pruning task: Metropolis ≈160× fewer calls than IID",
+        "zh": "快速起步后最佳奖励 ∝ √(ln C)；调优的单 agent 算力效率不低于 agent 群（NK 模型）；剪枝任务：Metropolis 所需调用约为 IID 的 1/160"
+      },
+      "pills": [
+        {
+          "zh": "后期增长",
+          "en": "Late-stage growth",
+          "value": "∝ √(ln C)",
+          "tone": "flat"
+        },
+        {
+          "zh": "单 agent 对比团队",
+          "en": "Single agent vs team",
+          "value": "≥ compute efficiency",
+          "tone": "flat"
+        },
+        {
+          "zh": "剪枝任务",
+          "en": "Pruning task",
+          "value": "~160× fewer calls",
+          "tone": "up"
+        }
+      ],
+      "authors": "Tianze Jiang, Dayal Kalra, Dhruva Karkada, Ethan Lake, Noam Levi, Boris Shigida, Sanae Lotfi, Andrey Gromov (Meta Superintelligence Labs)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.15488"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2131034960857538716"
+        }
+      ]
+    },
+    {
+      "id": "researchworld-persistent-roles-ai-research-agents-kaust",
+      "edition": "2026-12-10",
+      "tags": [
+        "autoresearch"
+      ],
+      "arxiv": "2612.09905",
+      "title": {
+        "en": "ResearchWorld (KAUST): Keeping a Research Project's State in Durable Roles, Not in One Agent Session, Lets It Beat Claude Code on 9 of 10 NeurIPS 2026 Tasks When a Judge Audits the Code",
+        "zh": "ResearchWorld（KAUST）：把研究项目的状态放在持久的角色里，而不是放在单个 agent 会话里，在评审审查代码的情况下，10 个 NeurIPS 2026 任务中有 9 个胜过 Claude Code"
+      },
+      "why": {
+        "en": "Automated research gets more checkable and improvable when the project's state belongs to durable roles rather than to whichever coding agent is running, because you can then swap one role's worker from a shared checkpoint to see its real effect, and distill skill packages for that role without rerunning the whole pipeline.",
+        "zh": "当研究项目的状态归属于持久的角色，而不是归属于正在运行的某个编码 agent 时，自动化研究就更容易检查和改进，因为这样可以从共享检查点替换某个角色的 worker，看清它的真实影响，并在不重跑整个流程的情况下为该角色提炼技能包。"
+      },
+      "what": {
+        "en": "Existing AI-scientist systems lock agents into fixed stage pipelines or single trajectories judged only on the final paper, so changing one component means an expensive full rerun, credit assignment is murky, and fluent papers can hide missing experiments or weakened baselines.",
+        "zh": "现有的 AI scientist 系统把 agent 锁在固定的阶段流水线里，或只根据最终论文评判单条轨迹，因此改动一个组件就要昂贵地重跑全程，功劳难以分配，而且文笔流畅的论文可能掩盖缺失的实验或被削弱的基线。"
+      },
+      "how": {
+        "en": "ResearchWorld separates a persistent world (artifacts, pending work, invocation ledger, checkpoints) and state-owning roles (idea, experiment, figures and tables, paper, internal review) from replaceable workers, each a coding agent plus role skill packages, so a worker can be swapped from a shared checkpoint and an optimizer can distill role skills from role benchmarks or recorded trajectories. On 10 contamination-shielded NeurIPS 2026 tasks judged by a code-and-trajectory auditing judge it beat Claude Code 9–0–1 (wins–ties–losses), scored 6.77 on the Stanford Agentic Reviewer scale (1.08× the source papers) versus EvoScientist 6.45 and AI Scientist-v3 5.48, and distilled skills gave 7–1–2 over default ResearchWorld, though quality is judged by automated reviewers, not human experts; I read the full paper.",
+        "zh": "ResearchWorld 把持久的 world（产物、待办、调用账本、检查点）和拥有各自状态的角色（想法、实验、图表、论文、内部评审）与可替换的 worker 分开，每个 worker 是一个编码 agent 加上角色技能包，因此可以从共享检查点替换某个 worker，优化器也能从角色基准或记录的轨迹中提炼角色技能。在 10 个防污染的 NeurIPS 2026 任务上，由审查代码和轨迹的评审评判，它以 9-0-1（胜-平-负）胜过 Claude Code；Stanford Agentic Reviewer 评分 6.77（源论文的 1.08 倍），EvoScientist 为 6.45，AI Scientist-v3 为 5.48；装上提炼技能后对比默认 ResearchWorld 为 7-1-2，不过质量是由自动评审而非人类专家评判的；我读了全文。"
+      },
+      "metric": {
+        "en": "vs Claude Code 9–0–1 (W–T–L); Stanford Agentic Reviewer 6.77 vs EvoScientist 6.45, AI Scientist-v3 5.48; distilled skills 7–1–2",
+        "zh": "对比 Claude Code 9-0-1（胜-平-负）；Stanford Agentic Reviewer 6.77，EvoScientist 6.45，AI Scientist-v3 5.48；提炼技能后 7-1-2"
+      },
+      "pills": [
+        {
+          "zh": "对比 Claude Code",
+          "en": "vs Claude Code",
+          "value": "9–0–1",
+          "tone": "up"
+        },
+        {
+          "zh": "Agentic Reviewer",
+          "en": "Agentic Reviewer",
+          "value": "6.77 (1.08× source)",
+          "tone": "up"
+        },
+        {
+          "zh": "提炼技能",
+          "en": "Distilled skills",
+          "value": "7–1–2",
+          "tone": "up"
+        }
+      ],
+      "authors": "Jieke Wu, Balsam Alkouz, Basem Shihada (KAUST)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.09905"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2131083099261845950"
+        }
+      ]
+    },
+    {
+      "id": "forth-and-back-failure-attribution-skill-evolution",
+      "edition": "2026-12-10",
+      "tags": [
+        "memory-skills"
+      ],
+      "arxiv": "2612.12383",
+      "title": {
+        "en": "Forth-and-Back (University of Georgia): Tracing a Failed Run Backward Step by Step to the Skill or Action That Caused It Beats Skill Libraries Built Only From Successes by About 5–6 Points",
+        "zh": "Forth-and-Back（佐治亚大学）：把失败的运行逐步往回追溯到出错的技能或动作，比只从成功轨迹构建的技能库高出约 5 到 6 分"
+      },
+      "why": {
+        "en": "A self-evolving agent learns more from its failures when it finds the exact step and skill that caused them, because a vague end-of-run summary of \"what went wrong\" neither repairs the defective skill nor warns the agent before it repeats the same misstep.",
+        "zh": "自我进化的 agent 如果能找到导致失败的具体步骤和技能，就能从失败中学到更多，因为在运行结束时笼统总结一句“哪里出了问题”，既修不好有缺陷的技能，也不能在 agent 重蹈覆辙前提醒它。"
+      },
+      "what": {
+        "en": "Most self-evolving agents distill reusable skills from successful trajectories or analyze failures as a whole, without tracing errors back to their root cause or following how they propagate across steps, which limits targeted skill repair.",
+        "zh": "大多数自我进化 agent 从成功轨迹中提炼可复用技能，或把失败作为一个整体来分析，而不会把错误追溯到根因，也不追踪错误如何在各步骤间传播，因此难以有针对性地修复技能。"
+      },
+      "how": {
+        "en": "Forth-and-Back induces skills from successful trajectories and, when a task fails, propagates attribution backward through the execution steps to the decisive error step, then repairs defective skills, records skill misuse, and turns action failures into experiences the agent consults before repeating an action; in online skill learning on WebArena-verified it averaged 39.4% with GPT-4.1 versus 33.8% for SkillAny and 29.4% for the vanilla agent (37.0% versus 32.1% and 27.6% with Qwen3.5-9B), and on AppWorld Test-Challenge it reached 47.48% task completion versus 35.49% vanilla, where all three learning baselines fell below vanilla (code: github.com/plusnli/Forth-and-Back; I read the full paper).",
+        "zh": "Forth-and-Back 从成功轨迹中归纳技能，任务失败时沿执行步骤反向传播归因，找到决定性的出错步骤，然后修复有缺陷的技能、记录技能误用，并把动作失败转成经验，供 agent 在重复某个动作前参考；在 WebArena-verified 的在线技能学习中，使用 GPT-4.1 时平均 39.4%，SkillAny 为 33.8%，原始 agent 为 29.4%（使用 Qwen3.5-9B 时分别为 37.0%、32.1% 和 27.6%），在 AppWorld Test-Challenge 上任务完成率为 47.48%，原始 agent 为 35.49%，三个学习类基线都低于原始 agent（代码：github.com/plusnli/Forth-and-Back；我读了全文）。"
+      },
+      "metric": {
+        "en": "WebArena-verified avg (GPT-4.1) 39.4% vs SkillAny 33.8%; AppWorld Challenge TGC 47.48% vs vanilla 35.49%",
+        "zh": "WebArena-verified 平均（GPT-4.1）39.4%，SkillAny 33.8%；AppWorld Challenge TGC 47.48%，原始 agent 35.49%"
+      },
+      "pills": [
+        {
+          "zh": "WebArena（GPT-4.1）",
+          "en": "WebArena (GPT-4.1)",
+          "value": "39.4% vs 33.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "WebArena（9B）",
+          "en": "WebArena (9B)",
+          "value": "37.0% vs 32.1%",
+          "tone": "up"
+        },
+        {
+          "zh": "AppWorld Challenge",
+          "en": "AppWorld Challenge",
+          "value": "47.48% vs 35.49%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Jiaxi Li, Huaqin Zhao, Zhisheng Qi, Haowen Xu, Bing He et al. (University of Georgia, Georgia Tech)",
+      "handle": "@DavidAlexlvw",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.12383"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/plusnli/Forth-and-Back"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/DavidAlexlvw"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/DavidAlexlvw/status/2131013059137450053"
+        }
+      ]
+    },
     {
       "id": "nemo-agent-experimenter-harness-optimization-nvidia",
       "edition": "2026-12-09",
