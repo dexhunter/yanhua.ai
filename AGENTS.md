@@ -23,9 +23,9 @@ python3 -m unittest discover -s tests
 | `404.html`, `robots.txt` | yes, not generated |
 | `research/**` (summaries and topic pages), `sitemap.xml` | no, gitignored; the Pages workflow builds them before upload |
 
-The `?v=` token includes the current UTC time, so `build` dirties `index.html` and the archive URL inside `data/digests.js` even when the digest is unchanged. Commit a build only when the digest or the generated copy is meant to change.
+The `?v=` token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. The same inputs give the same files, so a build on an up-to-date tree leaves `git status` clean. If a build changes `index.html` or `data/digests.js`, the cards or those assets changed: commit the result.
 
-A clean checkout has no `research/` directory. Tests that read those pages error until `build` has been run. The Pages workflow runs the tests after its build and does not deploy if one fails. After a build used only to run tests, restore `index.html` and `data/digests.js` if the cache token was the only edit.
+A clean checkout has no `research/` directory. Tests that read those pages error until `build` has been run. The Pages workflow runs the tests after its build and does not deploy if one fails.
 
 ## Rules already decided
 

@@ -118,7 +118,7 @@ python3 scripts/update_digest.py build
 
 On 2026-12-10 the first file held 32 cards and the archive held 312. The edition list in the first file is still all 48 dates. `archive.src` is `/data/digests-archive.js?v={token}` and `archive.count` is the number of older cards. `index.html` loads `digests.js` only. The reader loads the archive script from that `src`.
 
-The cache token is `{newest edition id}-{UTC time}` in the form `2026-12-10-20261210T213158Z`. Every build changes it, including a build that did not change the digest, and the same token is written into `archive.src`. Commit that rewrite only when you meant to publish a new stamp.
+The cache token is `{newest edition id}-{hash}` in the form `2026-12-10-cbb797eb0276`. The hash is the first 12 hex digits of a SHA-256 over the digest, `assets/app.css`, `assets/app.js`, and `data/config.js`. The same inputs give the same token and the same files, so a second build changes nothing. The token changes when a card or one of those assets changes. The same token is written into `archive.src`.
 
 ### Files the build creates and git ignores
 
@@ -171,7 +171,7 @@ python3 -m unittest discover -s tests
 
 The suite is `tests/test_research.py` (18 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, an optional per-card short title, the 7-edition split and the 60-card feeds, named sources, topic pages and related summaries, the unknown-tag check, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
 
-`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 18 tests pass. Restore `index.html` and `data/digests.js` afterwards if the only change is the `?v=` token.
+`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 18 tests pass, and the build leaves the committed files as they were.
 
 ## Pages
 
