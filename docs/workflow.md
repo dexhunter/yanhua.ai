@@ -1,0 +1,223 @@
+# Workflow
+
+`data/digests.json` is the source of truth for editions and cards. The page reads the same document as `window.YANHUA_DIGESTS` in `data/digests.js`. There is no `digest.json` at the repository root.
+
+On 2026-12-10 the file held 48 editions and 344 cards, from `2026-10-22` through `2026-12-10`. Every edition `id` is the calendar date. `slot` is `""`. `label.zh` is that date and `label.en` is the same day as `10 Dec 2026`.
+
+The site updates at 09:00 and 18:00 UTC+0. The evening email is one letter per reader for that date, in the one language they chose. `scripts/update_digest.py` does not look at the clock: the morning run is the first `append` of a date, and the evening run is a later `append` of the same date.
+
+Both READMEs describe the CLI. [README.en.md](../README.en.md) also describes the research archive, the sitemap, and the tests. This page is the procedure checked against the scripts and `.github/workflows/pages.yml`.
+
+## Edition file
+
+`append` reads one JSON file. The path in the READMEs, `editions/2026-10-28.json`, is an example. The repository has no `editions/` directory.
+
+```json
+{
+  "edition": {
+    "id": "2026-10-28",
+    "date": "2026-10-28",
+    "slot": "",
+    "label": {"zh": "2026-10-28", "en": "28 Oct 2026"}
+  },
+  "items": [
+    {
+      "id": "unique-slug",
+      "edition": "2026-10-28",
+      "tags": ["harness-search"],
+      "title": {"zh": "……", "en": "……"},
+      "what": {"zh": "一句问题。", "en": "One sentence on the problem."},
+      "how": {"zh": "一两句机制。", "en": "One or two sentences on the mechanism."},
+      "why": {"zh": "一句结论。", "en": "One sentence stating the conclusion."},
+      "metric": {"zh": "……", "en": "……"},
+      "pills": [{"zh": "指标", "en": "Metric", "value": "1.0", "tone": "up"}],
+      "arxiv": "2610.00000",
+      "authors": "Name et al.",
+      "handle": "@someone",
+      "links": [
+        {"zh": "论文", "en": "Paper", "url": "https://arxiv.org/abs/2610.00000"},
+        {"zh": "X 原帖", "en": "X Post", "url": "https://x.com/someone/status/1"}
+      ]
+    }
+  ]
+}
+```
+
+`why` is the sentence at the top of the card. `what` is the problem. `how` is the mechanism and the evidence. `pills[].tone` is `up`, `down`, or `flat`. `pills[].value` may be a string or `{"zh", "en"}`.
+
+The reader filters on `tags`. The READMEs name `harness-search`, `co-evolution`, `verification`, `agentic-rl`, `embodied`, and `memory-skills`. The dataset also carries finer tags, including `autoresearch` and `formal-math`.
+
+## Append
+
+```bash
+python3 scripts/update_digest.py append path/to/edition.json
+python3 scripts/update_digest.py append path/to/edition.json --replace-edition
+```
+
+`append` canonicalizes the edition, merges it, validates, writes `data/digests.json`, then runs the same build as `build`.
+
+Canonical form:
+
+- The date is `YYYY-MM-DD`, taken from `date`, or from an `id` that is itself a date.
+- An id such as `2026-10-28-morning` or `2026-10-28-evening` becomes `2026-10-28`.
+- `slot` is cleared.
+- A label that is empty, or that contains `早间版`, `晚间版`, `Morning`, or `Evening`, is replaced with the plain date (`2026-10-28` / `28 Oct 2026`).
+
+Merge:
+
+- A date that is not already an edition is inserted at the front of `editions`, and its cards are inserted at the front of `items`. That is the 09:00 append: it creates the edition. A missing older date is also inserted at the front. The file is not re-sorted by date.
+- A date that already exists stays where it is. The new cards are placed in front of the cards already on that date. That is the 18:00 append.
+- An item `id` that already exists is replaced by the incoming card and listed with the cards just appended. A second run of the same file does not create a second card.
+- `--replace-edition` drops every previous card for that date and keeps only the incoming list.
+
+## Validation
+
+```bash
+python3 scripts/update_digest.py check
+```
+
+`check` only reads `data/digests.json`. Success prints `ok` and exits 0. `build` and `append` run the same checks before they write.
+
+`scripts/update_digest.py` rejects a document when:
+
+- there is no edition
+- an item has no `id`, or two items share an `id`
+- `item.edition` is not an edition `id`
+- `title`, `what`, `how`, `why`, or `metric` lacks a non-empty `zh` or `en`
+- `what` or `why` is not exactly one sentence, or `how` is not one or two sentences, in either language
+- `tags` is empty
+- the card has no paper, repository, post, or other source link
+- no link matches `https://x.com/<handle>/status/<id>` or the `twitter.com` form of that URL
+
+A sentence boundary is `。！？` or `.` `!` `?`. A dot between digits (`1.5`) is not a boundary. A dot after a digit counts when it is at the end of the text or before whitespace.
+
+`scripts/build_research.py` also requires every item `id` to be a unique URL-safe slug: one leading letter or digit, then only letters, digits, `_`, and `-`.
+
+## Build
+
+```bash
+python3 scripts/update_digest.py build
+```
+
+`build` validates, then writes the outputs below. On this dataset it prints `built 344 cards, 48 editions`.
+
+### Files the build rewrites and that are committed
+
+| Path | What `build` writes |
+| --- | --- |
+| `data/digests.js` | `window.YANHUA_DIGESTS = …` from the JSON |
+| `feed.xml` | RSS 2.0 feed |
+| `feed.json` | JSON Feed 1.1 |
+| `index.html` | The block between `<!-- latest-edition:start -->` and `<!-- latest-edition:end -->`, and a new `?v=` token on `/assets/app.css`, `/assets/app.js`, `/data/config.js`, and `/data/digests.js` |
+
+The cache token is `{newest edition id}-{UTC time}` in the form `2026-12-10-20261210T212148Z`. Every build changes it, including a build that did not change the digest. Commit that rewrite only when you meant to publish a new stamp.
+
+### Files the build creates and git ignores
+
+`.gitignore` ignores `/research/` and `/sitemap.xml`. They are recreated by the Pages workflow before the artifact is uploaded.
+
+| Path | What it is |
+| --- | --- |
+| `research/index.html` | Archive index, Chinese and English titles for every card |
+| `research/<id>/zh.html` | Chinese summary |
+| `research/<id>/en.html` | English summary |
+| `research/.generated-pages.json` | Manifest of paths this generator owns |
+| `sitemap.xml` | Sitemap for the homepage, the archive, and every summary |
+
+The generator deletes a previous page only when its path is in that manifest and the new build no longer emits it. Any other file under `research/` is left in place. If a path it wants to write already exists and is not in the manifest, the build stops. A symlink at `research/`, the manifest, `sitemap.xml`, or a page path also stops the build.
+
+`robots.txt` is committed. The build does not write it.
+
+### Homepage, research pages, sitemap, feeds
+
+The latest-edition block is plain HTML: the site title and description, then each card of the newest edition. The Chinese title links to `/research/<id>/zh.html` and the English title links to `/research/<id>/en.html`. Each side shows that language's `why`. `assets/app.js` replaces the contents of `#stage`, which holds this block, when the reader loads.
+
+Each research page has a description and Open Graph tags taken from `why`, `hreflang` alternates for `zh`, `en`, and `x-default` (the Chinese page), schema.org `Article` data (headline, description, language, url, `datePublished` from the edition date, sources, and the card's `authors` as `creditText` on the paper), and a `<time datetime="YYYY-MM-DD">`. The Chinese page's reader link is `/#<id>`. The English page's reader link is `/?lang=en#<id>`. A hash opens the flash-card deck unless the URL also has `mode=reader`.
+
+`sitemap.xml` lists `https://yanhua.ai/`, `https://yanhua.ai/research/index.html`, and every summary. `lastmod` is the edition date. The homepage and the archive use the newest edition date.
+
+Feed items:
+
+- RSS `<link>` and JSON Feed `url` are `https://yanhua.ai/research/<id>/zh.html`.
+- RSS `<guid isPermaLink="false">` and JSON Feed `id` stay `https://yanhua.ai/#<id>`, the previous reader address, so a feed reader does not treat an existing card as new.
+- The summary is `why` in Chinese. The HTML body is the Chinese and English takeaway, problem, and mechanism, plus source links.
+- `pubDate` / `date_published` is the edition date at 12:00 UTC plus one minute for each card already emitted from that edition, in file order. Append clears `slot`, and an empty slot stamps noon UTC. The script still maps `morning` to 09:00 UTC and `evening` to 18:00 UTC if a slot were set. Current editions all have an empty slot. The largest edition in the file has 11 cards, so the minute offset stays inside the hour.
+
+A real `@handle` in prose becomes a link to `https://x.com/<handle>`, or to that card's status URL when the handle matches one. `[@handle](https://x.com/handle)` is reduced to `@handle` and then linked. `PR@1`, `pass@1`, `Best@1`, an email address, and a bare `@1` stay text.
+
+The copy-link control on a card writes `https://yanhua.ai/?mode=deck#<id>`, and `https://yanhua.ai/?mode=deck&lang=en#<id>` when the page is in English. Email titles use `https://yanhua.ai/?mode=deck#<id>`.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The suite is `tests/test_research.py` (11 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the committed `robots.txt` Sitemap line, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
+
+`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. After `build` on this tree, all 11 tests pass. Restore `index.html` afterwards if the only change is the `?v=` token.
+
+## Pages
+
+`.github/workflows/pages.yml` runs on every push to `main` and on `workflow_dispatch`. The manual input is `send_newsletter` ("Email the latest edition through Resend"), default false. Concurrency group `pages` does not cancel an in-progress run.
+
+1. Check out the repository.
+2. Run `python3 scripts/update_digest.py build`.
+3. Upload the repository root as the Pages artifact and deploy it. The upload includes the `research/` tree and `sitemap.xml` just generated.
+4. On a push to `main`, delete remote branches named `cursor/…` or `build-trigger-…` when they are the head of a closed or merged pull request, or when their commits are already contained in `main`. The head of an open pull request is kept.
+5. Run `python3 scripts/send_newsletter_resend.py --sync-only`, except when this run is a manual dispatch with `send_newsletter` checked.
+6. On that manual dispatch, run `python3 scripts/send_newsletter_resend.py --send` instead of the sync-only step. `--send` syncs and then sends.
+
+A push to `main` publishes the site and syncs subscribers. It does not send the day's email.
+
+GitHub Pages serves the repository root. `CNAME` is `yanhua.ai`. `.nojekyll` is present so Pages does not run Jekyll.
+
+The committed `robots.txt` is what is served. It holds the content-signal comments, then the line `Sitemap: https://yanhua.ai/sitemap.xml`. It sets no crawler rules. The homepage canonical URL is `https://yanhua.ai/`. `index.html` carries Open Graph tags, `og:image` `https://yanhua.ai/assets/banner.png`, and schema.org `WebSite` data. The archive is linked from the homepage at `/research/index.html`.
+
+## Newsletter
+
+Readers pick one email language in the subscribe dialog: 中文 or English. The default is the language of the page. The form `POST`s `{email, lang, source}` to <https://subscribe.yanhua.ai>. The worker in `scripts/cloudflare-resend-worker.js` is that host.
+
+`lang` is stored as the Resend contact property `lang` (`en` or `zh`; any other value is stored as `zh`). The contact is kept in the General segment and in exactly one language segment:
+
+| Segment | Id | Name |
+| --- | --- | --- |
+| General | `0f2fbb4e-3333-43c1-a0d2-16c69a7c3003` | the audience in `data/config.js` |
+| English | `a1431dc1-2c68-4154-a9c5-db6a941f2b52` | Email language: English |
+| 中文 | `a587e8b8-f849-47ae-9e63-e58eca856083` | Email language: 中文 |
+
+`RESEND_SEGMENT_EN` and `RESEND_SEGMENT_ZH` override the language segment ids. A contact with no stored language is Chinese. The welcome email uses the chosen language. `RESEND_API_KEY` lives on the worker and in GitHub Actions. It is not in the static site.
+
+```bash
+python3 scripts/send_newsletter_resend.py --preview /tmp/daily_email_preview.html
+python3 scripts/send_newsletter_resend.py --preview /tmp/daily_email_preview.html --date 2026-10-27
+python3 scripts/send_newsletter_resend.py --preview /tmp/daily_email_en.html --lang en
+python3 scripts/send_newsletter_resend.py --sync-only
+python3 scripts/send_newsletter_resend.py --send --dry-run
+python3 scripts/send_newsletter_resend.py --send --date 2026-10-27
+```
+
+`--preview` writes the HTML and a sibling `.txt` file. It does not call Resend and does not need a key. The default language is Chinese. The default date is the newest edition's date.
+
+`--sync-only` reads GitHub issues labeled `subscribe` (a `lang: en` or `lang: zh` line in the issue, otherwise Chinese) and adds an address only when Resend does not already have it. Creating a contact is an upsert, so posting an existing address again would undo an unsubscribe. Sync then puts every contact in exactly one language segment. It sends no mail.
+
+`--send` syncs, renders the date once in Chinese and once in English, and creates one broadcast per language to that language's segment. A language with no active subscribers is skipped.
+
+Senders, overridable with `RESEND_FROM_ZH` and `RESEND_FROM_EN`:
+
+- 中文: `演化日报 <digest@yanhua.ai>`, subject `演化日报 · 2026-11-11 · 9 篇`
+- English: `Yanhua Daily <digest@yanhua.ai>`, subject `Yanhua Daily · 11 Nov 2026 · 9 papers`
+
+Reply-to is `digest@yanhua.ai`. If the domain is not verified, the sender falls back to `onboarding@resend.dev`. If `RESEND_API_KEY` is unset, `--sync-only` and `--send` print a message and exit 0, so a Pages deploy is not marked failed.
+
+### Guard against a second send
+
+Before it creates a broadcast, `--send` lists broadcasts from Resend, up to five pages of 100. If that list cannot be loaded, it refuses to send. For each language it skips the send when a broadcast that is still live matches any of these:
+
+1. The name starts with `yanhua {edition-date} {lang} ` (the name this script writes).
+2. The segment is General and the name starts with `Yanhua Daily · {D Mon YYYY}` for that edition date (an older all-readers broadcast).
+3. `created_at` is the current UTC date, and the segment is that language's segment or General.
+
+Broadcasts whose status is `failed`, `canceled`, or `cancelled` do not count. The name checks use the edition date. The third check uses the UTC date of the send, so a broadcast already created today to that segment or to General also blocks a send, including a send of a different edition date.
+
+`--send --dry-run` syncs, runs this guard, and creates no broadcast.
