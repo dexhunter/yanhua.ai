@@ -107,6 +107,48 @@ class StaticResearchTests(unittest.TestCase):
         archive.feed(build_research.archive(self.doc))
         self.assertIn(('meta', {'property': 'og:type', 'content': 'website'}), archive.tags)
 
+    def test_search_title_and_description_are_cut_at_a_break(self):
+        item = copy.deepcopy(self.item)
+        item['title']['en'] = 'Name (Lab): ' + 'word ' * 40
+        item['why']['en'] = 'Sentence ' * 60
+        item['title']['zh'] = '名称（实验室）：' + '很长的标题，' * 20
+        for lang in ('en', 'zh'):
+            page = build_research.article(item, self.edition, lang)
+            doc = Links()
+            doc.feed(page)
+            meta = {attrs.get('name') or attrs.get('property'): attrs['content'] for tag, attrs in doc.tags if tag == 'meta' and 'content' in attrs}
+            title = page.split('<title>')[1].split(' · ')[0]
+            self.assertTrue(title.endswith('…'), title)
+            self.assertLessEqual(sum(2 if ord(char) > 0x2E7F else 1 for char in title), 60)
+            self.assertEqual(meta['og:title'], item['title'][lang])
+            self.assertIn(f'<h1>{item["title"][lang]}</h1>', page)
+        self.assertEqual(title, '名称（实验室）：很长的标题，很长的标题，很长的标题…')
+        self.assertLessEqual(len(meta['description']), 160)
+        self.assertEqual(build_research.shorten('Short title', 60), 'Short title')
+        self.assertEqual(build_research.shorten('Evolving a harness lets a frozen model win ' * 3, 60), 'Evolving a harness lets a frozen model win Evolving a…')
+
+    def test_robots_states_signals_and_not_found_page_is_not_indexed(self):
+        robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
+        rules = [line for line in robots.splitlines() if line and not line.startswith('#')]
+        self.assertEqual(rules[:3], ['User-agent: *', 'Content-Signal: search=yes,ai-train=no', 'Allow: /'])
+        missing = Links()
+        missing.feed((ROOT / '404.html').read_text(encoding='utf-8'))
+        self.assertIn(('meta', {'name': 'robots', 'content': 'noindex'}), missing.tags)
+        self.assertIn(('a', {'href': '/research/index.html'}), missing.tags)
+
+    def test_reader_data_is_split_and_feeds_are_capped(self):
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        head = json.loads((ROOT / 'data/digests.js').read_text(encoding='utf-8').removeprefix('window.YANHUA_DIGESTS = ').rstrip().removesuffix(';'))
+        rest = json.loads((ROOT / 'data/digests-archive.js').read_text(encoding='utf-8').removeprefix('window.YANHUA_DIGESTS_ARCHIVE = ').rstrip().removesuffix(';'))
+        self.assertEqual(head['items'] + rest, dataset['items'])
+        self.assertEqual({item['edition'] for item in head['items']}, {edition['id'] for edition in dataset['editions'][:7]})
+        self.assertEqual(head['archive']['count'], len(rest))
+        index = (ROOT / 'index.html').read_text(encoding='utf-8')
+        token = index.split('/data/digests.js?v=')[1].split('"')[0]
+        self.assertEqual(head['archive']['src'], f'/data/digests-archive.js?v={token}')
+        feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(feed['items']), min(60, len(dataset['items'])))
+
     def test_structured_data_date_and_sitemap_lastmod(self):
         item = copy.deepcopy(self.item)
         item['title']['en'] = 'Title </script><b> & [@alice](https://x.com/alice)'
@@ -122,7 +164,7 @@ class StaticResearchTests(unittest.TestCase):
         self.assertEqual(data['url'], f'https://yanhua.ai/research/{item["id"]}/en.html')
         self.assertEqual([work['url'] for work in data['isBasedOn']], [url for url, _ in build_research.sources(item, 'en')])
         self.assertEqual([work['creditText'] for work in data['isBasedOn'] if 'creditText' in work], [item['authors']])
-        self.assertIn('<meta property="og:image" content="https://yanhua.ai/assets/banner.png">', page)
+        self.assertIn('<meta property="og:image" content="https://yanhua.ai/assets/banner.jpg">', page)
         undated = build_research.article(item, {**self.edition, 'date': 'soon'}, 'en')
         self.assertNotIn('<time', undated)
         self.assertNotIn('datePublished', undated)
@@ -203,8 +245,9 @@ class StaticResearchTests(unittest.TestCase):
                 links = [attrs for tag, attrs in doc.tags if tag == 'link']
                 for other in ('zh', 'en'):
                     self.assertIn({'rel': 'alternate', 'hreflang': other, 'href': f'https://yanhua.ai/research/{item["id"]}/{other}.html'}, links)
-        urls = {f'https://yanhua.ai/research/{item["id"]}/zh.html' for item in dataset['items']}
-        ids = {f'https://yanhua.ai/#{item["id"]}' for item in dataset['items']}
+        fed = dataset['items'][:60]
+        urls = {f'https://yanhua.ai/research/{item["id"]}/zh.html' for item in fed}
+        ids = {f'https://yanhua.ai/#{item["id"]}' for item in fed}
         feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
         self.assertEqual({item['url'] for item in feed['items']}, urls)
         self.assertEqual({item['id'] for item in feed['items']}, ids)
@@ -217,8 +260,8 @@ class StaticResearchTests(unittest.TestCase):
         self.assertIn(f'<h1>{dataset["site"]["title"]["zh"]} ', index)
         home = Links()
         home.feed(index)
-        self.assertIn(('meta', {'property': 'og:image', 'content': 'https://yanhua.ai/assets/banner.png'}), home.tags)
-        self.assertTrue((ROOT / 'assets/banner.png').is_file())
+        self.assertIn(('meta', {'property': 'og:image', 'content': 'https://yanhua.ai/assets/banner.jpg'}), home.tags)
+        self.assertTrue((ROOT / 'assets/banner.jpg').is_file())
         site = json.loads(index.split('<script type="application/ld+json">')[1].split('</script>')[0])
         self.assertEqual((site['@type'], site['url']), ('WebSite', 'https://yanhua.ai/'))
         for item in latest:

@@ -41,6 +41,30 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell Bing and other IndexNow search engines about the newest edition
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          python3 << 'PY'
+          import json
+          import urllib.request
+
+          doc = json.load(open("data/digests.json", encoding="utf-8"))
+          newest = doc["editions"][0]["id"]
+          urls = ["https://yanhua.ai/", "https://yanhua.ai/research/index.html"]
+          for item in doc["items"]:
+              if item["edition"] == newest:
+                  urls += [f"https://yanhua.ai/research/{item['id']}/{lang}.html" for lang in ("zh", "en")]
+          # The key is public by design: IndexNow checks it against the file of the same name on the site.
+          body = {"host": "yanhua.ai", "key": "1f3e590c6cbfc4f83996f08315c473e9", "keyLocation": "https://yanhua.ai/1f3e590c6cbfc4f83996f08315c473e9.txt", "urlList": urls}
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(body).encode(),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print(f"IndexNow answered {response.status} for {len(urls)} URLs")
+          PY
       - name: Delete leftover merged or closed branches
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:

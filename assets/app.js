@@ -202,12 +202,13 @@
   let eventQueue = [];
   let flushTimer = null;
   let readerObserver = null;
-  (function seedPublication() {
+  function seedPublication() {
     const counts = publicationCounts();
     stats.cards = counts.cards;
     stats.editions = counts.editions;
     stats.papers = counts.papers;
-  })();
+  }
+  seedPublication();
   let pointer = null;
 
   function loadSub() {
@@ -618,9 +619,10 @@
   }
   function publicationCounts() {
     return {
-      cards: data.items.length,
+      cards: data.items.length + (data.archive ? data.archive.count : 0),
       editions: data.editions.length,
-      papers: data.items.filter(isPaperItem).length
+      /* Unknown until the older cards have loaded; shown as a dash meanwhile. */
+      papers: data.archive ? null : data.items.filter(isPaperItem).length
     };
   }
   function statText(key) {
@@ -1732,6 +1734,23 @@
     });
   }
   mountExternalAnalytics();
+  /* digests.js carries only the newest editions; the older cards arrive in a second file. */
+  function loadArchive(done) {
+    const more = data.archive;
+    if (!more || !more.src) { done(); return; }
+    const script = document.createElement("script");
+    script.src = more.src;
+    script.onload = function () {
+      const rows = window.YANHUA_DIGESTS_ARCHIVE;
+      if (Array.isArray(rows)) data.items = data.items.concat(rows);
+      data.archive = null;
+      seedPublication();
+      done();
+    };
+    script.onerror = function () { data.archive = null; seedPublication(); done(); };
+    document.head.appendChild(script);
+  }
+  function boot() {
   if (hashCardId()) revealCard(hashCardId());
   render();
   loadStats();
@@ -1750,4 +1769,13 @@
   if (subDialog) bindSubPrompt();
   if (new URLSearchParams(location.search).get("stats") === "1") openStats();
   focusHash();
+  }
+  /* A link to a later page or to an older card needs every card before the first paint. */
+  const hashTarget = String(location.hash || "").replace(/^#/, "");
+  const needsAll = pageFromLocation() > 1 || (hashTarget && hashTarget !== "content" && !hashCardId());
+  if (needsAll) loadArchive(boot);
+  else {
+    boot();
+    loadArchive(function () { render(); });
+  }
 })();

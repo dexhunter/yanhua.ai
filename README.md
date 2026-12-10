@@ -89,7 +89,8 @@ GitHub Pages 从仓库根目录发布这些静态文件。`CNAME` 是 `yanhua.ai
 | 路径 | 作用 |
 | --- | --- |
 | `data/digests.json` | 期次与卡片的双语源数据 |
-| `data/digests.js` | 给页面用的同一份数据 |
+| `data/digests.js` | 页面首屏读取的最新 7 期 |
+| `data/digests-archive.js` | 更早的卡片，页面首次渲染后再加载 |
 | `scripts/update_digest.py` | 校验，重建 `digests.js`、RSS 和 JSON Feed，并给 `index.html` 里的资源盖上 `?v=` 缓存戳 |
 | `scripts/send_newsletter_resend.py` | 按中文、英文分别生成当天这一版的邮件，并按语言分组用 Resend 广播 |
 | `scripts/cloudflare-resend-worker.js` | 右下角订阅窗背后的 Cloudflare Worker |
