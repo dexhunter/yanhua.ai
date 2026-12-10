@@ -115,7 +115,7 @@ Search indexing is allowed. Using the pages as input to an AI answer is allowed.
 
 [#27](https://github.com/dexhunter/yanhua.ai/pull/27).
 
-- `index.html`, `data/digests.js`, `data/digests-archive.js`, `feed.xml`, and `feed.json` are gitignored, like `research/` and `sitemap.xml` before them. The Pages workflow builds all of them before each deploy. The daily job already committed only `data/digests.json`, so the committed copies were out of date between pull requests.
+- `index.html`, `data/digests.js`, `data/digests-archive.js`, `feed.xml`, and `feed.json` are gitignored, like `research/` and `sitemap.xml` before them. The Pages workflow builds all of them before each deploy. The daily job used to commit `data/digests.js`, the feeds, and `index.html` alongside `data/digests.json`; it now commits only `data/digests.json`.
 - The homepage source is `index.template.html`. `build` writes `index.html` from it. Homepage edits go in the template.
 - The `?v=` cache token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. It replaced a token that held the build time. The same inputs give the same files, and a build leaves `git status` clean.
 - A clean checkout has no homepage until `build` has been run.
