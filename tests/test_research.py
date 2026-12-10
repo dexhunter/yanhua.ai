@@ -149,6 +149,57 @@ class StaticResearchTests(unittest.TestCase):
         feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
         self.assertEqual(len(feed['items']), min(60, len(dataset['items'])))
 
+    def test_sources_are_named(self):
+        item = copy.deepcopy(self.item)
+        item.pop('arxiv', None)
+        item.pop('repo', None)
+        item['links'] = [
+            {'en': 'Paper', 'zh': '论文', 'url': 'https://arxiv.org/pdf/2610.01234v2'},
+            {'en': 'Code', 'zh': '代码', 'url': 'https://github.com/owner/repo.git'},
+            {'en': 'X Post', 'zh': 'X 原帖', 'url': 'https://x.com/alice/status/1'},
+            {'en': 'Blog', 'zh': '博客', 'url': 'https://www.example.org/post'},
+            {'en': 'GitHub', 'zh': 'GitHub', 'url': 'https://github.com/GitHub/docs'},
+        ]
+        self.assertEqual([label for _, label in build_research.sources(item, 'en')],
+                         ['Paper: arXiv:2610.01234', 'Code: owner/repo', 'X Post: @alice', 'Blog: example.org', 'GitHub: GitHub/docs'])
+        self.assertEqual(build_research.sources(item, 'zh')[0][1], '论文：arXiv:2610.01234')
+
+    def test_topic_pages_related_cards_and_their_links(self):
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        tag = dataset['tags'][0]
+        tagged = [item for item in dataset['items'] if tag['id'] in item['tags']]
+        page = build_research.topic(dataset, tag, 'en')
+        doc = Links()
+        doc.feed(page)
+        hrefs = [attrs.get('href') for name, attrs in doc.tags if name == 'a']
+        for item in tagged:
+            self.assertIn(f'/research/{item["id"]}/en.html', hrefs)
+        self.assertLess(hrefs.index(f'/research/{tagged[0]["id"]}/en.html'), hrefs.index(f'/research/{tagged[-1]["id"]}/en.html'))
+        self.assertIn(f'/research/topic/{dataset["tags"][1]["id"]}/en.html', hrefs)
+        self.assertIn(('link', {'rel': 'alternate', 'hreflang': 'zh', 'href': f'https://yanhua.ai/research/topic/{tag["id"]}/zh.html'}), doc.tags)
+        self.assertIn(('meta', {'property': 'og:type', 'content': 'website'}), doc.tags)
+
+        item = tagged[0]
+        related = build_research.related_items(item, dataset['items'])
+        self.assertEqual(len(related), 5)
+        self.assertNotIn(item['id'], [other['id'] for other in related])
+        shared = [len(set(item['tags']) & set(other['tags'])) for other in related]
+        self.assertEqual(shared, sorted(shared, reverse=True))
+        self.assertTrue(all(shared))
+        editions = {edition['id']: edition for edition in dataset['editions']}
+        card = build_research.article(item, editions[item['edition']], 'zh', dataset['tags'], [(other, editions[other['edition']]) for other in related])
+        self.assertIn(f'<a href="/research/topic/{tag["id"]}/zh.html">{tag["label"]["zh"]}</a>', card)
+        for other in related:
+            self.assertIn(f'<a href="/research/{other["id"]}/zh.html">', card)
+        self.assertIn(f'/research/topic/{tag["id"]}/en.html', build_research.archive(dataset))
+
+        self.assertEqual(build_research.checked_relative('topic/harness-search/en.html'), Path('topic/harness-search/en.html'))
+        for bad in ('topic/../en.html', 'topics/harness-search/en.html', 'topic/harness-search/index.html'):
+            with self.assertRaises(ValueError):
+                build_research.checked_relative(bad)
+        sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+        self.assertIn(f'<loc>https://yanhua.ai/research/topic/{tag["id"]}/zh.html</loc><lastmod>{editions[tagged[0]["edition"]]["date"]}</lastmod>', sitemap)
+
     def test_structured_data_date_and_sitemap_lastmod(self):
         item = copy.deepcopy(self.item)
         item['title']['en'] = 'Title </script><b> & [@alice](https://x.com/alice)'
