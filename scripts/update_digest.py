@@ -3,7 +3,8 @@
 
 Source of truth: data/digests.json
 Regenerates:     data/digests.js, feed.xml, feed.json, bilingual research/
-                 pages, sitemap.xml, and the ?v= cache token on local assets in index.html
+                 pages, sitemap.xml, and in index.html the latest-edition block
+                 and the ?v= cache token on local assets
 
 Usage
 -----
@@ -60,6 +61,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from build_research import text as html_text
 from build_research import write_research
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +74,8 @@ SITE = "https://yanhua.ai"
 ASSET_RE = re.compile(
     r'(?P<prefix>(?:href|src)=")/(?P<path>assets/app\.css|assets/app\.js|data/config\.js|data/digests\.js)(?:\?v=[^"]*)?"'
 )
+
+HOME_RE = re.compile(r"(<!-- latest-edition:start -->).*?(<!-- latest-edition:end -->)", re.DOTALL)
 
 REQUIRED_I18N = ("title", "what", "how", "why", "metric")
 SENTENCE_BOUNDS = {"what": (1, 1), "how": (1, 2), "why": (1, 1)}
@@ -315,6 +319,46 @@ def bust_asset_urls(doc: dict) -> None:
         INDEX.write_text(updated, encoding="utf-8")
 
 
+def latest_edition_html(doc: dict) -> str:
+    """The newest edition as plain HTML, for readers and crawlers that do not run JavaScript."""
+    editions = doc.get("editions") or []
+    if not editions:
+        return ""
+    edition = editions[0]
+    cards = []
+    for item in doc["items"]:
+        if item["edition"] != edition["id"]:
+            continue
+        base = f"/research/{item['id']}"
+        cards.append(
+            f'<article><h3><a href="{base}/zh.html">{html_text(item["title"]["zh"])}</a></h3>'
+            f'<p>{html_text(item["why"]["zh"])}</p>'
+            f'<p lang="en"><a href="{base}/en.html">{html_text(item["title"]["en"])}</a>: {html_text(item["why"]["en"])}</p></article>'
+        )
+    label = edition["label"]
+    heading = f'最新一期 {html_text(label["zh"])} <span lang="en">/ Latest edition, {html_text(label["en"])}</span>'
+    site = doc.get("site") or {}
+    intro = ""
+    if site:
+        intro = (
+            f'<h1>{html_text(site["title"]["zh"])} <span lang="en">/ {html_text(site["title"]["en"])}</span></h1>\n'
+            f'<p>{html_text(site["tagline"]["zh"])}。{html_text(site["description"]["zh"])}</p>\n'
+            f'<p lang="en">{html_text(site["tagline"]["en"])}. {html_text(site["description"]["en"])}</p>\n'
+        )
+    return f'<section class="noscript" id="latest-edition">{intro}<h2>{heading}</h2>\n' + "\n".join(cards) + "\n</section>"
+
+
+def write_home(doc: dict) -> None:
+    """Fill the marked block in index.html; the app replaces it once it has loaded."""
+    if not INDEX.is_file():
+        return
+    html = INDEX.read_text(encoding="utf-8")
+    block = latest_edition_html(doc)
+    updated = HOME_RE.sub(lambda match: f"{match.group(1)}\n{block}\n{match.group(2)}", html)
+    if updated != html:
+        INDEX.write_text(updated, encoding="utf-8")
+
+
 def write_js(doc: dict) -> None:
     payload = json.dumps(doc, ensure_ascii=False, indent=2)
     JS.write_text(f"window.YANHUA_DIGESTS = {payload};\n", encoding="utf-8")
@@ -334,7 +378,9 @@ def write_feeds(doc: dict) -> None:
         counts[edition["id"]] = index + 1
         stamp = edition_stamp(edition, index)
         newest = stamp if newest is None or stamp > newest else newest
-        link = f"{SITE}/#{item['id']}"
+        link = f"{SITE}/research/{item['id']}/zh.html"
+        # The id stays the old reader address so feed readers do not show every item again.
+        ident = f"{SITE}/#{item['id']}"
         title = f"{item['title']['zh']} / {item['title']['en']}"
         description = item["why"]["zh"]
         content = item_html(item)
@@ -344,7 +390,7 @@ def write_feeds(doc: dict) -> None:
                     "    <item>",
                     f"      <title>{escape(title)}</title>",
                     f"      <link>{escape(link)}</link>",
-                    f"      <guid isPermaLink=\"true\">{escape(link)}</guid>",
+                    f"      <guid isPermaLink=\"false\">{escape(ident)}</guid>",
                     f"      <pubDate>{format_datetime(stamp)}</pubDate>",
                     f"      <category>{escape(edition['label']['zh'])}</category>",
                     f"      <description>{escape(description)}</description>",
@@ -355,7 +401,7 @@ def write_feeds(doc: dict) -> None:
         )
         json_items.append(
             {
-                "id": link,
+                "id": ident,
                 "url": link,
                 "title": title,
                 "summary": description,
@@ -403,6 +449,7 @@ def build() -> int:
         return 1
     write_research(doc)
     write_js(doc)
+    write_home(doc)
     write_feeds(doc)
     print(f"built {len(doc['items'])} cards, {len(doc['editions'])} editions")
     return 0

@@ -107,6 +107,34 @@ class StaticResearchTests(unittest.TestCase):
         archive.feed(build_research.archive(self.doc))
         self.assertIn(('meta', {'property': 'og:type', 'content': 'website'}), archive.tags)
 
+    def test_structured_data_date_and_sitemap_lastmod(self):
+        item = copy.deepcopy(self.item)
+        item['title']['en'] = 'Title </script><b> & [@alice](https://x.com/alice)'
+        page = build_research.article(item, self.edition, 'en')
+        self.assertEqual(page.count('</script>'), 1)
+        self.assertIn(f'<time datetime="{self.edition["date"]}">', page)
+        self.assertIn(f'<a href="/?lang=en#{item["id"]}">', page)
+        data = json.loads(page.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        self.assertEqual(data['@type'], 'Article')
+        self.assertEqual(data['headline'], 'Title </script><b> & @alice')
+        self.assertEqual(data['datePublished'], self.edition['date'])
+        self.assertEqual(data['inLanguage'], 'en')
+        self.assertEqual(data['url'], f'https://yanhua.ai/research/{item["id"]}/en.html')
+        self.assertEqual([work['url'] for work in data['isBasedOn']], [url for url, _ in build_research.sources(item, 'en')])
+        self.assertEqual([work['creditText'] for work in data['isBasedOn'] if 'creditText' in work], [item['authors']])
+        self.assertIn('<meta property="og:image" content="https://yanhua.ai/assets/banner.png">', page)
+        undated = build_research.article(item, {**self.edition, 'date': 'soon'}, 'en')
+        self.assertNotIn('<time', undated)
+        self.assertNotIn('datePublished', undated)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            research = root / 'research'
+            with patch.multiple(build_research, ROOT=root, RESEARCH=research, MANIFEST=research / '.generated-pages.json'):
+                build_research.write_research(self.doc)
+            entries = {el[0].text: el[1].text for el in ElementTree.parse(root / 'sitemap.xml').getroot()}
+            self.assertEqual(len(entries), 4)
+            self.assertEqual(set(entries.values()), {self.edition['date']})
+
     def test_robots_points_to_sitemap(self):
         self.assertIn('Sitemap: https://yanhua.ai/sitemap.xml', (ROOT / 'robots.txt').read_text().splitlines())
         index = Links()
@@ -175,20 +203,37 @@ class StaticResearchTests(unittest.TestCase):
                 links = [attrs for tag, attrs in doc.tags if tag == 'link']
                 for other in ('zh', 'en'):
                     self.assertIn({'rel': 'alternate', 'hreflang': other, 'href': f'https://yanhua.ai/research/{item["id"]}/{other}.html'}, links)
-        urls = {f'https://yanhua.ai/#{item["id"]}' for item in dataset['items']}
+        urls = {f'https://yanhua.ai/research/{item["id"]}/zh.html' for item in dataset['items']}
+        ids = {f'https://yanhua.ai/#{item["id"]}' for item in dataset['items']}
         feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
         self.assertEqual({item['url'] for item in feed['items']}, urls)
+        self.assertEqual({item['id'] for item in feed['items']}, ids)
         rss = ElementTree.parse(ROOT / 'feed.xml')
         self.assertEqual({node.text for node in rss.findall('./channel/item/link')}, urls)
+        self.assertEqual({node.text for node in rss.findall('./channel/item/guid')}, ids)
+        self.assertEqual({node.get('isPermaLink') for node in rss.findall('./channel/item/guid')}, {'false'})
+        latest = [item for item in dataset['items'] if item['edition'] == dataset['editions'][0]['id']]
+        self.assertTrue(latest)
+        self.assertIn(f'<h1>{dataset["site"]["title"]["zh"]} ', index)
+        home = Links()
+        home.feed(index)
+        self.assertIn(('meta', {'property': 'og:image', 'content': 'https://yanhua.ai/assets/banner.png'}), home.tags)
+        self.assertTrue((ROOT / 'assets/banner.png').is_file())
+        site = json.loads(index.split('<script type="application/ld+json">')[1].split('</script>')[0])
+        self.assertEqual((site['@type'], site['url']), ('WebSite', 'https://yanhua.ai/'))
+        for item in latest:
+            self.assertIn(f'<a href="/research/{item["id"]}/zh.html">', index)
+            self.assertIn(f'<a href="/research/{item["id"]}/en.html">', index)
+            self.assertIn(build_research.text(item['why']['en']), index)
 
-    def test_append_build_and_existing_feed_fragments(self):
+    def test_append_build_and_feed_links(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'data').mkdir()
             (root / 'scripts').mkdir()
             for file in ['update_digest.py', 'build_research.py']:
                 (root / 'scripts' / file).write_bytes((ROOT / 'scripts' / file).read_bytes())
-            (root / 'index.html').write_text('<a href="/research/index.html">Archive</a>')
+            (root / 'index.html').write_text('<a href="/research/index.html">Archive</a><!-- latest-edition:start -->old<!-- latest-edition:end -->')
             (root / 'data/digests.json').write_text(json.dumps(self.doc), encoding='utf-8')
             script = root / 'scripts/update_digest.py'
             subprocess.run([sys.executable, str(script), 'build'], check=True, capture_output=True, text=True)
@@ -201,9 +246,14 @@ class StaticResearchTests(unittest.TestCase):
             self.assertTrue((root / 'research/test-new-id/en.html').is_file())
             feed = json.loads((root / 'feed.json').read_text())
             urls = {item['url'] for item in feed['items']}
-            self.assertEqual(urls, {f'https://yanhua.ai/#{self.item["id"]}', 'https://yanhua.ai/#test-new-id'})
+            self.assertEqual(urls, {f'https://yanhua.ai/research/{self.item["id"]}/zh.html', 'https://yanhua.ai/research/test-new-id/zh.html'})
+            self.assertEqual({item['id'] for item in feed['items']}, {f'https://yanhua.ai/#{self.item["id"]}', 'https://yanhua.ai/#test-new-id'})
             rss = ElementTree.parse(root / 'feed.xml')
             self.assertEqual({node.text for node in rss.findall('./channel/item/link')}, urls)
+            home = (root / 'index.html').read_text(encoding='utf-8')
+            self.assertNotIn('>old<', home)
+            self.assertIn('<a href="/research/test-new-id/zh.html">', home)
+            self.assertEqual(home.count('latest-edition:start'), 1)
 
 
 if __name__ == '__main__':
