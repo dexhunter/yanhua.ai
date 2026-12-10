@@ -91,13 +91,13 @@ GitHub Pages 从仓库根目录发布这些静态文件。`CNAME` 是 `yanhua.ai
 | 路径 | 作用 |
 | --- | --- |
 | `data/digests.json` | 期次与卡片的双语源数据 |
-| `data/digests.js` | 构建生成，不入库：页面首屏读取的最新 7 期 |
-| `data/digests-archive.js` | 构建生成，不入库：更早的卡片，页面首次渲染后再加载 |
-| `scripts/update_digest.py` | 校验，然后构建 `index.html`、页面数据、RSS、JSON Feed、研究归档和站点地图 |
+| `data/digests.js` | 页面首屏读取的最新 7 期 |
+| `data/digests-archive.js` | 更早的卡片，页面首次渲染后再加载 |
+| `scripts/update_digest.py` | 校验，重建 `digests.js`、RSS 和 JSON Feed，并给 `index.html` 里的资源盖上 `?v=` 缓存戳 |
 | `scripts/send_newsletter_resend.py` | 按中文、英文分别生成当天这一版的邮件，并按语言分组用 Resend 广播 |
 | `scripts/cloudflare-resend-worker.js` | 右下角订阅窗背后的 Cloudflare Worker |
-| `feed.xml` / `feed.json` | 构建生成，不入库：公开订阅源 |
-| `index.template.html` · `assets/` · `data/config.js` | 页面源文件（构建时由它生成 `index.html`）、样式，以及订阅接口配置 |
+| `feed.xml` / `feed.json` | 公开订阅源 |
+| `index.html` · `assets/` · `data/config.js` | 页面、样式，以及订阅接口配置 |
 
 先校验，再构建：
 

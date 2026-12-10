@@ -111,11 +111,10 @@ Search indexing is allowed. Using the pages as input to an AI answer is allowed.
 - Source links on research pages name the source: `Paper: arXiv:2610.00000`, `Code: owner/repo`, `X Post: @handle`, or the host name.
 - The Pages workflow runs the tests after the build. A failing test stops the deploy.
 
-## 2026-12-10 — Nothing the build writes is committed
+## 2026-12-10 — The cache token is a hash of the content
 
 [#27](https://github.com/dexhunter/yanhua.ai/pull/27).
 
-- `index.html`, `data/digests.js`, `data/digests-archive.js`, `feed.xml`, and `feed.json` are gitignored, like `research/` and `sitemap.xml` before them. The Pages workflow builds all of them before each deploy. The daily job used to commit `data/digests.js`, the feeds, and `index.html` alongside `data/digests.json`; it now commits only `data/digests.json`.
-- The homepage source is `index.template.html`. `build` writes `index.html` from it. Homepage edits go in the template.
-- The `?v=` cache token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. It replaced a token that held the build time. The same inputs give the same files, and a build leaves `git status` clean.
-- A clean checkout has no homepage until `build` has been run.
+- The `?v=` token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. It replaced a token that held the build time and so changed `index.html` and `data/digests.js` on every build.
+- The same inputs give the same files. The token changes when a card or one of those assets changes, which is when a reader's cached copy has to be refreshed.
+- The built files stay committed: `index.html`, `data/digests.js`, `data/digests-archive.js`, `feed.xml`, and `feed.json`. The daily job commits them with `data/digests.json`. Untracking them was tried in this pull request and dropped, because the daily job would have had to change first.

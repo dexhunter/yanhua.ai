@@ -1,6 +1,6 @@
 # Agents
 
-演化日报 / Yanhua Daily is a static bilingual site. Editions and cards live in `data/digests.json`. That file is the source of truth. The build writes `data/digests.js` (the newest 7 editions, for the first paint) and `data/digests-archive.js` (older cards).
+演化日报 / Yanhua Daily is a static bilingual site. Editions and cards live in `data/digests.json`. That file is the source of truth. `data/digests.js` is the newest 7 editions for the first paint. Older cards are in `data/digests-archive.js`.
 
 Read [docs/workflow.md](docs/workflow.md) before changing the digest, the build, or the mail script. Read [docs/decisions.md](docs/decisions.md) before reversing a decision. [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) are the product and the visual system. [README.md](README.md) is Chinese. [README.en.md](README.en.md) is English. Keep each README in one language.
 
@@ -12,21 +12,20 @@ python3 scripts/update_digest.py build
 python3 -m unittest discover -s tests
 ```
 
-`check` only validates. `build` validates, then writes the files below. None of them is committed: the Pages workflow builds them before each deploy.
+`check` only validates. `build` validates, then rewrites committed files and generated files:
 
-| Path | What it is |
+| Path | Committed? |
 | --- | --- |
-| `index.html` | the homepage, written from `index.template.html` |
-| `data/digests.js` | newest 7 editions plus the full edition list |
-| `data/digests-archive.js` | older cards |
-| `feed.xml`, `feed.json` | newest 60 cards |
-| `research/**` (summaries and topic pages), `sitemap.xml` | the research archive and the sitemap |
+| `data/digests.js` | yes, newest 7 editions plus the full edition list |
+| `data/digests-archive.js` | yes, older cards |
+| `feed.xml`, `feed.json` | yes, newest 60 cards |
+| `index.html` (latest-edition block and `?v=` tokens) | yes |
+| `404.html`, `robots.txt` | yes, not generated |
+| `research/**` (summaries and topic pages), `sitemap.xml` | no, gitignored; the Pages workflow builds them before upload |
 
-Edit the homepage in `index.template.html`, never in `index.html`: the next build overwrites `index.html`. `404.html` and `robots.txt` are committed and not generated.
+The `?v=` token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. The same inputs give the same files, so a build on an up-to-date tree leaves `git status` clean. If a build changes `index.html` or `data/digests.js`, the cards or those assets changed: commit the result.
 
-The same inputs give the same files. The `?v=` token is the newest edition id plus a hash of the cards, `assets/app.css`, `assets/app.js`, and `data/config.js`. A build leaves `git status` clean, so there is nothing to restore after one.
-
-A clean checkout has none of the generated files. Run `build` before opening the page locally or running the tests; tests that read generated files error until then. The Pages workflow runs the tests after its build and does not deploy if one fails.
+A clean checkout has no `research/` directory. Tests that read those pages error until `build` has been run. The Pages workflow runs the tests after its build and does not deploy if one fails.
 
 ## Rules already decided
 

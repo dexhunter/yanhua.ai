@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>演化日报 · 递归自我改进与框架搜索</title>
+  <meta name="description" content="演化日报：递归自我改进与智能体框架搜索。中文为主，可切换英文。每张研究闪卡分问题、机制与结论。">
+  <link rel="canonical" href="https://yanhua.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="演化日报">
+  <meta property="og:title" content="演化日报 · 递归自我改进与框架搜索">
+  <meta property="og:description" content="演化日报：递归自我改进与智能体框架搜索。中文为主，可切换英文。每张研究闪卡分问题、机制与结论。">
+  <meta property="og:url" content="https://yanhua.ai/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://yanhua.ai/assets/banner.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "演化日报", "alternateName": "Yanhua Daily", "url": "https://yanhua.ai/", "description": "递归自我改进与智能体框架搜索的双语日报。A bilingual daily on recursive self-improvement and agent harness search.", "inLanguage": ["zh-Hans", "en"], "publisher": {"@type": "Organization", "name": "演化日报", "alternateName": "Yanhua Daily", "url": "https://yanhua.ai/"}}</script>
+  <meta name="theme-color" content="#f3f3f9">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+  <link rel="shortcut icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="演化日报 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="演化日报 JSON Feed" href="/feed.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css?v=2026-12-10-cbb797eb0276">
+  <script>
+    try {
+      var scheme = localStorage.getItem("yanhua-color-scheme");
+      if (scheme === "light" || scheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').setAttribute("content", scheme);
+      }
+      var q = new URLSearchParams(location.search).get("lang");
+      var lang = q === "en" || q === "zh" ? q : localStorage.getItem("yanhua-lang");
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">跳到正文</a>
+  <header class="nav">
+    <div class="nav-frame">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="3" y="3" width="58" height="58" rx="14" fill="var(--raised)" stroke="var(--line)" stroke-width="2"/>
+        <path d="M12.5 21V14.5a2 2 0 0 1 2-2H21M51.5 21V14.5a2 2 0 0 0-2-2H43M12.5 43v6.5a2 2 0 0 0 2 2H21M51.5 43v6.5a2 2 0 0 1-2 2H43" fill="none" stroke="currentColor" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 24.72 45.69 A 15.5 15.5 0 0 1 36.79 17.26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 30.70 19.24 L 36.79 17.26 L 33.03 12.08" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 39.28 18.31 A 15.5 15.5 0 0 1 27.21 46.74" fill="none" stroke="var(--lacquer)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 33.30 44.76 L 27.21 46.74 L 30.97 51.92" fill="none" stroke="var(--lacquer)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 23.2L35.2 28.8L40.8 32L35.2 35.2L32 40.8L28.8 35.2L23.2 32L28.8 28.8Z" fill="var(--lacquer)"/>
+        <circle cx="32" cy="32" r="2.3" fill="var(--raised)"/>
+      </svg>
+      <span class="brand-name">演化日报</span>
+      <span class="brand-badge">RSI</span>
+      <span class="brand-domain">yanhua.ai</span>
+    </a>
+    <div class="nav-controls">
+      <button type="button" class="icon-btn rail-toggle" id="rail-toggle" aria-expanded="false" aria-controls="rail"></button>
+      <div class="seg" role="group" id="mode-switch" aria-label="阅读方式"></div>
+      <div class="seg" role="group" id="lang-switch" aria-label="语言"></div>
+      <button type="button" class="text-btn sub-nav" id="sub-nav" aria-haspopup="dialog" aria-controls="sub-dialog">订阅</button>
+      <button type="button" class="icon-btn" id="theme-btn"></button>
+    </div>
+    </div>
+  </header>
+  <header class="masthead" id="mast"></header>
+  <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+  <aside class="rail" id="rail" aria-hidden="true"></aside>
+  <div class="shell">
+    <main id="content">
+      <div id="stage">
+        <!-- latest-edition:start -->
+<section class="noscript" id="latest-edition"><h1>演化日报 <span lang="en">/ Yanhua Daily</span></h1>
+<p>递归自我改进与智能体框架搜索。一份给研究者的双语日报。每张卡先给一句能读完的结论，再把问题、机制和可核对的数字放在下面。</p>
+<p lang="en">Recursive self-improvement and agent harness search. A bilingual daily for researchers. Each card leads with one readable conclusion, then sets the problem, the mechanism, and the checkable numbers underneath.</p>
+<h2>最新一期 2026-12-10 <span lang="en">/ Latest edition, 10 Dec 2026</span></h2>
+<article><h3><a href="/research/searchevo-search-agent-harness-evolution-klingai/zh.html">SearchEvo（KlingAI）：只进化搜索 agent 的 harness，就能让冻结权重的 27B 模型超过搭配现有 harness 的 552B 模型，而且进化出的 harness 原样迁移到未见过的基准上依然有效</a></h3><p>搜索 agent 不更新任何权重也能明显变强，因为 SearchEvo 从 harness 的底层往上修失败（先修检索工具，再修证据记忆、循环控制，最后才改规划提示词），而且只有当一道闸门在与盲测集隔离的练习任务上确认改进后，才接受这次修改。</p><p lang="en"><a href="/research/searchevo-search-agent-harness-evolution-klingai/en.html">SearchEvo (KlingAI): Evolving Only a Search Agent&#x27;s Harness Lets a Frozen 27B Model Beat 552B Models on Existing Harnesses, and the Evolved Harness Transfers Unchanged to an Unseen Benchmark</a>: A search agent can get much better without any weight updates, because SearchEvo fixes failures from the bottom of the harness up (retrieval tools first, then evidence memory, loop control, and only then planning prompts) and accepts a change only when a gate confirms it on practice tasks that are sealed off from the blind test.</p></article>
+<article><h3><a href="/research/google-duodiscover-antigravity-teamwork-codebase-optimization/zh.html">Google DuoDiscover 与 Antigravity /teamwork：当真实验收要跑几个小时，让 agent 自己造快速代理标尺并不断复核，把 DeepSeek-V4 TPU 内核最高提速 2.69 倍</a></h3><p>即使每次真实验收要跑几小时甚至一天，在真实生产系统上做自主代码优化依然可行，因为干活的 worker agent 会自己造快速的代理标尺来低成本试错，而隔离的洁净室评测器和排序相关性检查能防止已经失真的代理标尺把虚假提升写进最终结果。</p><p lang="en"><a href="/research/google-duodiscover-antigravity-teamwork-codebase-optimization/en.html">Google&#x27;s DuoDiscover in Antigravity /teamwork: When the Real Benchmark Takes Hours, Agents That Build and Re-Check Their Own Fast Proxies Speed Up DeepSeek-V4 TPU Kernels by up to 2.69×</a>: Autonomous code optimization on real production systems works even when each true evaluation takes hours or a day, because worker agents build their own fast proxy yardsticks for cheap trial and error, and an isolated clean-room evaluator plus a rank-correlation check keeps a proxy that has drifted from ever putting a false gain into the result.</p></article>
+<article><h3><a href="/research/meta-msl-science-of-autonomous-research-mars/zh.html">Meta Superintelligence Labs《自主研究与发现的科学 I》：增加 agent 买到的是墙钟时间上的速度，而不是算力效率，因为在相同算力下，一个调好探索程度的单 agent 通常不输甚至胜过一个 agent 团队</a></h3><p>让一群 autoresearch agent 并行跑，能更早拿到答案，但很少能让同样的算力产出更多，因为团队带来的多样性大多可以通过调节单个 agent 的探索程度来复现，而且从先前尝试中学习的好处在运行变长后会饱和。</p><p lang="en"><a href="/research/meta-msl-science-of-autonomous-research-mars/en.html">Meta Superintelligence Labs&#x27; &quot;Science of Autonomous Research I&quot;: Adding Agents Buys Wall-Clock Speed, Not Compute Efficiency, Because One Agent With a Tuned Exploration Setting Usually Matches or Beats a Team at Equal Compute</a>: Running a swarm of autoresearch agents gets you an answer sooner but rarely gets you more for your compute, because the diversity a team brings can mostly be reproduced by tuning how exploratory a single agent is, and the benefit of learning from earlier attempts saturates once a run gets long.</p></article>
+<article><h3><a href="/research/researchworld-persistent-roles-ai-research-agents-kaust/zh.html">ResearchWorld（KAUST）：把研究项目的状态放在持久的角色里，而不是放在单个 agent 会话里，在评审审查代码的情况下，10 个 NeurIPS 2026 任务中有 9 个胜过 Claude Code</a></h3><p>当研究项目的状态归属于持久的角色，而不是归属于正在运行的某个编码 agent 时，自动化研究就更容易检查和改进，因为这样可以从共享检查点替换某个角色的 worker，看清它的真实影响，并在不重跑整个流程的情况下为该角色提炼技能包。</p><p lang="en"><a href="/research/researchworld-persistent-roles-ai-research-agents-kaust/en.html">ResearchWorld (KAUST): Keeping a Research Project&#x27;s State in Durable Roles, Not in One Agent Session, Lets It Beat Claude Code on 9 of 10 NeurIPS 2026 Tasks When a Judge Audits the Code</a>: Automated research gets more checkable and improvable when the project&#x27;s state belongs to durable roles rather than to whichever coding agent is running, because you can then swap one role&#x27;s worker from a shared checkpoint to see its real effect, and distill skill packages for that role without rerunning the whole pipeline.</p></article>
+<article><h3><a href="/research/forth-and-back-failure-attribution-skill-evolution/zh.html">Forth-and-Back（佐治亚大学）：把失败的运行逐步往回追溯到出错的技能或动作，比只从成功轨迹构建的技能库高出约 5 到 6 分</a></h3><p>自我进化的 agent 如果能找到导致失败的具体步骤和技能，就能从失败中学到更多，因为在运行结束时笼统总结一句“哪里出了问题”，既修不好有缺陷的技能，也不能在 agent 重蹈覆辙前提醒它。</p><p lang="en"><a href="/research/forth-and-back-failure-attribution-skill-evolution/en.html">Forth-and-Back (University of Georgia): Tracing a Failed Run Backward Step by Step to the Skill or Action That Caused It Beats Skill Libraries Built Only From Successes by About 5–6 Points</a>: A self-evolving agent learns more from its failures when it finds the exact step and skill that caused them, because a vague end-of-run summary of &quot;what went wrong&quot; neither repairs the defective skill nor warns the agent before it repeats the same misstep.</p></article>
+</section>
+<!-- latest-edition:end -->
+        <p id="boot-fallback" class="noscript">演化日报暂时没有载入。请刷新页面，或直接打开 <a href="/feed.xml">RSS</a> 与 <a href="/feed.json">JSON Feed</a>。</p>
+      </div>
+    </main>
+  </div>
+  <p class="archive-navigation"><a href="/research/index.html">研究归档 / Research archive</a></p>
+  <footer class="colophon" id="foot"></footer>
+  <dialog id="sub-dialog" class="sub-window" aria-labelledby="sub-title"></dialog>
+  <dialog id="stats-dialog" closedby="any" aria-labelledby="stats-title"></dialog>
+  <noscript>
+    <p class="noscript">演化日报需要 JavaScript 来翻阅闪卡。你仍可以直接订阅 <a href="/feed.xml">RSS</a> 或 <a href="/feed.json">JSON Feed</a>。</p>
+  </noscript>
+  <script src="/data/config.js?v=2026-12-10-cbb797eb0276"></script>
+  <script src="/data/digests.js?v=2026-12-10-cbb797eb0276"></script>
+  <script src="/assets/app.js?v=2026-12-10-cbb797eb0276"></script>
+</body>
+</html>

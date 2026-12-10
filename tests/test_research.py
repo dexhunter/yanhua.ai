@@ -338,7 +338,7 @@ class StaticResearchTests(unittest.TestCase):
             (root / 'scripts').mkdir()
             for file in ['update_digest.py', 'build_research.py']:
                 (root / 'scripts' / file).write_bytes((ROOT / 'scripts' / file).read_bytes())
-            (root / 'index.template.html').write_text('<a href="/research/index.html">Archive</a><script src="/data/digests.js"></script><!-- latest-edition:start -->old<!-- latest-edition:end -->')
+            (root / 'index.html').write_text('<a href="/research/index.html">Archive</a><script src="/data/digests.js"></script><!-- latest-edition:start -->old<!-- latest-edition:end -->')
             (root / 'data/digests.json').write_text(json.dumps(self.doc), encoding='utf-8')
             script = root / 'scripts/update_digest.py'
             subprocess.run([sys.executable, str(script), 'build'], check=True, capture_output=True, text=True)
@@ -359,14 +359,10 @@ class StaticResearchTests(unittest.TestCase):
             self.assertNotIn('>old<', home)
             self.assertIn('<a href="/research/test-new-id/zh.html">', home)
             self.assertEqual(home.count('latest-edition:start'), 1)
-            self.assertIn('>old<', (root / 'index.template.html').read_text(encoding='utf-8'))
             self.assertRegex(home, r'src="/data/digests\.js\?v=[0-9-]+-[0-9a-f]{12}"')
             built = {name: (root / name).read_bytes() for name in ('index.html', 'data/digests.js', 'feed.xml', 'feed.json')}
             subprocess.run([sys.executable, str(script), 'build'], check=True, capture_output=True, text=True)
             self.assertEqual({name: (root / name).read_bytes() for name in built}, built)
-            ignored = (ROOT / '.gitignore').read_text(encoding='utf-8').split()
-            for name in ('/index.html', '/feed.xml', '/feed.json', '/data/digests.js', '/data/digests-archive.js'):
-                self.assertIn(name, ignored)
 
 
 if __name__ == '__main__':

@@ -7,8 +7,3 @@ credentials*.json
 __pycache__/
 /research/
 /sitemap.xml
-/index.html
-/feed.xml
-/feed.json
-/data/digests.js
-/data/digests-archive.js
