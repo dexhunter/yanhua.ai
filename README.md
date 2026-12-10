@@ -10,7 +10,7 @@
   <a href="https://yanhua.ai/data/digests.json"><img src="https://img.shields.io/badge/JSON_Feed-digests.json-1e4e79?style=for-the-badge" alt="JSON Feed"></a>
 </p>
 
-[在线阅读](https://yanhua.ai) · [闪卡模式](https://yanhua.ai/#deck) · [RSS 订阅](https://yanhua.ai/feed.xml) · [JSON 数据](https://yanhua.ai/data/digests.json) · [English](README.en.md)
+[在线阅读](https://yanhua.ai) · [闪卡模式](https://yanhua.ai/#deck) · [RSS 订阅](https://yanhua.ai/feed.xml) · [JSON 数据](https://yanhua.ai/data/digests.json) · [文档](docs/README.md) · [English](README.en.md)
 
 </div>
 
@@ -85,6 +85,8 @@ GitHub Pages 从仓库根目录发布这些静态文件。`CNAME` 是 `yanhua.ai
 ## ❯❯ 仓库结构与发布流程 · Repository & CLI Workflow
 
 规范数据集是 `data/digests.json`。页面通过 `data/digests.js` 读取同一份文档。仓库根目录没有单独的 `digest.json`。订阅窗背后的 Cloudflare Worker 是 `scripts/cloudflare-resend-worker.js`，部署在 `https://subscribe.yanhua.ai`。
+
+流程、校验和已经做出的决定记在 [docs/](docs/README.md)：[流程](docs/workflow.md)、[决策](docs/decisions.md)。给代理看的短说明是 [AGENTS.md](AGENTS.md)。
 
 | 路径 | 作用 |
 | --- | --- |
