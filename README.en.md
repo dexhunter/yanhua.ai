@@ -10,7 +10,7 @@
   <a href="https://yanhua.ai/data/digests.json"><img src="https://img.shields.io/badge/JSON_Feed-digests.json-1e4e79?style=for-the-badge" alt="JSON Feed"></a>
 </p>
 
-[Live Reader](https://yanhua.ai) · [Flash-Card Deck](https://yanhua.ai/#deck) · [RSS Feed](https://yanhua.ai/feed.xml) · [Digest JSON](https://yanhua.ai/data/digests.json) · [简体中文](README.md)
+[Live Reader](https://yanhua.ai) · [Flash-Card Deck](https://yanhua.ai/#deck) · [RSS Feed](https://yanhua.ai/feed.xml) · [Digest JSON](https://yanhua.ai/data/digests.json) · [Docs](docs/README.md) · [简体中文](README.md)
 
 </div>
 
@@ -85,6 +85,8 @@ Feed entries lead with the one-sentence conclusion and linkify a safe `@handle`.
 ## ❯❯ Repository & CLI Workflow
 
 The canonical dataset is `data/digests.json`. The page reads the same document as `data/digests.js`. There is no separate `digest.json` at the repository root. The Cloudflare Worker behind the subscribe dialog is `scripts/cloudflare-resend-worker.js`, deployed at `https://subscribe.yanhua.ai`.
+
+The procedure and the decision log are in [docs/](docs/README.md): [workflow](docs/workflow.md), [decisions](docs/decisions.md). The short guide for coding agents is [AGENTS.md](AGENTS.md).
 
 | Path | Role |
 | --- | --- |
