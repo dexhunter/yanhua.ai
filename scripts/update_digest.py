@@ -2,7 +2,7 @@
 """Build and extend the Yanhua daily digest.
 
 Source of truth: data/digests.json
-Regenerates:     data/digests.js, feed.xml, feed.json, bilingual research/
+Regenerates:     data/digests.js, data/digests-archive.js, feed.xml, feed.json, bilingual research/
                  pages, sitemap.xml, and in index.html the latest-edition block
                  and the ?v= cache token on local assets
 
@@ -68,7 +68,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "digests.json"
 JS = ROOT / "data" / "digests.js"
 RSS = ROOT / "feed.xml"
+JS_ARCHIVE = ROOT / "data" / "digests-archive.js"
 JSON_FEED = ROOT / "feed.json"
+# The reader's first file holds this many editions; older cards load after the first paint.
+RECENT_EDITIONS = 7
+# Feed readers keep what they have already fetched, so the feeds carry only the newest cards.
+FEED_ITEMS = 60
 INDEX = ROOT / "index.html"
 SITE = "https://yanhua.ai"
 ASSET_RE = re.compile(
@@ -305,10 +310,9 @@ def cache_token(doc: dict) -> str:
     return f"{edition}-{stamp}" if edition else stamp
 
 
-def bust_asset_urls(doc: dict) -> None:
+def bust_asset_urls(token: str) -> None:
     if not INDEX.is_file():
         return
-    token = cache_token(doc)
     html = INDEX.read_text(encoding="utf-8")
 
     def repl(match: re.Match[str]) -> str:
@@ -360,9 +364,20 @@ def write_home(doc: dict) -> None:
 
 
 def write_js(doc: dict) -> None:
-    payload = json.dumps(doc, ensure_ascii=False, indent=2)
-    JS.write_text(f"window.YANHUA_DIGESTS = {payload};\n", encoding="utf-8")
-    bust_asset_urls(doc)
+    token = cache_token(doc)
+    recent = {edition["id"] for edition in doc["editions"][:RECENT_EDITIONS]}
+    first = [item for item in doc["items"] if item["edition"] in recent]
+    rest = [item for item in doc["items"] if item["edition"] not in recent]
+    head = dict(doc, items=first)
+    if rest:
+        head["archive"] = {"src": f"/data/digests-archive.js?v={token}", "count": len(rest)}
+
+    def dump(value: object) -> str:
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    JS.write_text(f"window.YANHUA_DIGESTS = {dump(head)};\n", encoding="utf-8")
+    JS_ARCHIVE.write_text(f"window.YANHUA_DIGESTS_ARCHIVE = {dump(rest)};\n", encoding="utf-8")
+    bust_asset_urls(token)
 
 
 def write_feeds(doc: dict) -> None:
@@ -372,7 +387,7 @@ def write_feeds(doc: dict) -> None:
     json_items: list[dict] = []
     newest: datetime | None = None
 
-    for item in doc["items"]:
+    for item in doc["items"][:FEED_ITEMS]:
         edition = by_edition[item["edition"]]
         index = counts.get(edition["id"], 0)
         counts[edition["id"]] = index + 1

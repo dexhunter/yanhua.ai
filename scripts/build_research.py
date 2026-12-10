@@ -10,6 +10,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://yanhua.ai"
+PREVIEW = SITE + "/assets/banner.jpg"
 RESEARCH = ROOT / "research"
 MANIFEST = RESEARCH / ".generated-pages.json"
 ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\Z")
@@ -24,6 +25,23 @@ def plain(value: object) -> str:
 
 def text(value: object) -> str:
     return html.escape(plain(value), quote=True)
+
+
+def shorten(value: object, width: int) -> str:
+    """Cut text to what a search result shows, at a word or punctuation break; a CJK character counts as two."""
+    value = plain(value).strip()
+    used = 0
+    for end, char in enumerate(value):
+        used += 2 if ord(char) > 0x2E7F else 1
+        if used > width - 1:
+            break
+    else:
+        return value
+    head = value[:end]
+    stop = max(head.rfind(mark) for mark in " ，。；：、")
+    if stop >= len(head) * 0.6:
+        head = head[:stop]
+    return head.rstrip(" ,;:.，。；：、(（-—") + "…"
 
 
 def edition_date(edition: dict) -> str | None:
@@ -94,6 +112,7 @@ def structured_data(item: dict, edition: dict, lang: str, path: str) -> str:
         "mainEntityOfPage": SITE + path,
         "author": publisher,
         "publisher": publisher,
+        "image": PREVIEW,
     }
     if edition_date(edition):
         data["datePublished"] = edition_date(edition)
@@ -114,6 +133,8 @@ def page_head(title: str, lang: str, path: str, description: str, alternate: str
     canonical = html.escape(SITE + path, quote=True)
     site_name = '演化日报' if lang == 'zh' else 'Yanhua Daily'
     summary = text(description)
+    short_summary = html.escape(shorten(description, 160), quote=True)
+    short_title = html.escape(shorten(title, 60), quote=True)
     alternates = ""
     if alternate:
         links = {lang: path, ("en" if lang == "zh" else "zh"): alternate}
@@ -125,8 +146,8 @@ def page_head(title: str, lang: str, path: str, description: str, alternate: str
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{text(title)} · {site_name}</title>
-<meta name="description" content="{summary}">
+<title>{short_title} · {site_name}</title>
+<meta name="description" content="{short_summary}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="{'article' if alternate else 'website'}">
 <meta property="og:site_name" content="{site_name}">
@@ -134,7 +155,7 @@ def page_head(title: str, lang: str, path: str, description: str, alternate: str
 <meta property="og:description" content="{summary}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="{'zh_CN' if lang == 'zh' else 'en_US'}">
-<meta property="og:image" content="{SITE}/assets/banner.png">
+<meta property="og:image" content="{PREVIEW}">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
