@@ -53,6 +53,7 @@ item ids are updated in place, so a re-run is idempotent. Pass
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -75,6 +76,7 @@ RECENT_EDITIONS = 7
 # Feed readers keep what they have already fetched, so the feeds carry only the newest cards.
 FEED_ITEMS = 60
 INDEX = ROOT / "index.html"
+HASHED_ASSETS = (ROOT / "assets" / "app.css", ROOT / "assets" / "app.js", ROOT / "data" / "config.js")
 SITE = "https://yanhua.ai"
 ASSET_RE = re.compile(
     r'(?P<prefix>(?:href|src)=")/(?P<path>assets/app\.css|assets/app\.js|data/config\.js|data/digests\.js)(?:\?v=[^"]*)?"'
@@ -306,11 +308,16 @@ def item_html(item: dict) -> str:
 
 
 def cache_token(doc: dict) -> str:
+    """Newest edition id plus a hash of the cards and the page's own assets: the same inputs give the same token."""
     edition = ""
     editions = doc.get("editions") or []
     if editions and isinstance(editions[0], dict):
         edition = re.sub(r"[^A-Za-z0-9._-]", "", str(editions[0].get("id") or ""))
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    digest = hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    for path in HASHED_ASSETS:
+        if path.is_file():
+            digest.update(path.read_bytes())
+    stamp = digest.hexdigest()[:12]
     return f"{edition}-{stamp}" if edition else stamp
 
 
