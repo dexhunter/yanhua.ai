@@ -130,7 +130,7 @@ class StaticResearchTests(unittest.TestCase):
     def test_robots_states_signals_and_not_found_page_is_not_indexed(self):
         robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
         rules = [line for line in robots.splitlines() if line and not line.startswith('#')]
-        self.assertEqual(rules[:3], ['User-agent: *', 'Content-Signal: search=yes,ai-train=no', 'Allow: /'])
+        self.assertEqual(rules[:3], ['User-agent: *', 'Content-Signal: search=yes,ai-input=yes,ai-train=no', 'Allow: /'])
         missing = Links()
         missing.feed((ROOT / '404.html').read_text(encoding='utf-8'))
         self.assertIn(('meta', {'name': 'robots', 'content': 'noindex'}), missing.tags)
