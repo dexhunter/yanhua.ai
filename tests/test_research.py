@@ -30,7 +30,7 @@ class StaticResearchTests(unittest.TestCase):
         dataset = json.loads((ROOT / "data/digests.json").read_text(encoding="utf-8"))
         cls.item = dataset["items"][0]
         cls.edition = next(e for e in dataset["editions"] if e["id"] == cls.item["edition"])
-        cls.doc = {"editions": [cls.edition], "items": [cls.item]}
+        cls.doc = {"tags": dataset["tags"], "editions": [cls.edition], "items": [cls.item]}
 
     def test_escape_safe_sources_and_bilingual_metadata(self):
         item = copy.deepcopy(self.item)
@@ -149,6 +149,16 @@ class StaticResearchTests(unittest.TestCase):
         feed = json.loads((ROOT / 'feed.json').read_text(encoding='utf-8'))
         self.assertEqual(len(feed['items']), min(60, len(dataset['items'])))
 
+    def test_check_rejects_a_tag_that_is_not_a_topic(self):
+        import update_digest
+        dataset = json.loads((ROOT / 'data/digests.json').read_text(encoding='utf-8'))
+        self.assertEqual(update_digest.problems(dataset), [])
+        dataset['items'][0]['tags'] = ['harness-search', 'made-up']
+        found = update_digest.problems(dataset)
+        self.assertEqual(len(found), 1)
+        self.assertIn('unknown tag made-up', found[0])
+        self.assertIn('python3 -m unittest discover -s tests', (ROOT / '.github/workflows/pages.yml').read_text())
+
     def test_sources_are_named(self):
         item = copy.deepcopy(self.item)
         item.pop('arxiv', None)
@@ -225,7 +235,8 @@ class StaticResearchTests(unittest.TestCase):
             with patch.multiple(build_research, ROOT=root, RESEARCH=research, MANIFEST=research / '.generated-pages.json'):
                 build_research.write_research(self.doc)
             entries = {el[0].text: el[1].text for el in ElementTree.parse(root / 'sitemap.xml').getroot()}
-            self.assertEqual(len(entries), 4)
+            # Homepage, archive, the card in two languages, and its one topic in two languages.
+            self.assertEqual(len(entries), 4 + 2 * len(self.item['tags']))
             self.assertEqual(set(entries.values()), {self.edition['date']})
 
     def test_robots_points_to_sitemap(self):

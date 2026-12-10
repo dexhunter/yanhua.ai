@@ -147,6 +147,7 @@ def sentence_count(text: str) -> int:
 def problems(doc: dict) -> list[str]:
     errors: list[str] = []
     editions = {e["id"] for e in doc.get("editions", [])}
+    topics = {tag.get("id") for tag in doc.get("tags", [])}
     seen: set[str] = set()
     if not doc.get("editions"):
         errors.append("no editions")
@@ -175,6 +176,9 @@ def problems(doc: dict) -> list[str]:
                     errors.append(f"{ident}: {key}.{lang} has {count} sentences, want {lo}-{hi}")
         if not item.get("tags"):
             errors.append(f"{ident}: no tags")
+        for tag in item.get("tags") or []:
+            if tag not in topics:
+                errors.append(f"{ident}: unknown tag {tag}; use one of {', '.join(sorted(topics))}")
         if not source_entries(item):
             errors.append(f"{ident}: no paper, repo, post, or other source link")
         if not any(STATUS_POST_RE.search(str(link.get("url") or "")) for link in (item.get("links") or [])):
