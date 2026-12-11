@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-11",
+      "date": "2026-12-11",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-11",
+        "en": "11 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-10",
       "date": "2026-12-10",
       "slot": "",
@@ -503,6 +512,288 @@
     }
   ],
   "items": [
+    {
+      "id": "assay-testing-harness-edits-where-agent-fails",
+      "edition": "2026-12-11",
+      "tags": [
+        "harness-search"
+      ],
+      "arxiv": "2612.17171",
+      "title": {
+        "en": "Assay (Chicago, MIT, Stanford): Testing Each Harness Edit at the State Where Runs Diverge, With and Without the Edit, Beats GEPA, SkillOpt and Meta-Harness in All Eight Settings at the Same Rollout Budget",
+        "zh": "Assay（芝加哥大学、MIT、斯坦福）：在运行分叉的那个状态上，对每个 harness 修改做带修改与不带修改的成对测试，在相同 rollout 预算下八个设置全部胜过 GEPA、SkillOpt 和 Meta-Harness"
+      },
+      "why": {
+        "en": "Automatic harness evolution picks better edits when it asks whether an edit helps at the exact state where it acts, because an end-of-episode score cannot say where a run went wrong, and a rerun can pass with the old harness or along a path the edit never touches.",
+        "zh": "自动进化 harness 时，如果去问一次修改在它真正起作用的那个状态上有没有帮助，就能挑出更好的修改，因为一局结束时的分数说不清运行在哪里出错，而重跑时即使用原来的 harness、或者沿着这次修改根本没碰到的路径，也可能通过。"
+      },
+      "what": {
+        "en": "Each round of harness evolution must decide where to change the harness and whether to keep a candidate change, yet existing methods make both decisions from trajectory outcomes, and rerunning the unchanged starting harness flips outcomes both ways (on ScienceWorld a failing task passes on the second run in 23.5% of run pairs).",
+        "zh": "harness 进化的每一轮都要决定在哪里改 harness、以及是否保留一个候选修改，但现有方法都靠轨迹结果来做这两个决定，而重跑未改动的初始 harness 时结果会双向翻转（在 ScienceWorld 上，失败的任务在第二次运行中通过的比例占运行对的 23.5%）。"
+      },
+      "how": {
+        "en": "Assay treats each candidate edit as a hypothesis about an intervention at a particular execution state: it organizes repeated runs into a prefix tree to find states where passing and failing runs part, screens candidates offline by whether their trigger fires on failing rather than passing runs, runs paired on/off continuations from that same state, and admits an edit only if a sequential Bayesian test on held-out states unseen during proposal still shows a gain (posterior ≥ 0.9). On test sets that no method saw during search, across WebShop, ScienceWorld, AppWorld and GAIA2 with frozen Qwen3.8-27B and DeepSeek V4.1-Flash, Assay returns the best harness among the evolution methods in all eight cells, 3.1 to 10.4 points above the strongest baseline in each cell (5.6 on average) under the same rollout budget, while spending fewer rollouts than every baseline in seven of eight settings; for example, WebShop success with the 27B model rises from 15.5% to 60.0%, versus 51.5% for Meta-Harness, and Best-of-N with the same proposer trails Assay by 10.7 points on average; the paper releases no code, and I read the full paper.",
+        "zh": "Assay 把每个候选修改看作关于“在某个执行状态上进行干预”的假设：它把多次运行组织成前缀树，找出成功运行和失败运行分叉的状态；先离线筛查候选修改的触发条件是否更多落在失败运行而非成功运行上；再从同一状态分别做带修改和不带修改的成对续跑；只有在提议阶段未见过的留出状态上，序贯贝叶斯检验仍然显示增益（后验概率 ≥ 0.9）时才接纳。在搜索期间所有方法都看不到的测试集上，覆盖 WebShop、ScienceWorld、AppWorld 和 GAIA2，使用冻结的 Qwen3.8-27B 和 DeepSeek V4.1-Flash，Assay 在八个设置中都得到进化方法里最好的 harness，在相同 rollout 预算下每个设置都比最强基线高 3.1 到 10.4 分（平均 5.6 分），并且在八个设置中的七个比所有基线用的 rollout 更少；例如 27B 模型在 WebShop 上的成功率从 15.5% 升到 60.0%，Meta-Harness 为 51.5%，而用同一提议器的 Best-of-N 平均落后 Assay 10.7 分；论文未发布代码，我读了全文。"
+      },
+      "metric": {
+        "en": "Best in 8/8 settings; +3.1 to +10.4 pts over strongest baseline (avg +5.6); WebShop 27B 15.5% → 60.0% (Meta-Harness 51.5%)",
+        "zh": "8/8 个设置最佳；比最强基线高 3.1 到 10.4 分（平均 +5.6）；WebShop 27B 15.5% → 60.0%（Meta-Harness 51.5%）"
+      },
+      "pills": [
+        {
+          "zh": "八个设置",
+          "en": "Eight settings",
+          "value": "best in 8/8",
+          "tone": "up"
+        },
+        {
+          "zh": "对比最强基线",
+          "en": "Vs strongest baseline",
+          "value": "avg +5.6 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "WebShop（27B）",
+          "en": "WebShop (27B)",
+          "value": "15.5% → 60.0%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yang Meng, Zhenya Liu, Zhuokai Zhao, Yuxin Chen (University of Chicago), Jiachun Li (MIT), Qizheng Zhang (Stanford)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.17171"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2131380253083787624"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mandarparikh/status/2131421191160172896"
+        }
+      ]
+    },
+    {
+      "id": "harnessweaver-task-conditioned-harness-composition-model-routing",
+      "edition": "2026-12-11",
+      "tags": [
+        "harness-search",
+        "co-evolution"
+      ],
+      "arxiv": "2612.16328",
+      "title": {
+        "en": "HarnessWeaver (East China Normal University): Choosing Per Task Which Model to Route To and Which Harness Parts to Assemble, and Keeping Only Validated Model–Harness Combos, Lifts First-Encounter Success from 31.5% to 56.8%",
+        "zh": "HarnessWeaver（华东师范大学）：按任务选择路由到哪个模型、组装哪些 harness 部件，只保留经验证的模型–harness 组合，把首次遇到任务的成功率从 31.5% 提到 56.8%"
+      },
+      "why": {
+        "en": "A continual agent improves more on tasks it has never seen when it can change the model it routes to, the harness parts it assembles, or both, and keeps only combinations that paired execution validates, because a failure alone does not say whether the executor or the harness caused it.",
+        "zh": "持续学习的 agent 在从未见过的任务上提升更大，如果它可以更换路由到的模型、更换组装的 harness 部件，或者两者一起换，并且只保留经过成对执行验证的组合，因为一次失败本身说不清问题出在执行模型还是 harness。"
+      },
+      "what": {
+        "en": "Continual self-improvement wants experience from earlier tasks to help on later ones, but a failed run may reflect a weak executor or inadequate planning, tool use and execution control in the harness, and existing methods usually adapt only one of the two.",
+        "zh": "持续自我改进希望先前任务的经验能帮到后面的任务，但一次失败可能来自执行模型能力不足，也可能来自 harness 中规划、工具使用和执行控制不当，而现有方法通常只调整两者之一。"
+      },
+      "how": {
+        "en": "At task time a Weaver selects an executor and compatible typed components (prompts, skills, processors, tool controls) from a Living Pool using applicability and past outcomes; between rounds an Attributor clusters reproducible behavioral failures by mechanism, an Evolver proposes model-only, harness-only or joint revisions, and paired counterfactual validation decides which updates persist. On ALFWorld and Omni-MATH the equal-weight macro-average first-encounter success rises from 31.5% for the frozen reference to 56.8% (+25.3 points), ahead of ACE with the same default 9B executor (39.1%), though ACE is higher on ALFWorld first encounter (67.1% vs 58.6%); on repeated tasks within a batch, final-round success reaches 81.4% on ALFWorld and 65.0% on Omni-MATH, and the full system beats harness-only and model-only controls while using fewer online tokens on Omni-MATH; the paper releases no code, and I read the full paper.",
+        "zh": "任务进行时，Weaver 根据适用条件和历史结果，从 Living Pool 中选择执行模型和兼容的带类型部件（提示词、技能、处理器、工具控制）；轮次之间，Attributor 按失败机制聚类可复现的行为失败，Evolver 提出只改模型、只改 harness 或两者一起改的方案，再由成对的反事实验证决定哪些更新保留下来。在 ALFWorld 和 Omni-MATH 上，两个基准等权的首次遇到任务宏平均成功率从冻结参照的 31.5% 升到 56.8%（+25.3 分），高于使用相同默认 9B 执行模型的 ACE（39.1%），但在 ALFWorld 首次遇到任务上 ACE 更高（67.1% 对 58.6%）；在同一批任务重复出现时，最终轮成功率在 ALFWorld 达到 81.4%、在 Omni-MATH 达到 65.0%，完整系统优于只改 harness 和只改模型的对照，并且在 Omni-MATH 上在线 token 更少；论文未发布代码，我读了全文。"
+      },
+      "metric": {
+        "en": "Macro first-encounter 31.5% → 56.8% (+25.3); ACE 39.1%; final-round ALFWorld 81.4%, Omni-MATH 65.0%",
+        "zh": "首次遇到任务宏平均 31.5% → 56.8%（+25.3）；ACE 39.1%；最终轮 ALFWorld 81.4%，Omni-MATH 65.0%"
+      },
+      "pills": [
+        {
+          "zh": "首次遇到（宏平均）",
+          "en": "First encounter (macro)",
+          "value": "31.5% → 56.8%",
+          "tone": "up"
+        },
+        {
+          "zh": "ACE（9B）",
+          "en": "ACE (9B)",
+          "value": "39.1%",
+          "tone": "flat"
+        },
+        {
+          "zh": "最终轮 ALFWorld",
+          "en": "Final-round ALFWorld",
+          "value": "81.4%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Xiaoqian Zhang, Jiacheng Yao, Pujun Zheng, Chenyang Gu, Yufeng Duan, Guoxiu He (East China Normal University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.16328"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2131331989185683752"
+        }
+      ]
+    },
+    {
+      "id": "google-recthry-hypothesis-driven-recommender-research-agent",
+      "edition": "2026-12-11",
+      "tags": [
+        "autoresearch"
+      ],
+      "arxiv": "2612.16576",
+      "title": {
+        "en": "Google's RecThry: A Research Agent That Treats Scores as Evidence for Explicit Hypotheses, Not as the Signal for What to Try Next, Keeps Improving Recommenders Late into a 250-Trial Budget and Beats Score-Driven Agents on Two Retrieval Tasks",
+        "zh": "Google RecThry：把分数当作支持或削弱明确假设的证据，而不是决定下一步试什么的信号，这个研究 agent 在 250 次试验的后期仍持续改进推荐模型，并在两个检索任务上胜过按分数驱动的 agent"
+      },
+      "why": {
+        "en": "An autonomous research agent keeps making progress late into a long search when it judges ideas by explicit hypotheses instead of by the latest score, because a recommender trial's score mixes the idea with its implementation, training setup and evaluation noise, so a low score can hide a good idea and a high score need not be a real improvement.",
+        "zh": "自主研究 agent 如果按明确的假设而不是最新分数来判断想法，在很长的搜索后期仍能持续进步，因为一次推荐模型试验的分数混杂了想法本身、实现方式、训练配置和评测噪声，低分可能掩盖好想法，高分也未必是真正的改进。"
+      },
+      "what": {
+        "en": "Most LLM research agents are driven by a scalar search signal that decides what to explore next, but recommender-model trials are costly and their scores are noisy, and score-driven agents tend to plateau early.",
+        "zh": "多数 LLM 研究 agent 由一个标量搜索信号决定下一步探索什么，但推荐模型试验成本高、分数有噪声，按分数驱动的 agent 往往很早就停滞。"
+      },
+      "how": {
+        "en": "RecThry works at three levels (hypotheses about what limits performance, ideas that test them, and executable candidates pairing an implementation with a training configuration), proposes coordinated batches of ideas with explicit modeling operators, evaluates the batch in parallel, and updates hypotheses from the outcomes, while a shared lineage graph records every transition so human researchers can inspect and steer the search. With 250 trials per benchmark, it is the best LLM-based agent on two sequential retrieval tasks (KuaiRand-1K combined score 2.949 vs 2.633 for the strongest baseline Evo-Agent, +12.0%, and +30.0% over the initial HSTU model; on KuaiRand-27K it ties random hyperparameter search, 1.918 vs 1.924) and second on KuaiRec watch-time prediction behind Evo-Agent (2.226 vs 2.534), and it kept improving through trial 229 while all baselines plateaued by trial 150; Google also uses it in a production recommender workflow, where discoveries such as time-aware rotary positional encoding were adopted into the production model; the paper releases no code, and I read the full paper.",
+        "zh": "RecThry 在三个层次上工作（关于性能瓶颈的假设、检验假设的想法，以及把实现与训练配置配对的可执行候选），用明确的建模算子成批提出相互配合的新想法，并行评估这一批，再根据结果更新假设；共享的谱系图记录每一次转变，方便人类研究者检查并引导搜索。每个基准 250 次试验下，它在两个序列检索任务上是最好的基于 LLM 的 agent（KuaiRand-1K 综合分 2.949，最强基线 Evo-Agent 为 2.633，高 12.0%，比初始 HSTU 模型高 30.0%；在 KuaiRand-27K 上与随机超参搜索基本持平，1.918 对 1.924），在 KuaiRec 观看时长预测上排第二，落后于 Evo-Agent（2.226 对 2.534）；它一直到第 229 次试验仍在提升，而所有基线在第 150 次试验前就停滞了；Google 还把它接入了生产推荐模型的工作流，时间感知旋转位置编码等发现已被采纳进生产模型；论文未发布代码，我读了全文。"
+      },
+      "metric": {
+        "en": "KuaiRand-1K 2.949 vs Evo-Agent 2.633 (+12.0%); KuaiRand-27K 1.918 vs Rand-HPO 1.924; KuaiRec 2.226 vs Evo-Agent 2.534",
+        "zh": "KuaiRand-1K 2.949 对 Evo-Agent 2.633（+12.0%）；KuaiRand-27K 1.918 对随机超参搜索 1.924；KuaiRec 2.226 对 Evo-Agent 2.534"
+      },
+      "pills": [
+        {
+          "zh": "KuaiRand-1K 综合分",
+          "en": "KuaiRand-1K combined",
+          "value": "2.949 vs 2.633",
+          "tone": "up"
+        },
+        {
+          "zh": "KuaiRec 观看时长",
+          "en": "KuaiRec watch-time",
+          "value": "2nd (2.226)",
+          "tone": "flat"
+        },
+        {
+          "zh": "生产模型",
+          "en": "Production model",
+          "value": {
+            "zh": "已采纳",
+            "en": "adopted"
+          },
+          "tone": "up"
+        }
+      ],
+      "authors": "Ziqi Chen, Mohamed Hammad (Google)",
+      "handle": "@_reachsumit",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.16576"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/_reachsumit"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/_reachsumit/status/2131276704538820616"
+        }
+      ]
+    },
+    {
+      "id": "errorbook-rsi-collateral-regressions-two-ledger-error-book",
+      "edition": "2026-12-11",
+      "tags": [
+        "verification"
+      ],
+      "arxiv": "2612.16674",
+      "title": {
+        "en": "ErrorBook-RSI (HIT, Tencent): An Evolved Meta-Agent Got Much Better at Targeting Improvements but Still Made the Held-Out Result Worse, and a Two-Ledger Error Book That Tracks Regressions Separately from Gains Cuts That Collateral Damage",
+        "zh": "ErrorBook-RSI（哈工大、腾讯）：进化后的元 agent 在瞄准改进上大幅变强，留出结果却仍然变差；把退化与增益分开记录的双账本 Error Book 减少了这种连带损害"
+      },
+      "why": {
+        "en": "A self-modifying agent can get better at its task, and even better at finding improvements, without getting better at improving itself, because it learns to target changes that fix items but does not control the items it breaks along the way, and a two-ledger Error Book that separates regressions to fix from gains to keep reduces that collateral damage.",
+        "zh": "一个能自我修改的 agent 可以在任务上变强，甚至更擅长找到改进，却没有变得更擅长改进自己，因为它学会了瞄准能修好题目的改动，却控制不住沿途被它弄坏的题目；把“要修的退化”和“要保住的增益”分开记录的双账本 Error Book 能减少这种连带损害。"
+      },
+      "what": {
+        "en": "Standard RSI evaluations track only final task accuracy, which leaves open whether an improved agent also became better at improving itself, the core premise of recursive self-improvement.",
+        "zh": "标准的 RSI 评测只追踪最终任务准确率，因此无法回答一个变强的 agent 是否也更擅长改进自己，而这正是递归自我改进的核心前提。"
+      },
+      "how": {
+        "en": "The authors audit HyperAgents under same-start controls, then introduce ErrorBook-RSI, which compiles parent–candidate differences into a two-ledger Error Book (regressions to fix, gains to keep), runs one surgical repair, and applies a noise-calibrated gate, at both the task level (EB-Task) and the meta level (EB-Meta); in the audit, the evolved meta-agent raised targeting from 29.2% to 93.3% and newly solved items from 10.5% to 16.3%, but collateral regressions stayed high (17.8% vs 20.1%, above the 13.0% self-noise) and the held-out net change was negative; EB-Task beat greedy selection on blind IMO-Reserve (8 wins, 2 ties, 0 losses; +3.6 pp, p = 0.0039) and cut regressions by 4.0 pp on blind Peer Review; the meta-level probe (one 3-generation run per arm) cut excess loss on unseen Peer Review parents by nearly 90% versus the starting improver and transferred zero-shot to IMO-GradingBench at 56.7% accuracy; code is public at github.com/zampttt/rsi-recursion-audit, and I read the full paper.",
+        "zh": "作者在相同起点的对照下审计 HyperAgents，然后提出 ErrorBook-RSI：把父代与候选之间的差异编成双账本 Error Book（要修的退化、要保住的增益），做一次针对性修复，再用按噪声校准的闸门决定是否保留，任务层面（EB-Task）和元层面（EB-Meta）都适用；审计中，进化后的元 agent 把定位能力从 29.2% 提升到 93.3%，新解决题目从 10.5% 提升到 16.3%，但连带退化仍然很高（17.8% 对 20.1%，高于 13.0% 的自身噪声），留出集净变化为负；EB-Task 在盲测 IMO-Reserve 上胜过贪心选择（8 胜 2 平 0 负，+3.6 个百分点，p = 0.0039），在盲测 Peer Review 上把退化减少 4.0 个百分点；元层面的试点（每个方案只跑一次 3 代）把未见 Peer Review 父代上的超额损失比初始改进器减少近 90%，并零样本迁移到 IMO-GradingBench 达到 56.7% 准确率；代码公开在 github.com/zampttt/rsi-recursion-audit，我读了全文。"
+      },
+      "metric": {
+        "en": "HyperAgents audit: targeting 29.2% → 93.3%, regressions 17.8% vs 20.1% (noise 13.0%); EB-Task vs greedy +3.6 pp (8W/2T/0L)",
+        "zh": "HyperAgents 审计：定位 29.2% → 93.3%，退化 17.8% 对 20.1%（噪声 13.0%）；EB-Task 对比贪心 +3.6 个百分点（8 胜 2 平 0 负）"
+      },
+      "pills": [
+        {
+          "zh": "定位能力（审计）",
+          "en": "Targeting (audit)",
+          "value": "29.2% → 93.3%",
+          "tone": "up"
+        },
+        {
+          "zh": "连带退化",
+          "en": "Collateral regressions",
+          "value": "17.8% (noise 13.0%)",
+          "tone": "down"
+        },
+        {
+          "zh": "EB-Task 对比贪心",
+          "en": "EB-Task vs greedy",
+          "value": "+3.6 pp",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yizhuo Li, Hongliang Sun, Bolin Zhang, Yao Zhu, Dianhui Chu, Zhiying Tu, Dianbo Sui (Harbin Institute of Technology), Qingbin Liu (Tencent)",
+      "handle": "@anshuman1",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.16674"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/zampttt/rsi-recursion-audit"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/anshuman1"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/anshuman1/status/2131277317150576842"
+        }
+      ]
+    },
     {
       "id": "searchevo-search-agent-harness-evolution-klingai",
       "edition": "2026-12-10",
