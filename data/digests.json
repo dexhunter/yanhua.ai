@@ -531,10 +531,6 @@
         "en": "Beaker: Optimizing the Harness Around Qwen3.5-9B Recovers 84–89% of GRPO's Gain at 15–27% of the Cost, and the Two Levers Only Add Up When They Fix Different Failures",
         "zh": "Beaker：围绕 Qwen3.5-9B 优化 harness，用 RL（GRPO）15–27% 的成本拿回 84–89% 的收益；两者只有在修复不同错误时才能叠加"
       },
-      "short_title": {
-        "en": "Harness optimization vs RL",
-        "zh": "harness 优化 vs RL"
-      },
       "why": {
         "en": "Rewriting the harness gets most of what RL gets for a fraction of the money, because most early failures are fixable structure and rules (tool schemas, context, a missing \"no answer on action tasks\" rule), but RL still wins on the hardest and unseen-app tasks because it learns general habits like checking every purchase condition that no harness rule spelled out.",
         "zh": "改写 harness 能用很少的钱拿到 RL 的大部分收益，因为早期失败多数是可修的结构和规则问题（工具 schema、上下文、缺一条“纯操作任务不提交答案”的规则）；但在最难的任务和没见过的 app 上 RL 仍然领先，因为它学到了像“下单前逐条核对条件”这种 harness 规则里没写的通用习惯。"
@@ -605,10 +601,6 @@
       "title": {
         "en": "Edison Scientific AGAE: Wrapping AlphaEvolve in a Kosmos Agent That Profiles and Steers Mutations Evolves a Stock-Aware AiZynthFinder Rescorer That Hits 80% PaRoutes Coverage 25x Faster",
         "zh": "Edison Scientific AGAE：用会做性能分析、能中途引导变异的 Kosmos agent 包住 AlphaEvolve，进化出库存感知的 AiZynthFinder 重打分器，在 PaRoutes 上达到 80% 覆盖率快 25 倍"
-      },
-      "short_title": {
-        "en": "Agent-guided AlphaEvolve",
-        "zh": "agent 引导的 AlphaEvolve"
       },
       "why": {
         "en": "Putting a research agent in the outer loop of evolutionary program search makes it climb faster and find things blind mutation can't, because the agent can read candidate code, fix task-spec bugs mid-run, and run profiling experiments that expose the real bottleneck.",
@@ -688,10 +680,6 @@
         "en": "Google Research: Gemini-4 Models and Antigravity's /teamwork Multi-Agent Framework Help Prove the Symmetric q-Stability Conjecture on [1/2, 9], Machine-Checked End to End in Lean 4",
         "zh": "Google Research：借助 Gemini-4 模型与 Antigravity 的 /teamwork 多智能体框架证明对称 q-stability 猜想在 [1/2, 9] 上成立，并在 Lean 4 中端到端机器验证"
       },
-      "short_title": {
-        "en": "q-stability proof with agents",
-        "zh": "agent 协助证明 q-stability"
-      },
       "why": {
         "en": "AI agents can now carry a real open problem in analysis to a trusted result, because the authors kept the proof architecture and the formal statements in human hands while agents explored proof strategies, wrote interval-arithmetic certificates, ran adversarial audits and did the Lean formalization.",
         "zh": "AI agent 已经能把分析学中的真实开放问题推进到可信的结果，因为作者把证明架构和形式化陈述握在自己手里，而让 agent 去探索证明策略、编写区间算术证书、做对抗式审查并完成 Lean 形式化。"
@@ -763,10 +751,6 @@
         "en": "SACD (Emory): Learning a Chunk → Behavior → Outcome Causal Graph From Interventional Rollouts Finds Harmful Skill-Doc Paragraphs; Deleting Them Lifts Success ~20 Points Where Correlation Methods Point the Wrong Way",
         "zh": "SACD（Emory）：从干预式 rollout 学出“片段 → 行为 → 结果”因果图来找出有害的技能文档段落；删除它们使成功率提升约 20 分，而相关性方法会指错方向"
       },
-      "short_title": {
-        "en": "Causal skill-chunk attribution",
-        "zh": "技能片段因果归因"
-      },
       "why": {
         "en": "You can find which paragraphs of an agent's skill document hurt it by intervening rather than correlating, because randomly dropping chunks and forcing or suppressing behaviors lets a causal model trace each chunk's effect through the behavior it triggers, while correlation alone deletes the wrong chunks.",
         "zh": "要找出 agent 技能文档里哪些段落在拖后腿，应该做干预而不是看相关性：随机删减片段、强制或抑制行为，让因果模型沿着片段触发的行为追踪它的影响；只看相关性会删错片段。"
@@ -833,10 +817,6 @@
       "title": {
         "en": "NVIDIA nanolize: Agents Rewrite Whole Repositories From a Behavioral Spec Behind a Test Firewall, Cutting Code Tokens 45–59% While Passing All 1,318 Frozen Checks",
         "zh": "NVIDIA nanolize：agent 在测试防火墙之后按行为规格从零重写整个代码库，代码 token 减少 45–59%，1,318 个冻结检查全部通过"
-      },
-      "short_title": {
-        "en": "nanolize: firewalled rewriting",
-        "zh": "nanolize：隔离式重写"
       },
       "why": {
         "en": "Coding agents can shrink bloated repositories without cheating when the agent that writes code never sees the tests that judge it, because frozen checks, hidden sentinel tests and hash-bound passes remove every shortcut except real simplification.",
