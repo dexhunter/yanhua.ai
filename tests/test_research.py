@@ -1,10 +1,13 @@
 """Regression tests for static research generation and digest integration."""
 import copy
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
@@ -109,6 +112,8 @@ class StaticResearchTests(unittest.TestCase):
 
     def test_search_title_and_description_are_cut_at_a_break(self):
         item = copy.deepcopy(self.item)
+        # The newest card may already carry short_title. This test is the fallback cut.
+        item.pop('short_title', None)
         item['title']['en'] = 'Name (Lab): ' + 'word ' * 40
         item['why']['en'] = 'Sentence ' * 60
         item['title']['zh'] = '名称（实验室）：' + '很长的标题，' * 20
@@ -393,6 +398,129 @@ class StaticResearchTests(unittest.TestCase):
             built = {name: (root / name).read_bytes() for name in ('index.html', 'data/digests.js', 'feed.xml', 'feed.json')}
             subprocess.run([sys.executable, str(script), 'build'], check=True, capture_output=True, text=True)
             self.assertEqual({name: (root / name).read_bytes() for name in built}, built)
+
+    def test_sample_edition_with_and_without_short_title_still_passes(self):
+        """Append a new edition and re-run check, build, and the suite.
+
+        The Pages deploy builds, then runs these tests, and does not deploy if one fails.
+        The newest card has a short title, which used to make the cut-title test fail.
+        """
+        if os.environ.get('YANHUA_SKIP_SAMPLE_EDITION'):
+            self.skipTest('the sample edition check runs the suite once')
+        with tempfile.TemporaryDirectory() as directory:
+            copy = Path(directory) / 'repo'
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('.git', 'research', '__pycache__', 'sitemap.xml'))
+            before = json.loads((copy / 'data' / 'digests.json').read_text(encoding='utf-8'))
+            sample_date = (date.fromisoformat(before['editions'][0]['date']) + timedelta(days=1)).isoformat()
+            for ident in ('sample-short-title-card', 'sample-cut-title-card'):
+                self.assertNotIn(ident, {item['id'] for item in before['items']})
+            short_title = {
+                'zh': '带短标题的样例：' + '很长的标题，' * 12,
+                'en': 'Sample card with a short title whose full title is long enough that a search result would otherwise cut it at a break.',
+            }
+            cut_title = {
+                'zh': '名称（实验室）：' + '很长的标题，' * 20,
+                'en': 'Name (Lab): ' + 'word ' * 40,
+            }
+            body = {
+                'what': {
+                    'zh': '问题是部署测试必须同时覆盖有短标题和没有短标题的卡。',
+                    'en': 'The problem is that deploy tests must cover a card with a short title and a card without one.',
+                },
+                'how': {
+                    'zh': '构建会为有短标题的卡使用短标题，并为没有短标题的卡截断长标题。',
+                    'en': 'The build uses the short title when a card has one and cuts a long title when a card does not.',
+                },
+                'why': {
+                    'zh': '因此最新一版同时放入这两种卡时，检查、构建和测试都应该通过。',
+                    'en': 'A new edition with both cards should still pass check, build, and the unit tests.',
+                },
+                'metric': {'zh': '两种标题', 'en': 'Both titles'},
+                'authors': 'Sample Author',
+                'handle': '@sample',
+            }
+            def card(ident, title, links, short=None):
+                item = {'id': ident, 'edition': sample_date, 'tags': ['harness-search'], 'title': title, **body, 'links': links}
+                if short is not None:
+                    item['short_title'] = short
+                return item
+            edition = {
+                'edition': {'id': sample_date, 'date': sample_date, 'slot': ''},
+                'items': [
+                    card('sample-short-title-card', short_title, [
+                        {'zh': '论文', 'en': 'Paper', 'url': 'https://arxiv.org/abs/2612.00001'},
+                        {'zh': 'X 原帖', 'en': 'X Post', 'url': 'https://x.com/sample/status/1'},
+                    ], {'zh': '短标题样例', 'en': 'Short sample'}),
+                    card('sample-cut-title-card', cut_title, [
+                        {'zh': '论文', 'en': 'Paper', 'url': 'https://arxiv.org/abs/2612.00002'},
+                        {'zh': 'X 原帖', 'en': 'X Post', 'url': 'https://x.com/sample/status/2'},
+                    ]),
+                ],
+            }
+            incoming = copy / 'sample-edition.json'
+            incoming.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            script = copy / 'scripts' / 'update_digest.py'
+
+            def run(args):
+                return subprocess.run([sys.executable, str(script), *args], cwd=copy, capture_output=True, text=True)
+
+            appended = run(['append', str(incoming)])
+            self.assertEqual(appended.returncode, 0, appended.stderr)
+            self.assertIn('built ', appended.stdout)
+            checked = run(['check'])
+            self.assertEqual(checked.returncode, 0, checked.stderr)
+            self.assertEqual(checked.stdout.strip(), 'ok')
+            after = json.loads((copy / 'data' / 'digests.json').read_text(encoding='utf-8'))
+            self.assertEqual(after['editions'][0]['id'], sample_date)
+            self.assertEqual(after['items'][0]['id'], 'sample-short-title-card')
+            self.assertEqual(after['items'][0]['short_title'], {'zh': '短标题样例', 'en': 'Short sample'})
+            self.assertEqual(after['items'][1]['id'], 'sample-cut-title-card')
+            self.assertNotIn('short_title', after['items'][1])
+
+            def document_title(name):
+                page = (copy / 'research' / name).read_text(encoding='utf-8')
+                return page, page.split('<title>')[1].split(' · ')[0]
+
+            short_page, short_document = document_title('sample-short-title-card/en.html')
+            self.assertEqual(short_document, 'Short sample')
+            self.assertTrue(build_research.shorten(short_title['en'], 60).endswith('…'))
+            self.assertIn(f'<h1>{short_title["en"]}</h1>', short_page)
+            short_zh, short_zh_document = document_title('sample-short-title-card/zh.html')
+            self.assertEqual(short_zh_document, '短标题样例')
+            self.assertIn(f'<h1>{short_title["zh"]}</h1>', short_zh)
+            cut_page, cut_document = document_title('sample-cut-title-card/en.html')
+            self.assertEqual(cut_document, build_research.shorten(cut_title['en'], 60))
+            self.assertTrue(cut_document.endswith('…'))
+            self.assertIn(f'<h1>{cut_title["en"]}</h1>', cut_page)
+            cut_zh, cut_zh_document = document_title('sample-cut-title-card/zh.html')
+            self.assertEqual(cut_zh_document, '名称（实验室）：很长的标题，很长的标题，很长的标题…')
+            self.assertIn(f'<h1>{cut_title["zh"]}</h1>', cut_zh)
+
+            def generated_bytes():
+                names = ['data/digests.json', 'data/digests.js', 'data/digests-archive.js', 'feed.xml', 'feed.json', 'index.html', 'sitemap.xml']
+                found = {name: (copy / name).read_bytes() for name in names}
+                for path in (copy / 'research').rglob('*'):
+                    if path.is_file():
+                        found[str(path.relative_to(copy))] = path.read_bytes()
+                return found
+
+            first = generated_bytes()
+            rebuilt = run(['build'])
+            self.assertEqual(rebuilt.returncode, 0, rebuilt.stderr)
+            second = generated_bytes()
+            changed = sorted(name for name in set(first) | set(second) if first.get(name) != second.get(name))
+            self.assertEqual(changed, [])
+            env = os.environ.copy()
+            env['YANHUA_SKIP_SAMPLE_EDITION'] = '1'
+            suite = subprocess.run(
+                [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'],
+                cwd=copy, env=env, capture_output=True, text=True,
+            )
+            self.assertEqual(suite.returncode, 0, suite.stdout + suite.stderr)
+            self.assertIn('OK', suite.stderr)
+            self.assertIn('skipped=1', suite.stderr)
+            ran = int(suite.stderr.split('Ran ')[1].split(' ')[0])
+            self.assertGreaterEqual(ran, 19)
 
 
 if __name__ == '__main__':

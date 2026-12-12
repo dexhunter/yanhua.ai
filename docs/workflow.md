@@ -169,9 +169,9 @@ The copy-link control on a card writes `https://yanhua.ai/?mode=deck#<id>`, and 
 python3 -m unittest discover -s tests
 ```
 
-The suite is `tests/test_research.py` (18 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, an optional per-card short title, the 7-edition split and the 60-card feeds, named sources, topic pages and related summaries, the unknown-tag check, the homepage canonical URL, slug checks, feed links, and an append that builds in a temporary directory.
+The suite is `tests/test_research.py` (19 tests): escaping, mentions, Open Graph, Article data, sitemap `lastmod`, the `Content-Signal` lines in `robots.txt`, the `noindex` not-found page, shortened search titles, an optional per-card short title, the 7-edition split and the 60-card feeds, named sources, topic pages and related summaries, the unknown-tag check, the homepage canonical URL, slug checks, feed links, an append that builds in a temporary directory, and a sample edition with one short title and one cut title that still passes check, build, and the suite.
 
-`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 18 tests pass, and the build leaves the committed files as they were.
+`test_actual_dataset_languages_alternates_and_feeds` reads `research/<id>/zh.html` and `research/<id>/en.html` for every card. Those files are gitignored, so a clean checkout raises `FileNotFoundError` for that one test until `build` has been run. `test_topic_pages_related_cards_and_their_links` reads the generated `sitemap.xml` and errors the same way. After `build` on this tree, all 19 tests pass, and the build leaves the committed files as they were.
 
 ## Pages
 
