@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-12",
+      "date": "2026-12-12",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-12",
+        "en": "12 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-11",
       "date": "2026-12-11",
       "slot": "",
@@ -512,6 +521,379 @@
     }
   ],
   "items": [
+    {
+      "id": "beaker-harness-optimization-vs-rl-qwen35",
+      "edition": "2026-12-12",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Beaker: Optimizing the Harness Around Qwen3.5-9B Recovers 84–89% of GRPO's Gain at 15–27% of the Cost, and the Two Levers Only Add Up When They Fix Different Failures",
+        "zh": "Beaker：围绕 Qwen3.5-9B 优化 harness，用 RL（GRPO）15–27% 的成本拿回 84–89% 的收益；两者只有在修复不同错误时才能叠加"
+      },
+      "short_title": {
+        "en": "Harness optimization vs RL",
+        "zh": "harness 优化 vs RL"
+      },
+      "why": {
+        "en": "Rewriting the harness gets most of what RL gets for a fraction of the money, because most early failures are fixable structure and rules (tool schemas, context, a missing \"no answer on action tasks\" rule), but RL still wins on the hardest and unseen-app tasks because it learns general habits like checking every purchase condition that no harness rule spelled out.",
+        "zh": "改写 harness 能用很少的钱拿到 RL 的大部分收益，因为早期失败多数是可修的结构和规则问题（工具 schema、上下文、缺一条“纯操作任务不提交答案”的规则）；但在最难的任务和没见过的 app 上 RL 仍然领先，因为它学到了像“下单前逐条核对条件”这种 harness 规则里没写的通用习惯。"
+      },
+      "what": {
+        "en": "For an agent builder with one model, is it cheaper to adapt the harness to the model or the model (via RL post-training) to the harness, and do the two gains stack?",
+        "zh": "对只有一个模型的 agent 开发者来说，让 harness 适应模型和用 RL 后训练让模型适应 harness 哪个更划算、两者的收益能否叠加，是这篇要回答的问题。"
+      },
+      "how": {
+        "en": "On Qwen3.5-9B, a Beaker run edited prompts, tools and code while a GRPO LoRA was trained separately, all scored on held-out tests with 4 attempts and 95% intervals: harness +7.1 pts vs RL +8.0 on AutomationBench ($11 vs $63 per point) and +30.7 vs +36.5 on AppWorld; combining them added ~7 pts over harness alone, beating RL alone by 6.0 on AutomationBench but not on AppWorld, where one answer rule explained 86–96% of the harness gain and RL learned it too. The Qwen-tuned harness lifted GPT-6 Luna by +8.0 on AutomationBench, while RL led by 7.7 pts on AppWorld's unseen-app test_challenge.",
+        "zh": "在 Qwen3.5-9B 上，一次 Beaker 运行改写提示、工具和代码，另外单独训练 GRPO LoRA，全部在留出测试集上每题 4 次、带 95% 区间评估：AutomationBench 上 harness +7.1 分、RL +8.0 分（每分 11 美元 vs 63 美元），AppWorld 上 +30.7 vs +36.5；两者结合比单用 harness 再高约 7 分，在 AutomationBench 上比单用 RL 高 6.0 分，但在 AppWorld 上没有优势，因为一条答案规则解释了 harness 收益的 86–96%，RL 也学会了它。为 Qwen 调好的 harness 让 GPT-6 Luna 在 AutomationBench 上提升 8.0 分，而在 AppWorld 未见 app 的 test_challenge 上 RL 领先 7.7 分。"
+      },
+      "metric": {
+        "en": "AutomationBench: harness +7.1 ($76) vs RL +8.0 ($502); harness+RL 50.5% vs base 36.5%",
+        "zh": "AutomationBench：harness +7.1（76 美元）vs RL +8.0（502 美元）；harness+RL 50.5%，基线 36.5%"
+      },
+      "pills": [
+        {
+          "zh": "单位提升成本",
+          "en": "Cost per point",
+          "value": "$11 vs $63",
+          "tone": "up"
+        },
+        {
+          "zh": "收益占 RL 比例",
+          "en": "Share of RL gain",
+          "value": "84–89%",
+          "tone": "up"
+        },
+        {
+          "zh": "迁移到 GPT-6 Luna",
+          "en": "Transfer to GPT-6 Luna",
+          "value": "+8.0 pts",
+          "tone": "up"
+        }
+      ],
+      "authors": "Reza Nayebi (Beaker)",
+      "handle": "@VictorSanh",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/VictorSanh"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/VictorSanh/status/2131087237903532193"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/shariqriazzz/status/2131769795678797964"
+        }
+      ]
+    },
+    {
+      "id": "edison-agae-agent-guided-alphaevolve-retrosynthesis",
+      "edition": "2026-12-12",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Edison Scientific AGAE: Wrapping AlphaEvolve in a Kosmos Agent That Profiles and Steers Mutations Evolves a Stock-Aware AiZynthFinder Rescorer That Hits 80% PaRoutes Coverage 25x Faster",
+        "zh": "Edison Scientific AGAE：用会做性能分析、能中途引导变异的 Kosmos agent 包住 AlphaEvolve，进化出库存感知的 AiZynthFinder 重打分器，在 PaRoutes 上达到 80% 覆盖率快 25 倍"
+      },
+      "short_title": {
+        "en": "Agent-guided AlphaEvolve",
+        "zh": "agent 引导的 AlphaEvolve"
+      },
+      "why": {
+        "en": "Putting a research agent in the outer loop of evolutionary program search makes it climb faster and find things blind mutation can't, because the agent can read candidate code, fix task-spec bugs mid-run, and run profiling experiments that expose the real bottleneck.",
+        "zh": "在进化式程序搜索外面放一个科研 agent，能让搜索爬升更快并找到盲目变异找不到的东西，因为 agent 能读候选代码、中途修正任务定义里的错误，还能做性能分析实验找出真正的瓶颈。"
+      },
+      "what": {
+        "en": "FunSearch/AlphaEvolve-style loops mutate code against a fixed evaluator and stall on plateaus, spec bugs and runtime bottlenecks; can an outer agent steer them, here to make the AiZynthFinder retrosynthesis planner stock-aware without retraining its policy?",
+        "zh": "FunSearch/AlphaEvolve 这类循环对着固定评估器变异代码，容易卡在平台期、任务定义错误和运行瓶颈上，这里要看外层 agent 能否引导它们，在不重训策略模型的情况下让 AiZynthFinder 逆合成规划器感知库存。"
+      },
+      "how": {
+        "en": "Kosmos sits around OpenEvolve, watches progress and injects natural-language guidance into mutation prompts (39 interventions in one trial) across three phases: coverage (training solves 5 → 45 of 72 drugs), route feasibility (held-out drop at 10 iterations cut from 3.2% to 0.7%), and speed, where its profiling found >90% of time in rescoring and led to a two-tier exact-parity cache that cut search time 49%. On the held-out 10,000-target PaRoutes set, the evolved rescorer reaches 91% coverage at 600 s vs 82% for default; AGAE climbs much faster early than unguided AlphaEvolve but reaches similar asymptotic performance.",
+        "zh": "Kosmos 包在 OpenEvolve 外层，监控进度并把自然语言指导注入变异提示（一次试验中干预 39 次），分三阶段：覆盖率（72 个训练药物的求解数 5 → 45）、路线可行性（留出集 10 次迭代时的下降从 3.2% 降到 0.7%）、速度——它的性能分析发现 90% 以上时间耗在重打分上，进而得到一个两级、结果完全一致的缓存，搜索时间减少 49%。在留出的 10,000 个目标的 PaRoutes 上，进化出的重打分器 600 秒覆盖率 91%，默认版 82%；AGAE 前期爬升远快于无引导 AlphaEvolve，但最终渐近表现相近。"
+      },
+      "metric": {
+        "en": "PaRoutes 10k held-out: 91% vs 82% coverage at 600 s; 80% coverage 25x faster; trained on 72 drugs",
+        "zh": "PaRoutes 10k 留出集：600 秒覆盖率 91% vs 82%；达到 80% 覆盖快 25 倍；仅用 72 个药物训练"
+      },
+      "pills": [
+        {
+          "zh": "达到 80% 覆盖",
+          "en": "To 80% coverage",
+          "value": "25x faster",
+          "tone": "up"
+        },
+        {
+          "zh": "600 秒覆盖率",
+          "en": "Coverage at 600 s",
+          "value": "82% → 91%",
+          "tone": "up"
+        },
+        {
+          "zh": "搜索耗时",
+          "en": "Search time",
+          "value": "−49%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Siddharth Narayanan, Andrew D. White, Samuel G. Rodriques (Edison Scientific)",
+      "handle": "@andrewwhite01",
+      "links": [
+        {
+          "zh": "技术报告",
+          "en": "Technical report",
+          "url": "https://advances.edisonscientific.com/papers/stock-aware-retrosynthesis.pdf"
+        },
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://advances.edisonscientific.com/research/stock-aware-retrosynthesis/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/andrewwhite01"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/andrewwhite01/status/2131459113376743435"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/andrewwhite01/status/2131459125716414686"
+        }
+      ]
+    },
+    {
+      "id": "google-q-stability-conjecture-gemini-teamwork-lean",
+      "edition": "2026-12-12",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "arxiv": "2612.11578",
+      "title": {
+        "en": "Google Research: Gemini-4 Models and Antigravity's /teamwork Multi-Agent Framework Help Prove the Symmetric q-Stability Conjecture on [1/2, 9], Machine-Checked End to End in Lean 4",
+        "zh": "Google Research：借助 Gemini-4 模型与 Antigravity 的 /teamwork 多智能体框架证明对称 q-stability 猜想在 [1/2, 9] 上成立，并在 Lean 4 中端到端机器验证"
+      },
+      "short_title": {
+        "en": "q-stability proof with agents",
+        "zh": "agent 协助证明 q-stability"
+      },
+      "why": {
+        "en": "AI agents can now carry a real open problem in analysis to a trusted result, because the authors kept the proof architecture and the formal statements in human hands while agents explored proof strategies, wrote interval-arithmetic certificates, ran adversarial audits and did the Lean formalization.",
+        "zh": "AI agent 已经能把分析学中的真实开放问题推进到可信的结果，因为作者把证明架构和形式化陈述握在自己手里，而让 agent 去探索证明策略、编写区间算术证书、做对抗式审查并完成 Lean 形式化。"
+      },
+      "what": {
+        "en": "Is dictator (and anti-dictator) optimal for symmetric q-stability of Boolean functions across the full range where it can hold, which covers the 2005 Mossel–O'Donnell correlation-distillation problem up to q = 9 (previous frontier q = 5)?",
+        "zh": "问题是在对称 q-stability 可能成立的整个区间内 dictator（及 anti-dictator）函数是否最优，其中包括 2005 年 Mossel–O'Donnell 关联蒸馏问题直到 q = 9（此前前沿是 q = 5）。"
+      },
+      "how": {
+        "en": "The paper proves both sharp endpoints q = 1/2 and q = 9 for every correlation ρ in [-1, 1] with exact extremizers (at q = 10, 3-bit Majority beats dictators), and its AI-use statement credits Gemini-4 models plus /teamwork in four stages: proof discovery, numerical certification and adversarial auditing, Lean 4 formalization, and manuscript preparation. The Lean proof uses no sorry and no native_decide, the q = 9 certificates were cross-checked in exact rational arithmetic, and the authors inspected the Lean specification files against the theorems themselves.",
+        "zh": "论文对 ρ ∈ [-1, 1] 的所有相关度证明了两个锐利端点 q = 1/2 和 q = 9，并精确刻画极值函数（q = 10 时 3 位 Majority 胜过 dictator）；其 AI 使用声明把 Gemini-4 模型和 /teamwork 的作用分为四步：证明发现、数值证书与对抗审查、Lean 4 形式化、稿件整理。Lean 证明无 sorry、无 native_decide，q = 9 的证书另用精确有理数算术交叉核对，作者亲自核对了 Lean 规格文件与定理是否对应。"
+      },
+      "metric": {
+        "en": "Sharp range q ∈ [1/2, 9], all ρ ∈ [-1, 1]; Lean 4 with zero sorry; q = 5 → 9 for Mossel–O'Donnell",
+        "zh": "锐利区间 q ∈ [1/2, 9]，所有 ρ ∈ [-1, 1]；Lean 4 零 sorry；Mossel–O'Donnell 从 q = 5 推进到 9"
+      },
+      "pills": [
+        {
+          "zh": "Mossel–O'Donnell 前沿",
+          "en": "Mossel–O'Donnell frontier",
+          "value": "q = 5 → 9",
+          "tone": "up"
+        },
+        {
+          "zh": "Lean 4 sorry",
+          "en": "Lean 4 sorry",
+          "value": "0",
+          "tone": "up"
+        }
+      ],
+      "authors": "Adel Javanmard, Vahab Mirrokni, David P. Woodruff (Google Research)",
+      "handle": "@GoogleResearch",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.11578"
+        },
+        {
+          "zh": "Lean 代码",
+          "en": "Lean code",
+          "url": "https://github.com/google-research/symmetric-q-stability-lean"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/GoogleResearch"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/GoogleResearch/status/2131446601986240587"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/tinytiny241241/status/2131574893544116629"
+        }
+      ]
+    },
+    {
+      "id": "sacd-agentic-skill-attribution-causal-discovery",
+      "edition": "2026-12-12",
+      "tags": [
+        "memory-skills"
+      ],
+      "arxiv": "2612.15898",
+      "title": {
+        "en": "SACD (Emory): Learning a Chunk → Behavior → Outcome Causal Graph From Interventional Rollouts Finds Harmful Skill-Doc Paragraphs; Deleting Them Lifts Success ~20 Points Where Correlation Methods Point the Wrong Way",
+        "zh": "SACD（Emory）：从干预式 rollout 学出“片段 → 行为 → 结果”因果图来找出有害的技能文档段落；删除它们使成功率提升约 20 分，而相关性方法会指错方向"
+      },
+      "short_title": {
+        "en": "Causal skill-chunk attribution",
+        "zh": "技能片段因果归因"
+      },
+      "why": {
+        "en": "You can find which paragraphs of an agent's skill document hurt it by intervening rather than correlating, because randomly dropping chunks and forcing or suppressing behaviors lets a causal model trace each chunk's effect through the behavior it triggers, while correlation alone deletes the wrong chunks.",
+        "zh": "要找出 agent 技能文档里哪些段落在拖后腿，应该做干预而不是看相关性：随机删减片段、强制或抑制行为，让因果模型沿着片段触发的行为追踪它的影响；只看相关性会删错片段。"
+      },
+      "what": {
+        "en": "Skill documents loaded into an agent's context can contain redundant or harmful chunks; which chunks causally change task success, and through what behavior?",
+        "zh": "加载进 agent 上下文的技能文档可能含有冗余或有害的片段，问题是哪些片段会因果性地改变任务成功率、又是通过什么行为。"
+      },
+      "how": {
+        "en": "SACD splits each skill doc into chunks, builds a graph over task, chunk, behavior and outcome nodes, collects skill-level and behavior-level interventions, and learns structure and mechanisms jointly with DCDI-style causal discovery. On ALFWorld, BabyAI, tau-bench and AppWorld (Qwen2.5-32B ReAct), deleting chunks it flags as harmful raised success by 20.3 points on average (+22 on ALFWorld, where Corr-L's picks cost 16), and pruning neutral chunks removed 31.5% of skill text with little loss; caveat: test sets were built with 50 harmful and 50 helpful chunk examples per benchmark, so this shows detection when harm exists, not how common it is.",
+        "zh": "SACD 把每份技能文档切成片段，在任务、片段、行为、结果节点上建图，收集技能层和行为层的干预数据，并用 DCDI 式因果发现联合学习结构与机制。在 ALFWorld、BabyAI、tau-bench、AppWorld（Qwen2.5-32B ReAct）上，删除被判为有害的片段平均提升成功率 20.3 分（ALFWorld 上 +22，而 Corr-L 选出的片段反而让成功率降 16 分），删除中性片段可压缩 31.5% 的技能文本且几乎无损；需注意：测试集按每个基准各收集 50 个有害、50 个有益片段样例构建，说明的是有害片段存在时能找出，而不是它们有多常见。"
+      },
+      "metric": {
+        "en": "Harmful-chunk deletion +20.3 pts avg over 4 benchmarks; neutral pruning −31.5% text",
+        "zh": "删除有害片段在 4 个基准上平均 +20.3 分；删除中性片段文本 −31.5%"
+      },
+      "pills": [
+        {
+          "zh": "删除有害片段",
+          "en": "Harmful-chunk deletion",
+          "value": "+20.3 pts",
+          "tone": "up"
+        },
+        {
+          "zh": "Corr-L（ALFWorld）",
+          "en": "Corr-L (ALFWorld)",
+          "value": "−16 pts",
+          "tone": "down"
+        },
+        {
+          "zh": "技能文本压缩",
+          "en": "Skill text pruned",
+          "value": "31.5%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yuzhu Mao, Liang Zhao et al. (Emory University)",
+      "handle": "@omeganyanya",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.15898"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/omeganyanya"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omeganyanya/status/2131603735268737035"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nanolize-code-agents-verifier-firewall",
+      "edition": "2026-12-12",
+      "tags": [
+        "verification"
+      ],
+      "arxiv": "2612.10354",
+      "title": {
+        "en": "NVIDIA nanolize: Agents Rewrite Whole Repositories From a Behavioral Spec Behind a Test Firewall, Cutting Code Tokens 45–59% While Passing All 1,318 Frozen Checks",
+        "zh": "NVIDIA nanolize：agent 在测试防火墙之后按行为规格从零重写整个代码库，代码 token 减少 45–59%，1,318 个冻结检查全部通过"
+      },
+      "short_title": {
+        "en": "nanolize: firewalled rewriting",
+        "zh": "nanolize：隔离式重写"
+      },
+      "why": {
+        "en": "Coding agents can shrink bloated repositories without cheating when the agent that writes code never sees the tests that judge it, because frozen checks, hidden sentinel tests and hash-bound passes remove every shortcut except real simplification.",
+        "zh": "当写代码的 agent 永远看不到评判它的测试时，coding agent 就能在不作弊的前提下精简臃肿的代码库，因为冻结检查、隐藏哨兵测试和绑定文件哈希的通过记录堵死了除真正简化以外的所有捷径。"
+      },
+      "what": {
+        "en": "Open-source libraries accumulate features and compatibility layers that raise the token cost for agents to read and modify them; can agents rewrite them compactly while provably preserving selected behavior?",
+        "zh": "开源库不断堆积可选功能和兼容层，让 agent 阅读和修改它们的 token 成本越来越高；agent 能否把它们紧凑地重写，并可验证地保留选定的行为？"
+      },
+      "how": {
+        "en": "A test designer strengthens and freezes tests and baseline outputs on the original repo; the author agent rewrites from a behavioral spec in an empty workspace with tests and history blocked; a verifier runs checks in a read-only, network-less sandbox, injects one must-pass and one must-fail sentinel test each run, and binds every pass to file hashes so any later edit forces a retest. Across 9 full rewrites (including Detectron2) code tokens fell 45.3% with all 715 checks passing, across 14 more repos in seven languages 58.8% with all 603 passing, and agents doing Detectron2 tasks used 36.5% fewer tokens on the rewrite.",
+        "zh": "测试设计者在原代码库上加强并冻结测试与基线输出；作者 agent 在空工作区按行为规格重写，看不到测试和提交历史；验证器在只读、无网络的沙箱里运行检查，每次注入一个必须通过、一个必须失败的哨兵测试，并把每次通过绑定到文件哈希，之后任何修改都要重测。9 个完整重写（含 Detectron2）代码 token 减少 45.3%，715 个检查全部通过；另外 14 个代码库（七种语言）减少 58.8%，603 个检查全部通过；在重写后的 Detectron2 上做任务的 agent 少用 36.5% 的 token。"
+      },
+      "metric": {
+        "en": "Tokens −45.3% (9 repos, 715/715 checks) and −58.8% (14 repos, 603/603); Detectron2 task tokens −36.5%",
+        "zh": "token −45.3%（9 个库，715/715 检查）与 −58.8%（14 个库，603/603）；Detectron2 任务 token −36.5%"
+      },
+      "pills": [
+        {
+          "zh": "代码 token",
+          "en": "Code tokens",
+          "value": "−45.3%",
+          "tone": "up"
+        },
+        {
+          "zh": "冻结检查",
+          "en": "Frozen checks",
+          "value": "1,318/1,318",
+          "tone": "up"
+        },
+        {
+          "zh": "下游任务 token",
+          "en": "Downstream tokens",
+          "value": "−36.5%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yukang Chen, Weian Mao, Yi Ge, Tianhe Ren et al. (NVIDIA Research)",
+      "handle": "@emptywhitecloud",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.10354"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/emptywhitecloud"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/emptywhitecloud/status/2131450409189282156"
+        }
+      ]
+    },
     {
       "id": "assay-testing-harness-edits-where-agent-fails",
       "edition": "2026-12-11",
