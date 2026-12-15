@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-15",
+      "date": "2026-12-15",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-15",
+        "en": "15 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-14",
       "date": "2026-12-14",
       "slot": "",
@@ -539,6 +548,360 @@
     }
   ],
   "items": [
+    {
+      "id": "ps-harness-prompt-scientist-2612-22663",
+      "edition": "2026-12-15",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "PS-Harness: A Fenced-In Coding Agent Can Replace Specialized Prompt Optimizers Under Tight Budgets",
+        "zh": "PS-Harness：被围栏约束的编码 agent 能在紧预算下取代专用 prompt 优化器"
+      },
+      "why": {
+        "en": "An off-the-shelf coding agent can stand in for specialized prompt optimizers, but only inside a harness that caps prompt length, screens each edit on paired failing and passing examples, and races it on a hidden validation slice, because left alone the agent overfits training traces and pastes private examples into the prompt, while specialized optimizers overrun their evaluation budgets.",
+        "zh": "现成的编码 agent 可以替代专用的 prompt 优化器，但前提是放进一个 harness：限制 prompt 长度、用成对的失败/通过样例筛选每次修改、再在隐藏验证集上做竞速检验；因为不加约束时 agent 会过拟合训练轨迹、把隐私样例直接抄进 prompt，而专用优化器又总是超出评测预算。"
+      },
+      "what": {
+        "en": "Automatic prompt optimization usually relies on purpose-built search algorithms such as MIPROv2, TextGrad and GEPA, and the paper asks whether a generic coding agent with only file and shell tools can do the job under a hard cap on evaluation rollouts.",
+        "zh": "自动 prompt 优化通常依赖 MIPROv2、TextGrad、GEPA 这类专门设计的搜索算法，本文要回答：在评测 rollout 次数有硬上限时，只有文件和 shell 工具的通用编码 agent 能否胜任。"
+      },
+      "how": {
+        "en": "PS-Harness wraps an unmodified ReAct coding agent in a sandbox whose validation slice and rollout counter sit in an external vault; Gate 1 rejects over-length prompts at zero cost, Gate 2 accepts only edits that fix failing probe items without regressing passing anchors, and Gate 3 races the candidate on hidden validation with confidence-bound early stopping. With Gemini 3.5 Pro optimizing prompts for Gemini 3.1 Flash-Lite on HotpotQA, IFBench and PUPA, it stayed within budget in 17/17 settings while specialized optimizers did so in at most 2/17 (106–115% spend), averaged 82.5% against 76.8% for MIPROv2 and 79.5% for TextGrad with 3–4.6× shorter prompts, and raised PUPA zero-leakage to 88.5% from 84.8% for an unconstrained agent, though over-budget GEPA (83.2%) and the unconstrained agent (83.4%) still score 0.7–0.9 points higher on average.",
+        "zh": "PS-Harness 把一个未经修改的 ReAct 编码 agent 放进沙箱，验证集切片和 rollout 计数器放在 agent 无法访问的外部 vault 中；Gate 1 零成本拒绝超长 prompt，Gate 2 只接受能修复失败探测样例且不让已通过的锚点样例退步的修改，Gate 3 在隐藏验证集上用置信界提前停止的方式做竞速检验。用 Gemini 3.5 Pro 为 Gemini 3.1 Flash-Lite 优化 HotpotQA、IFBench 和 PUPA 的 prompt 时，它在 17/17 个设置中都守住了预算，而专用优化器最多只有 2/17 守住（花费 106–115%）；17 个设置平均 82.5%，高于 MIPROv2 的 76.8% 和 TextGrad 的 79.5%，prompt 短 3–4.6 倍，PUPA 零泄露率从无约束 agent 的 84.8% 提到 88.5%；不过超预算的 GEPA（83.2%）和无约束 agent（83.4%）平均仍高 0.7–0.9 分。"
+      },
+      "metric": {
+        "en": "Budget compliance 17/17 vs ≤2/17; 17-setting mean 82.5% (MIPROv2 76.8%, TextGrad 79.5%)",
+        "zh": "预算合规 17/17 对比 ≤2/17；17 个设置平均 82.5%（MIPROv2 76.8%，TextGrad 79.5%）"
+      },
+      "pills": [
+        {
+          "en": "Budget compliance",
+          "zh": "预算合规",
+          "value": "17/17 vs ≤2/17",
+          "tone": "up"
+        },
+        {
+          "en": "Prompt length (words)",
+          "zh": "Prompt 长度（词）",
+          "value": "88 vs 268–409",
+          "tone": "up"
+        },
+        {
+          "en": "17-setting mean vs GEPA",
+          "zh": "17 设置平均 vs GEPA",
+          "value": "82.5% vs 83.2%",
+          "tone": "flat"
+        },
+        {
+          "en": "PUPA zero leakage",
+          "zh": "PUPA 零泄露",
+          "value": "84.8% → 88.5%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.22663",
+      "authors": "Sanket Badhe, Deep Shah, Nehal Kathrotia, Priyanka Tiwari (described as Google by the sharer)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.22663"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2132872318292816006"
+        }
+      ]
+    },
+    {
+      "id": "rsi-compass-autonomous-research-rsi-benchmark-2612-18769",
+      "edition": "2026-12-15",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "RSI-Compass: Self-Improvement Lifts Mid-Tier Research Agents Mainly by Removing Fragile Failures",
+        "zh": "RSI-Compass：自我改进让中档科研 agent 变强，主要靠消除脆弱的工程失败"
+      },
+      "why": {
+        "en": "Wrapping a mid-tier research agent in an outer self-improvement loop lets it match or beat static frontier systems on long-horizon research tasks, but largely because the loop removes fragile engineering failures rather than making the research smarter, and evolution methods that hard-code their choices into executable code can transfer negatively when the task scales up.",
+        "zh": "给中档科研 agent 套上一个外层自我改进循环，它就能在长周期科研任务上追平甚至超过静态的前沿系统，但这主要是因为循环消除了脆弱的工程失败，而不是让研究本身更聪明；而且把选择固化进可执行代码的演化方法，在任务规模放大后可能出现负迁移。"
+      },
+      "what": {
+        "en": "Autonomous-research benchmarks freeze the agent and grade a single outcome, while self-evolution benchmarks use short simplified tasks, so there was no way to measure whether an agent becomes a better researcher and whether those gains transfer or compound.",
+        "zh": "现有自动科研基准冻结 agent、只评单次结果，自演化基准又用简短的简化任务，因此一直无法衡量 agent 是否真的成为更好的研究者、这种提升能否迁移或叠加。"
+      },
+      "how": {
+        "en": "RSI-Compass v0.1 (Hypervolve AI, Apache-2.0) pairs 10 long-horizon tasks into 5 families (LLM post-training, multimodal model training, protein modeling, agent harnesses, bioanalysis harnesses) and separates Tier 0 research, Tier 1 self-improvement and a held-out Tier 2 RSI protocol, with Docker verification and read-only policy audits. Gemini 4 Neon leads 6/10 tasks at Tier 0, and evolving GLM 5.3 Flash improved all 10 in-task cells, with HyperAgents lifting Decision20K from 43.94 to 52.21 (above the best static 51.35) while cutting run-to-run std from 4.21 to 0.21; on the scaled-up Mixed40K, HyperAgents and Hill Climb regressed (−2.82, −5.59) and only text-based Skills Evolve transferred positively (+3.60), and Tier 2 RSI results are not yet complete.",
+        "zh": "RSI-Compass v0.1（Hypervolve AI，Apache-2.0）把 10 个长周期任务配成 5 个任务族（LLM 后训练、多模态模型训练、蛋白质建模、agent harness、生物分析 harness），并区分 Tier 0 科研能力、Tier 1 自我改进和留出的 Tier 2 RSI 协议，配有 Docker 验证和只读策略审计。Tier 0 上 Gemini 4 Neon 领先 6/10 个任务；让 GLM 5.3 Flash 自演化后，10 个任务内单元全部提升，其中 HyperAgents 把 Decision20K 从 43.94 提到 52.21（超过最强静态系统的 51.35），同时把多次运行的标准差从 4.21 降到 0.21；但在规模更大的 Mixed40K 上，HyperAgents 和 Hill Climb 出现退步（−2.82、−5.59），只有基于文本的 Skills Evolve 正迁移（+3.60），Tier 2 RSI 结果尚未完成。"
+      },
+      "metric": {
+        "en": "Decision20K evolved GLM 5.3 Flash 43.94 → 52.21 (best static 51.35); std 4.21 → 0.21",
+        "zh": "Decision20K 自演化 GLM 5.3 Flash 43.94 → 52.21（最强静态 51.35）；标准差 4.21 → 0.21"
+      },
+      "pills": [
+        {
+          "en": "Decision20K (HyperAgents)",
+          "zh": "Decision20K（HyperAgents）",
+          "value": "43.94 → 52.21",
+          "tone": "up"
+        },
+        {
+          "en": "Run-to-run std",
+          "zh": "运行间标准差",
+          "value": "4.21 → 0.21",
+          "tone": "up"
+        },
+        {
+          "en": "Mixed40K transfer (Hill Climb)",
+          "zh": "Mixed40K 迁移（Hill Climb）",
+          "value": "−5.59",
+          "tone": "down"
+        },
+        {
+          "en": "Mixed40K transfer (Skills Evolve)",
+          "zh": "Mixed40K 迁移（Skills Evolve）",
+          "value": "+3.60",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.18769",
+      "authors": "Lucian Gu, Hugo Liu, Phoenix Yang et al. (Hypervolve AI)",
+      "handle": "@paperswithcodee",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.18769"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/hypervolve-ai/rsi-compass"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/paperswithcodee/status/2132747817244410204"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-evidence-from-scaling-agents-team-scaling-factor",
+      "edition": "2026-12-15",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Anthropic: Bigger Agent Teams Buy Speed, Not a Higher Ceiling",
+        "zh": "Anthropic：更大的 agent 团队换来的是速度，而不是更高的上限"
+      },
+      "why": {
+        "en": "Adding more Claude agents to a team mainly buys speed rather than a higher ceiling: larger teams reach the same result many times faster for little extra compute because the shared setup phase is fixed and later work splits in parallel, but each added agent helps less than the last and smaller teams eventually catch up given time.",
+        "zh": "往团队里加更多 Claude agent，主要换来的是速度而不是更高的上限：大团队能以很少的额外算力、快很多倍地达到同样的结果，因为前期的共同准备阶段耗时固定、之后的工作可以并行拆分；但每多一个 agent 的贡献都比上一个小，只要时间足够，小团队最终也能追上。"
+      },
+      "what": {
+        "en": "Anthropic's research sped up from March to October 2026 as internal agent use exploded, and the Anthropic Institute tried to quantify how much work agents now do and how team size changes progress on AI R&D and science tasks.",
+        "zh": "2026 年 3 月到 10 月，随着内部 agent 使用量暴涨，Anthropic 的研究明显加速；Anthropic Institute 试图量化 agent 如今承担了多少工作，以及团队规模如何影响 AI 研发和科学任务的进展。"
+      },
+      "how": {
+        "en": "In October 2026 its main internal platform ran about 43,000 agents at once against about 5,300 employees, the share of output tokens spent on work that would take a person a workweek or more rose from 4% to about 70%, and Claude-estimated work volume reached about 195× March's (all rated by Claude Sonnet 5.5 itself). In controlled tests a 20-agent team sped up a training step 1.9× vs 1.5× for 5 agents in three hours, the team scaling factor ranged from 0.38 to 0.91 across 14 internal tasks, a 100-agent team reached 95% of its final score about 10× faster than a 10-agent team using only about 1.14× the output tokens, and the same four-agent team got 1.08×, 1.4× and 2.2× speedups on Opus 4.8, Opus 5 and Opus 5.5.",
+        "zh": "2026 年 10 月，其主要内部平台同时运行约 43,000 个 agent，而员工约 5,300 人；agent 输出 token 中、人类需要一周以上才能完成的工作占比从 4% 升到约 70%，按 Claude 估算的工作量约为 3 月的 195 倍（这些都由 Claude Sonnet 5.5 自行评估）。在受控实验中，20 个 agent 的团队 3 小时内把一个训练步骤加速 1.9 倍，5 个 agent 为 1.5 倍；14 个内部任务的 team scaling factor 在 0.38 到 0.91 之间；100 个 agent 的团队达到其最终分数 95% 的速度约为 10 个 agent 团队的 10 倍，而输出 token 只多约 1.14 倍；同样的四 agent 团队在 Opus 4.8、Opus 5、Opus 5.5 上分别取得 1.08 倍、1.4 倍和 2.2 倍加速。"
+      },
+      "metric": {
+        "en": "Team scaling factor 0.38–0.91 over 14 tasks; 100 vs 10 agents: ~10× faster to 95% for ~1.14× tokens",
+        "zh": "14 个任务的 team scaling factor 为 0.38–0.91；100 对 10 个 agent：达到 95% 快约 10 倍，token 仅多约 1.14 倍"
+      },
+      "pills": [
+        {
+          "en": "Concurrent agents vs staff",
+          "zh": "并发 agent 对员工",
+          "value": "43,000 vs 5,300",
+          "tone": "up"
+        },
+        {
+          "en": "Workweek+ share of output",
+          "zh": "一周以上任务占比",
+          "value": "4% → ~70%",
+          "tone": "up"
+        },
+        {
+          "en": "Team scaling factor",
+          "zh": "Team scaling factor",
+          "value": "0.38–0.91",
+          "tone": "flat"
+        },
+        {
+          "en": "Time to 95% (100 vs 10 agents)",
+          "zh": "达到 95% 用时（100 对 10）",
+          "value": "~10× faster, 1.14× tokens",
+          "tone": "up"
+        }
+      ],
+      "authors": "The Anthropic Institute",
+      "handle": "@stas_sorokin_",
+      "links": [
+        {
+          "zh": "报告",
+          "en": "Report",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/stas_sorokin_/status/2132862088166961196"
+        },
+        {
+          "zh": "X 解读",
+          "en": "X Thread",
+          "url": "https://x.com/gilles_wainrib/status/2132870087111581785"
+        }
+      ]
+    },
+    {
+      "id": "mdl-gate-rsi-harness-overfitting-2612-19209",
+      "edition": "2026-12-15",
+      "tags": [
+        "verification"
+      ],
+      "title": {
+        "en": "MDL-Gate: Catching the Shortcuts That Harness Self-Improvement Learns to Overfit",
+        "zh": "MDL-Gate：拦截 harness 自我改进中学会的过拟合捷径"
+      },
+      "why": {
+        "en": "Recursive harness self-improvement overfits its small dev suite in two ways, bloated memorization and compact shortcuts that silently drop verification steps, and token-cost penalties actually reward the second kind, so a cheap gate that combines a description-length test with a small calibrated verifier catches most of what existing regularizers let through.",
+        "zh": "递归的 harness 自我改进会以两种方式过拟合小规模开发集：臃肿的死记硬背，以及悄悄省掉验证步骤的紧凑捷径；而按 token 成本惩罚的正则反而会奖励后者，所以把描述长度检验和一个小型校准验证器结合起来的廉价关卡，能拦下现有正则放过的大部分问题。"
+      },
+      "what": {
+        "en": "When an agent repeatedly rewrites its skill files and Python wrappers against a small operational suite, the edits improve that suite but deployed agents degrade on out-of-distribution traffic, and denylists plus token-cost penalties miss paraphrased PII leaks and favor verification-omitting heuristics.",
+        "zh": "当 agent 针对一个小型业务测试集反复改写自己的技能文件和 Python 封装时，这些修改能提升该测试集分数，但部署后在分布外流量上会退化；任务 ID 黑名单加 token 成本惩罚既漏掉改写过的 PII 泄露，又偏好省略验证的启发式。"
+      },
+      "how": {
+        "en": "One Qwen3-1.7B-Base model (3.52 GiB) hosts Stage I, an adaptive MDL-Gate that rejects edits whose description length does not pay for itself, and Stage II, a LoRA verifier trained on domain-disjoint pairs, plus one-pass leave-one-hunk-out pruning, all with zero extra rollouts. It lifted compact-shortcut rejection from 0% to 91.7% (AUROC 0.972), gave +7.27 F1 out-of-distribution on HotpotQA→MuSiQue vs +3.53 for Google's RRSI, blocked a −13.3% GSM-Symbolic shortcut, and raised cross-repository SWE-bench Verified resolve from 50.0% to 62.5%, but the evaluations are small (for example 24 attribution edits and 4-round runs) and no code link is given.",
+        "zh": "单个 Qwen3-1.7B-Base 模型（3.52 GiB 显存）同时承载 Stage I（自适应 MDL-Gate，拒绝描述长度“不划算”的修改）和 Stage II（在领域不重叠的样本对上训练的 LoRA 验证器），再加上一遍式的逐块留一（LOHO）剪枝，全程不需要额外 rollout。它把紧凑捷径的拒绝率从 0% 提到 91.7%（AUROC 0.972），在 HotpotQA→MuSiQue 上带来 +7.27 的分布外 F1，而 Google 的 RRSI 为 +3.53，拦下了 GSM-Symbolic 上导致 −13.3% 的捷径，并把跨仓库 SWE-bench Verified 解决率从 50.0% 提到 62.5%；但评测规模较小（例如 24 个归因修改、4 轮演化），也没有给出代码链接。"
+      },
+      "metric": {
+        "en": "Compact-shortcut rejection 0% → 91.7% (AUROC 0.972); MuSiQue OOD F1 +7.27 vs +3.53 (RRSI)",
+        "zh": "紧凑捷径拒绝率 0% → 91.7%（AUROC 0.972）；MuSiQue 分布外 F1 +7.27 对比 +3.53（RRSI）"
+      },
+      "pills": [
+        {
+          "en": "Shortcut rejection",
+          "zh": "捷径拒绝率",
+          "value": "0% → 91.7%",
+          "tone": "up"
+        },
+        {
+          "en": "MuSiQue OOD F1 gain vs RRSI",
+          "zh": "MuSiQue 分布外 F1 增益 vs RRSI",
+          "value": "+7.27 vs +3.53",
+          "tone": "up"
+        },
+        {
+          "en": "SWE-bench cross-repo resolve",
+          "zh": "SWE-bench 跨仓库解决率",
+          "value": "50.0% → 62.5%",
+          "tone": "up"
+        },
+        {
+          "en": "Verifier size",
+          "zh": "验证器大小",
+          "value": "1.7B, 3.52 GiB",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.19209",
+      "authors": "Jinyuan Liu, Zhicheng Zhao (RightWay AI Research)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.19209"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2132834561050411026"
+        }
+      ]
+    },
+    {
+      "id": "sbx-process-sandbox-self-evolving-agents-2612-20339",
+      "edition": "2026-12-15",
+      "tags": [
+        "verification"
+      ],
+      "title": {
+        "en": "Decide on a Copy, Act on Behalf: What a Process Sandbox Can Guarantee for Self-Evolving Agents",
+        "zh": "Decide on a Copy, Act on Behalf：进程沙箱能为自演化 agent 保证什么"
+      },
+      "why": {
+        "en": "A sandbox for self-evolving agents is only safe if it decides on its own copy of each syscall argument and performs the action on the agent's behalf, because a check-then-continue supervisor lets the kernel reread memory the attacker has just changed, and nearly half of the racing calls it approves slip through.",
+        "zh": "自演化 agent 的沙箱只有在“基于自己拷贝的系统调用参数做决定、并代替 agent 执行动作”时才安全，因为“先检查再放行”的监督者会让内核重新读取攻击者刚改过的内存，被它批准的竞争调用里将近一半会漏过去。"
+      },
+      "what": {
+        "en": "Agents that run code over private data, save scripts as skills and call hosted services with secret keys can be turned by a single poisoned input into exfiltrating data under an attacker's key, persisting a malicious skill, or racing the sandbox meant to contain them.",
+        "zh": "能在私有数据上跑代码、把脚本存成技能、并用密钥调用托管服务的 agent，只要遇到一条投毒输入，就可能被诱导用攻击者的密钥外传数据、持久化恶意技能，或与本该约束它的沙箱赛跑。"
+      },
+      "how": {
+        "en": "SBX, implemented in the Sandlock sandbox, runs unprivileged and combines Landlock, seccomp user notification with staged writes, proxy-side credential injection and a sandbox-wide ptrace freeze where the kernel rereads arguments. A check-then-continue baseline let 25,108 of 100,000 racing connections and 2,237 of 9,000 racing execs reach forbidden targets, while SBX blocked every thread-based attack, though the authors report a release-path gap (358 of 3,000 forbidden execs with a single-threaded caller and a shared-memory peer); median startup is 1.62 ms vs 191 ms for Docker.",
+        "zh": "SBX 实现在 Sandlock 沙箱中，以非特权方式运行，结合 Landlock、带暂存写入的 seccomp user notification、代理侧凭据注入，以及在内核会重读参数时使用的全沙箱 ptrace 冻结。“先检查再放行”的基线让 100,000 次竞争连接中的 25,108 次、9,000 次竞争 exec 中的 2,237 次到达了被禁止的目标，而 SBX 挡住了所有基于线程的攻击；不过作者也报告了释放路径上的漏洞（单线程调用方加共享内存对端时，3,000 次中有 358 次执行了被禁止的参数）；中位启动时间 1.62 ms，Docker 为 191 ms。"
+      },
+      "metric": {
+        "en": "Forbidden racing connections: 25,108/100,000 (baseline) → 0; startup 1.62 ms vs 191 ms Docker",
+        "zh": "被禁止的竞争连接：25,108/100,000（基线）→ 0；启动 1.62 ms 对比 Docker 191 ms"
+      },
+      "pills": [
+        {
+          "en": "Forbidden racing connects",
+          "zh": "被禁竞争连接",
+          "value": "25,108 → 0",
+          "tone": "up"
+        },
+        {
+          "en": "Forbidden racing execs",
+          "zh": "被禁竞争 exec",
+          "value": "2,237/9,000 → 0 (threads)",
+          "tone": "up"
+        },
+        {
+          "en": "Release-path gap",
+          "zh": "释放路径漏洞",
+          "value": "358/3,000",
+          "tone": "down"
+        },
+        {
+          "en": "Startup vs Docker",
+          "zh": "启动对比 Docker",
+          "value": "1.62 ms vs 191 ms",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.20339",
+      "authors": "Yusheng Zheng, Wenhui Zhang, Cong Wang (UC Santa Cruz, Roblox, Multikernel Technologies)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.20339"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2132876026006933826"
+        },
+        {
+          "zh": "X 转发",
+          "en": "X Post",
+          "url": "https://x.com/OSPapers/status/2132759790988198143"
+        }
+      ]
+    },
     {
       "id": "improving-the-improver-recursive-harness-improvement-2612-14010",
       "edition": "2026-12-14",
