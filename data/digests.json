@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-16",
+      "date": "2026-12-16",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-16",
+        "en": "16 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-15",
       "date": "2026-12-15",
       "slot": "",
@@ -548,6 +557,359 @@
     }
   ],
   "items": [
+    {
+      "id": "anchoropt-structured-runtime-harness-optimization-2612-25069",
+      "edition": "2026-12-16",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "AnchorOpt (IBM Research × MIT): Small Learned Controllers at a Harness's Decision Points Fix Recurring Agent Failures Where Open-Ended Harness Editing Stalls",
+        "zh": "AnchorOpt（IBM Research × MIT）：在 harness 决策点上学习小控制器，能修好反复出现的 agent 失败，而开放式改 harness 往往一无所获"
+      },
+      "short_title": {
+        "en": "AnchorOpt: local controllers inside agent harnesses",
+        "zh": "AnchorOpt：harness 决策点上的局部控制器"
+      },
+      "why": {
+        "en": "Restricting harness search to small if-then controllers at specific runtime points (before a tool call runs, when memory is written, when an error is recovered) finds fixes where free-form source edits to the harness find nothing, because each candidate only sees signals and actions that are actually available at that point and is judged by end-task success, but the gains are modest and a well-tuned global prompt (GEPA) still beats it on several hosts.",
+        "zh": "把 harness 搜索限制在特定运行时位置（工具调用执行前、写记忆时、错误恢复时）的小型 if-then 控制器上，能在自由改源码式的 harness 搜索一无所获的地方找到修复，因为每个候选只使用该位置真正可观测的信号和可执行的动作，并按最终任务成功率来评判；但提升幅度不大，调好的全局 prompt 优化（GEPA）在好几个模型上仍然更强。"
+      },
+      "what": {
+        "en": "Production agents keep repeating the same failures (bad tool calls, stale memory writes, weak error recovery), and optimizing a harness is hard because where you intervene decides what you can see and do, and a fix at one step changes everything downstream.",
+        "zh": "生产环境中的 agent 会反复出现同类失败（错误的工具调用、过时的记忆写入、薄弱的错误恢复），而优化 harness 很难：干预的位置决定了能看到什么、能做什么，某一步的修改又会改变之后的整条轨迹。"
+      },
+      "how": {
+        "en": "AnchorOpt traces each residual failure back to the decision that caused it, searches for a local policy using only the signals available at that boundary (adding new signals when search stalls), and installs accepted controllers one at a time, re-mining failures after each and judging every candidate by downstream task success against the current harness. On BFCL v4 Agent Memory it raised MiniMax M2.5 test success from 42.7% to 46.7% and Gemma 4 12B from 19.0% to 30.0% (five-run mean) where Self-Harness kept the original harness, and on AppWorld with Granite 4.1-30B it added 3.3 points; but GEPA scored higher on MiniMax BFCL (58.7%) and Qwen3.6, the frozen GEPA+AnchorOpt combination added 6 test successes on Granite (not significant) and 13 on Gemma (single run), deployment costs 18–43% more input tokens, and no code is released.",
+        "zh": "AnchorOpt 把每个残余失败回溯到导致它的那个决策点，只用该边界上可得的信号搜索局部策略（搜索停滞时再扩充信号），然后逐个安装通过验收的控制器，每装一个就重新挖掘失败，并以相对当前 harness 的下游任务成功率评判每个候选。在 BFCL v4 Agent Memory 上，它把 MiniMax M2.5 的测试成功率从 42.7% 提到 46.7%，把 Gemma 4 12B 从 19.0% 提到 30.0%（五次平均），而 Self-Harness 在这些设置中只能保留原 harness；在 AppWorld 上为 Granite 4.1-30B 提升 3.3 分；但 GEPA 在 MiniMax BFCL（58.7%）和 Qwen3.6 上更高；冻结的 GEPA+AnchorOpt 组合在 Granite 上多 6 个测试成功（不显著）、在 Gemma 上多 13 个（单次运行）；部署时输入 token 增加 18–43%；代码未公开。"
+      },
+      "metric": {
+        "en": "BFCL MiniMax test 42.7% → 46.7%; Gemma 4 12B 19.0% → 30.0%; AppWorld Granite +3.3",
+        "zh": "BFCL MiniMax 测试 42.7% → 46.7%；Gemma 4 12B 19.0% → 30.0%；AppWorld Granite +3.3"
+      },
+      "pills": [
+        {
+          "en": "BFCL Gemma 4 12B (test)",
+          "zh": "BFCL Gemma 4 12B（测试）",
+          "value": "19.0% → 30.0%",
+          "tone": "up"
+        },
+        {
+          "en": "BFCL MiniMax (test)",
+          "zh": "BFCL MiniMax（测试）",
+          "value": "42.7% → 46.7%",
+          "tone": "up"
+        },
+        {
+          "en": "GEPA on same MiniMax test",
+          "zh": "同一 MiniMax 测试上的 GEPA",
+          "value": "58.7%",
+          "tone": "down"
+        },
+        {
+          "en": "Deployment input tokens",
+          "zh": "部署输入 token",
+          "value": "+18–43%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.25069",
+      "authors": "Wei Sun, Tenzin Gyaltsen, Ruofeng Liu, Linh Tran (IBM Research, MIT)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.25069"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2133230986125332589"
+        }
+      ]
+    },
+    {
+      "id": "scaling-laws-autoresearch-agents-nonlinearity",
+      "edition": "2026-12-16",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Scaling Laws for Autoresearch Agents: Progress Follows Generated Tokens, Stalls Come From Worn History, and Small Sharing Teams Beat Managers",
+        "zh": "Autoresearch agent 的 scaling law：进展跟生成 token 走，停滞来自“用旧了”的对话历史，小型共享团队胜过经理式编排"
+      },
+      "short_title": {
+        "en": "Scaling laws for autoresearch agents",
+        "zh": "Autoresearch agent 的 scaling law"
+      },
+      "why": {
+        "en": "Autoresearch progress becomes predictable once you count the tokens an agent actually generates rather than rounds or billed tokens, and the main reasons runs stall are a worn conversation history, ideas anchored on recent diffs, and isolated runs that cannot share discoveries, so a clean context refresh, a review outside the edit loop, and small code-sharing teams beat longer sessions, /compact summaries, bigger solo pools and central managers.",
+        "zh": "只要按 agent 实际生成的 token（而不是轮数或计费 token）来计量，autoresearch 的进展就是可预测的；run 停滞的主要原因是对话历史被“用旧”、想法被最近的 diff 锚定、以及各自独立的 run 无法共享发现，所以干净的上下文刷新、编辑循环之外的独立评审和小型代码共享团队，比更长的会话、/compact 摘要、更大的独立池和中心化经理都更有效。"
+      },
+      "what": {
+        "en": "Autoresearch runs look erratic (long plateaus broken by sudden jumps), so harness studies disagree and practitioners cannot tell whether more time, more agents or a stronger model will help.",
+        "zh": "Autoresearch 的轨迹看起来毫无规律（长期平台期偶尔被突然跳跃打断），导致各种 harness 研究结论互相矛盾，实践者也无法判断加时间、加 agent 还是换更强模型才有用。"
+      },
+      "how": {
+        "en": "Treating research as optimization in program space, the 45-page report from Nonlinearity, Duke, Berkeley and others fits 1,473 controlled runs on 32 benchmarks: cumulative generated tokens collapse single sessions and refreshes onto one power law toward an agent-specific floor and forecast 4–8× ahead within about 1% (91–99% of processed tokens are cached re-reads); a clean refresh revives stalled runs in 16/16 starts, 300k tokens of neutral filler keep 96% of that recovery while a worn summary keeps only 52%, and a standalone review by the same model breaks idea stalls 6/8 vs 0/8 for a placebo. Independent best-of-N pools only close the gap to a hard edge as 1/N; at about 100 agents, ten 10-agent sharing teams won 4/4 tasks while centralized planner-plus-workers lost 4/4 to solo pools, though one long chain still beat ten teams on a deeply sequential Lean proof, and the work is an unreviewed technical report.",
+        "zh": "这份来自 Nonlinearity、Duke、Berkeley 等机构的 45 页报告把科研视为程序空间中的优化，拟合了 32 个基准上的 1,473 次受控运行：累计生成 token 能把单会话和上下文刷新统一到同一条趋向 agent 特定下限的幂律上，并能以约 1% 误差预测 4–8 倍之后的表现（处理 token 中 91–99% 是缓存重读）；干净刷新在 16/16 次中都能救活停滞的 run，塞入 30 万 token 的中性填充仍保留 96% 的恢复效果，而“用旧”的摘要只剩 52%；同一模型做一次独立评审能在 6/8 次中打破想法停滞，安慰剂为 0/8。独立的 best-of-N 只能以 1/N 速度逼近硬边界；在约 100 个 agent 的规模上，十个 10 人共享小队 4/4 获胜，中心化“规划者+工人”结构 4/4 输给独立池；不过在深度串行的 Lean 证明上，一条长链仍胜过十个小队，且该工作是未经同行评审的技术报告。"
+      },
+      "metric": {
+        "en": "1,473 runs, 32 benchmarks; refresh revives 16/16; 10×10 teams win 4/4, managers lose 4/4",
+        "zh": "1,473 次运行，32 个基准；刷新救活 16/16；10×10 小队 4/4 胜，经理式 4/4 负"
+      },
+      "pills": [
+        {
+          "en": "Forecast horizon",
+          "zh": "预测跨度",
+          "value": "4–8× within ~1%",
+          "tone": "up"
+        },
+        {
+          "en": "Refresh revives stalls",
+          "zh": "刷新救活停滞",
+          "value": "16/16",
+          "tone": "up"
+        },
+        {
+          "en": "Worn summary recovery",
+          "zh": "旧摘要恢复率",
+          "value": "52% vs 96%",
+          "tone": "down"
+        },
+        {
+          "en": "Same-model review vs placebo",
+          "zh": "同模型评审 vs 安慰剂",
+          "value": "6/8 vs 0/8",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yufa Zhou, Zeyi Zhang, Hao Mark Chen, Yu Li, Zhiyi Shi, Kwan Kin Chan, Yu Mao, Anru R. Zhang (Nonlinearity, Duke, UC Berkeley, LBNL, Imperial, GWU, Harvard, UIUC)",
+      "handle": "@yufa_zhou",
+      "links": [
+        {
+          "zh": "技术报告",
+          "en": "Report (PDF)",
+          "url": "https://nonlinearity.net/autoresearch-scaling/paper.pdf"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project page",
+          "url": "https://nonlinearity.net/autoresearch-scaling/"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/MasterZhou1/autoresearch-scaling"
+        },
+        {
+          "zh": "轨迹数据",
+          "en": "Trajectories",
+          "url": "https://huggingface.co/datasets/MasterZhou/autoresearch-scaling"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/yufa_zhou"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/yufa_zhou/status/2133084134373261461"
+        },
+        {
+          "zh": "X 链接帖",
+          "en": "X Post (links)",
+          "url": "https://x.com/yufa_zhou/status/2133084305748349266"
+        }
+      ]
+    },
+    {
+      "id": "icsl-in-context-skill-libraries-2612-23799",
+      "edition": "2026-12-16",
+      "tags": [
+        "memory-skills"
+      ],
+      "title": {
+        "en": "ICSL: Skill Libraries Distilled From an Agent's Own Rollouts Help on Multi-Step Action Tasks, and a Recursive-LM Extractor Builds Them About 20× Cheaper",
+        "zh": "ICSL：从 agent 自己的 rollout 中蒸馏的技能库能帮助多步动作任务，递归语言模型（RLM）提取器的构建成本约低 20 倍"
+      },
+      "short_title": {
+        "en": "ICSL: training-free skill libraries",
+        "zh": "ICSL：免训练技能库"
+      },
+      "why": {
+        "en": "Prose skills distilled from an agent's own successes and failures, without any weight updates, raise success on tasks made of repeated environment actions but do nothing for single-answer QA, because a skill helps only when the same situation-action pattern recurs, and letting a recursive language model browse raw rollouts in a Python REPL builds comparable libraries far more cheaply than annotating every step.",
+        "zh": "不更新任何权重、从 agent 自身成败中蒸馏出的文字技能，能提高由重复环境动作构成的任务的成功率，但对单答案问答毫无帮助，因为技能只有在同类“情境-动作”模式反复出现时才有用；而让递归语言模型在 Python REPL 中自行浏览原始 rollout，能以远低于逐步标注的成本构建出质量相当的技能库。"
+      },
+      "what": {
+        "en": "Good agent skills (in situation X, do Y, with a lesson on how useful it is) are still written and revised by hand, which is slow and does not scale.",
+        "zh": "好的 agent 技能（在情境 X 下做 Y，并附上其有用程度的经验）至今仍靠人手写和修订，既慢又难以扩展。"
+      },
+      "how": {
+        "en": "Following a tabular Q-learning-style loop, the agent runs rollouts with the current library, an extractor proposes skills, a compactor merges overlaps and a pruning pass drops skills that were rarely picked or did not help; HT-ICSL annotates every step and distills per episode, while RLM-ICSL keeps rollouts as a Python variable and decides what to inspect. On 96 held-out tasks with gemini-2.5-flash, the best library raised ALFWorld from 0.323 to 0.583 and TextCraft from 0.740 to 0.844 but left HotPotQA flat (0.825 vs 0.828 F1); RLM-ICSL cost $0.28 per ALFWorld library vs $5.62 and scored higher under ReAct (0.469 vs 0.385), an ICSL variant led Training-Free GRPO and SkillOpt in 5 of 6 comparisons, and on HotPotQA feeding skill headers alone beat feeding full skill bodies.",
+        "zh": "方法沿用类似表格 Q-learning 的循环：agent 用当前技能库跑 rollout，提取器提出候选技能，压缩器合并重复项，剪枝步骤删掉很少被选中或没有帮助的技能；HT-ICSL 对每一步做标注并按回合蒸馏，RLM-ICSL 则把 rollout 作为 Python 变量，由模型自己决定查看哪些内容。用 gemini-2.5-flash 在 96 个留出任务上测试，最佳技能库把 ALFWorld 从 0.323 提到 0.583、TextCraft 从 0.740 提到 0.844，但 HotPotQA 持平（F1 0.825 vs 0.828）；RLM-ICSL 构建一个 ALFWorld 技能库只需 0.28 美元（HT-ICSL 为 5.62 美元），在 ReAct 下得分更高（0.469 vs 0.385）；ICSL 变体在 6 组对比中有 5 组领先 Training-Free GRPO 和 SkillOpt；在 HotPotQA 上只给技能标题反而比给完整技能正文更好。"
+      },
+      "metric": {
+        "en": "ALFWorld 0.323 → 0.583; TextCraft 0.740 → 0.844; HotPotQA flat; $0.28 vs $5.62 per library",
+        "zh": "ALFWorld 0.323 → 0.583；TextCraft 0.740 → 0.844；HotPotQA 持平；每个技能库 0.28 vs 5.62 美元"
+      },
+      "pills": [
+        {
+          "en": "ALFWorld success",
+          "zh": "ALFWorld 成功率",
+          "value": "0.323 → 0.583",
+          "tone": "up"
+        },
+        {
+          "en": "TextCraft success",
+          "zh": "TextCraft 成功率",
+          "value": "0.740 → 0.844",
+          "tone": "up"
+        },
+        {
+          "en": "HotPotQA F1",
+          "zh": "HotPotQA F1",
+          "value": "0.828 → 0.825",
+          "tone": "flat"
+        },
+        {
+          "en": "ALFWorld library cost (RLM vs HT)",
+          "zh": "ALFWorld 技能库成本（RLM vs HT）",
+          "value": "$0.28 vs $5.62",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.23799",
+      "authors": "Avishek Biswas, Lukas Judith, Suraj Narayanan Sasikumar (Socialtrait AI)",
+      "handle": "@neural_avb",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.23799"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/socialtrait/icsl-skill-distill"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/neural_avb"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/neural_avb/status/2133156284912595122"
+        },
+        {
+          "zh": "X 链接帖",
+          "en": "X Post (links)",
+          "url": "https://x.com/neural_avb/status/2133156304491614715"
+        }
+      ]
+    },
+    {
+      "id": "artrl-adaptively-rewriting-tasks-online-agentic-rl-2612-21970",
+      "edition": "2026-12-16",
+      "tags": [
+        "co-evolution",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "ArtRL (Berkeley × Meta Superintelligence Labs × Princeton): A Coding Agent That Rewrites RL Training Tasks From the Policy's Rollouts Nearly Doubles Terminal-Bench Gains",
+        "zh": "ArtRL（Berkeley × Meta Superintelligence Labs × Princeton）：让编码 agent 根据策略的 rollout 在线改写 RL 训练任务，Terminal-Bench 提升幅度接近翻倍"
+      },
+      "short_title": {
+        "en": "ArtRL: rewriting RL tasks online",
+        "zh": "ArtRL：在线改写 RL 训练任务"
+      },
+      "why": {
+        "en": "Letting a coding agent rewrite each agentic RL task as soon as it stops teaching, using the policy's own rollouts to decide whether to add scaffolding or make it harder, keeps training at the edge of the model's ability and roughly doubles the gain of RL on fixed tasks, because a fixed task set quickly splits into tasks that are always solved or never solved and stops giving any learning signal.",
+        "zh": "一旦某个 agentic RL 任务不再提供学习信号，就让编码 agent 依据策略自己的 rollout 改写它（加脚手架降难度，或加真实需求升难度），能让训练始终停在模型能力的边缘，把固定任务 RL 的提升大约翻倍；原因是固定任务集很快会分化为“总能解”和“总解不了”两类，从而不再产生学习信号。"
+      },
+      "what": {
+        "en": "In agentic RL on long-horizon terminal tasks, a growing share of fixed training tasks become trivially solved while the rest stay out of reach, so neither gives gradient and performance plateaus.",
+        "zh": "在长周期终端任务上的 agentic RL 中，越来越多的固定训练任务变得轻而易举，其余的又始终够不着，两者都不产生梯度，性能于是停滞。"
+      },
+      "how": {
+        "en": "When a task's rollout group all passes or all fails, a coding agent (Claude Opus 5.5 by default) reads the traces and rewrites the instruction, environment, reference solution and verifier, guided by a two-level memory of the task's history and the policy's results on other tasks; a second agent writes the verifier blind to the solution, and refreshes run asynchronously beside the RL engine at about 5% extra cost. With RL alone on 1,235 seed tasks, Qwen3.5-9B went from 22.2% to 40.2% on Terminal-Bench 2.1 versus 31.0% for fixed-task RL (35B-A3B: 46.1% vs 39.6%; 122B-A10B: 56.0% vs 50.8%), led fixed-task RL by 5–11 points under four unseen harnesses (Codex 31.2% vs 20.4%), tried to cheat on 4.2% of Impossible-LiveCodeBench tasks vs 10.7%, and fell to 32.6% when the rewriter saw only pass counts instead of rollouts; code is open.",
+        "zh": "当某任务的一组 rollout 全部通过或全部失败时，编码 agent（默认 Claude Opus 5.5）读取轨迹，改写指令、环境、参考解和验证器，并参考两级记忆（该任务的修订历史与策略在其他任务上的表现）；另一个 agent 在看不到参考解的情况下编写验证器；任务刷新与 RL 引擎异步并行，额外成本约 5%。仅用 RL、1,235 个种子任务，Qwen3.5-9B 在 Terminal-Bench 2.1 上从 22.2% 提到 40.2%，固定任务 RL 为 31.0%（35B-A3B：46.1% vs 39.6%；122B-A10B：56.0% vs 50.8%）；在四个训练中未见过的 harness 下领先固定任务 RL 5–11 分（Codex 31.2% vs 20.4%）；在 Impossible-LiveCodeBench 上尝试作弊的比例为 4.2%，固定任务 RL 为 10.7%；若改写者只看通过次数、看不到 rollout，成绩降到 32.6%；代码已开源。"
+      },
+      "metric": {
+        "en": "Terminal-Bench 2.1 (Qwen3.5-9B): 22.2% → 40.2% vs 31.0% fixed-task RL",
+        "zh": "Terminal-Bench 2.1（Qwen3.5-9B）：22.2% → 40.2%，固定任务 RL 为 31.0%"
+      },
+      "pills": [
+        {
+          "en": "Qwen3.5-9B TB 2.1",
+          "zh": "Qwen3.5-9B TB 2.1",
+          "value": "40.2% vs 31.0%",
+          "tone": "up"
+        },
+        {
+          "en": "Qwen3.5-122B-A10B TB 2.1",
+          "zh": "Qwen3.5-122B-A10B TB 2.1",
+          "value": "56.0% vs 50.8%",
+          "tone": "up"
+        },
+        {
+          "en": "Cheat attempts",
+          "zh": "作弊尝试率",
+          "value": "4.2% vs 10.7%",
+          "tone": "up"
+        },
+        {
+          "en": "Extra cost",
+          "zh": "额外成本",
+          "value": "~5%",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.21970",
+      "authors": "Yichuan Wang, Zhifei Li, Shuhua Yu, … Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez (UC Berkeley, Meta Superintelligence Labs, Princeton)",
+      "handle": "@YichuanM",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.21970"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/facebookresearch/ArtRL"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project page",
+          "url": "https://ArtRL.ai"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/YichuanM"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/YichuanM/status/2132917764667138186"
+        },
+        {
+          "zh": "X 链接帖",
+          "en": "X Post (links)",
+          "url": "https://x.com/YichuanM/status/2132917887618941194"
+        }
+      ]
+    },
     {
       "id": "ps-harness-prompt-scientist-2612-22663",
       "edition": "2026-12-15",
