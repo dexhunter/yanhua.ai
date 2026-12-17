@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-17",
+      "date": "2026-12-17",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-17",
+        "en": "17 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-16",
       "date": "2026-12-16",
       "slot": "",
@@ -557,6 +566,413 @@
     }
   ],
   "items": [
+    {
+      "id": "navrsi-multi-objective-rsi-agent-harnesses-2612-25663",
+      "edition": "2026-12-17",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "NavRSI: Self-Improving Harness Search Can Cut Tokens and Tool Calls Without Losing Accuracy, If It Tracks a Pareto Frontier and Remembers Which Edits Hurt Which Objective",
+        "zh": "NavRSI：只要跟踪 Pareto 前沿、并记住每次修改对哪个目标有害，自改进 harness 搜索就能在不掉精度的前提下省 token、省工具调用"
+      },
+      "short_title": {
+        "en": "NavRSI: multi-objective harness self-improvement",
+        "zh": "NavRSI：多目标 harness 自改进"
+      },
+      "why": {
+        "en": "Harness search that optimizes several goals at once (success, safety, tokens, tool calls) works much better when it picks which goal to fix from the current Pareto frontier and consults a running log of which past edits helped or hurt each goal, because otherwise proposers neglect the weak objectives and only about half their targeted edits actually improve the target.",
+        "zh": "同时优化多个目标（成功率、安全、token、工具调用）的 harness 搜索，如果根据当前 Pareto 前沿来决定先修哪个目标，并参考一份记录“过去哪些修改帮了或伤了哪个目标”的经验库，效果会好很多；否则 proposer 会忽视弱目标，而且有针对性的修改只有大约一半真的改善了目标。"
+      },
+      "what": {
+        "en": "Existing self-improving harness methods mostly chase task success, so token use and tool-call cost go unoptimized and, under several objectives, utility can even collapse (in one case by 50% versus the starting harness); even when told which objective to improve, only 59% of proposed edits improved it, and only 17% for safety.",
+        "zh": "现有的自改进 harness 方法大多只追求任务成功率，token 消耗和工具调用成本基本没被优化；多目标时效用甚至会崩（某个例子比初始 harness 掉了 50%）；即使明确告诉它要改哪个目标，也只有 59% 的修改真正改善了该目标，安全目标只有 17%。"
+      },
+      "how": {
+        "en": "NavRSI keeps the model, tools and evaluator fixed and lets Claude Code (Opus 5.5) rewrite five harness hooks (system prompt, context, pre-tool, post-tool, final answer); each round it takes a high-contribution harness on the frontier and works on its weakest objective or an uncovered trade-off, pilot-screens candidates, and updates a small NavSkill base distilled from successful and failed attempts. Under matched optimization-token budgets across AgentDyn, DTAP, Terminal-Bench 2.0 and SWE-bench Verified with five backbones, it had the best overall score on all five models on AgentDyn and Terminal-Bench 2.0 and on three of five on SWE-bench (up to +63% and +138% over the base harness); on SWE-bench with Gemini-4-Argon it matched Meta-Harness's resolve rate with 43% fewer tokens and 26% fewer tool calls, and ablating either the guidance or NavSkill lowered scores; Caveats: much of the gain is cost rather than accuracy, a plain best-of-N baseline ties its Terminal-Bench utility on some backbones, and the paper links no code.",
+        "zh": "NavRSI 固定模型、工具和评测器，让 Claude Code（Opus 5.5）改写五个 harness hook（系统提示、上下文、工具调用前、工具调用后、最终回答）；每轮从前沿上挑一个贡献大的 harness，针对它最弱的目标或前沿尚未覆盖的权衡区域去改，先做小规模试筛，再把成功与失败的经验提炼进一个小型 NavSkill 库。在 AgentDyn、DTAP、Terminal-Bench 2.0 和 SWE-bench Verified 上、五个基座模型、相同优化 token 预算下，它在 AgentDyn 和 Terminal-Bench 2.0 的五个模型上总分全部第一，SWE-bench 上五个中三个第一（比基础 harness 最高提升 63% 和 138%）；在 SWE-bench + Gemini-4-Argon 上，它与 Meta-Harness 的解决率持平，但 token 少 43%、工具调用少 26%；去掉前沿引导或 NavSkill 都会降分；注意：大部分收益来自成本而非准确率；在部分基座上，朴素的 best-of-N 基线在 Terminal-Bench 效用上与它打平；论文未给出代码。"
+      },
+      "metric": {
+        "en": "SWE-bench (Gemini-4-Argon): same resolve rate as Meta-Harness, −43% tokens, −26% tool calls",
+        "zh": "SWE-bench（Gemini-4-Argon）：解决率与 Meta-Harness 持平，token −43%，工具调用 −26%"
+      },
+      "pills": [
+        {
+          "en": "Tokens vs Meta-Harness (SWE-bench)",
+          "zh": "相对 Meta-Harness 的 token（SWE-bench）",
+          "value": "−43%",
+          "tone": "up"
+        },
+        {
+          "en": "Tool calls vs Meta-Harness",
+          "zh": "相对 Meta-Harness 的工具调用",
+          "value": "−26%",
+          "tone": "up"
+        },
+        {
+          "en": "Overall score vs base (TB2 / SWE)",
+          "zh": "总分相对基础 harness（TB2 / SWE）",
+          "value": "up to +63% / +138%",
+          "tone": "up"
+        },
+        {
+          "en": "Targeted edits that improve safety (prior methods)",
+          "zh": "以往方法中真正改善安全的针对性修改",
+          "value": "17%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.25663",
+      "authors": "Chengzhi Liu, Zhuo Liu, Yichen Guo, Yanqing Liu, Yuxiang Lai, Zhen Zhang, Xin Yu, Yuzhe Yang, Xin Eric Wang",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.25663"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2133575953712636080"
+        }
+      ]
+    },
+    {
+      "id": "agensh-1-5-multi-agent-harness-pareto-2612-26966",
+      "edition": "2026-12-17",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Agensh 1.5 (Microsoft Research): Retiring Agents and Replacing Them with Fresh Ones Lets a 16-Agent Team Beat One Agent on Both Cost and Pass Rate at the Same 96 Agent-Hours",
+        "zh": "Agensh 1.5（微软研究院）：让 agent 自己决定何时“退休”并由新 agent 接班，同样 96 agent-小时下，16 个 agent 的团队在成本和通过率上都胜过单个 agent"
+      },
+      "short_title": {
+        "en": "Agensh 1.5: self-retiring multi-agent coding harness",
+        "zh": "Agensh 1.5：会自行“退休”的多 agent 编程 harness"
+      },
+      "why": {
+        "en": "Splitting a fixed agent-hour budget across a self-organizing team of 16 agents pushes the cost-performance frontier past a single agent on very long coding tasks, and the 1.5 update works mainly because agents that retire and hand their state to fresh replacements stop anchoring on the first area they claimed.",
+        "zh": "在超长编程任务上，把固定的 agent-小时预算分给 16 个自组织 agent，能把成本-性能前沿推到单 agent 之外；1.5 版本的提升主要来自：agent 完成后退休、把状态交给全新的接班 agent，从而不再死守最初认领的那一块。"
+      },
+      "what": {
+        "en": "Long-horizon software tasks such as rebuilding FFmpeg or pandoc from scratch take dozens of agent-hours, and long-lived agents tend to keep polishing their first sub-task while more critical work elsewhere is ignored.",
+        "zh": "像从零重建 FFmpeg 或 pandoc 这样的长周期软件任务需要几十个 agent-小时，而长寿命的 agent 往往一直打磨最先认领的子任务，忽略了其他更关键的工作。"
+      },
+      "how": {
+        "en": "Agensh has no central orchestrator: every agent gets the same prompt, claims sub-tasks, merges into a shared Gitea repo and talks on Mattermost; 1.5 adds a self-organized lifecycle (an agent commits, publishes findings to shared context and retires, and the harness starts a fresh agent from the team's current state) plus cross-ownership suggestions that the owner must adopt or answer. On the five hardest ProgramBench tasks with Claude Opus 5.5 (Claude Code) and GPT 6.1 Sol (Codex), every averaged frontier point after the first checkpoints came from the 16-agent team (16×6h vs 1×96h); with Opus 5.5, version 1.5 reached 75.7% test pass at $2,140 per task versus 75.0% at $2,542 for 1.0, and on the 20 hardest DeepSWE tasks with 8 agents it reached 43.3% versus 33.3% (3 seeds); The 4-page technical report has few tasks and no variance analysis for ProgramBench, and runs cost thousands of dollars per task; code is at microsoft/Agensh.",
+        "zh": "Agensh 没有中央调度者：所有 agent 拿到同一个提示，自行认领子任务，合并到共享 Gitea 仓库，并在 Mattermost 上交流；1.5 新增了自组织生命周期（agent 提交代码、把发现写入共享上下文后退休，harness 从团队当前状态启动一个全新 agent），以及跨归属的“建议”机制，负责人必须采纳或说明理由。在 ProgramBench 最难的五个任务上（Claude Opus 5.5 + Claude Code、GPT 6.1 Sol + Codex），除最初几个检查点外，平均前沿上的每一点都来自 16 agent 团队（16×6 小时 vs 1×96 小时）；用 Opus 5.5 时 1.5 版达到 75.7% 测试通过率、每任务 $2,140，1.0 版为 75.0%、$2,542；在 DeepSWE 最难的 20 个任务上用 8 个 agent，43.3% 对 33.3%（3 个种子）；这份 4 页技术报告任务数少、ProgramBench 没有方差分析，且每个任务花费数千美元；代码在 microsoft/Agensh。"
+      },
+      "metric": {
+        "en": "Opus 5.5: 75.7% at $2,140/task (v1.5) vs 75.0% at $2,542 (v1.0); DeepSWE-20, 8 agents: 43.3% vs 33.3%",
+        "zh": "Opus 5.5：75.7%、$2,140/任务（1.5）对 75.0%、$2,542（1.0）；DeepSWE-20、8 agent：43.3% 对 33.3%"
+      },
+      "pills": [
+        {
+          "en": "ProgramBench pass (Opus 5.5, v1.5)",
+          "zh": "ProgramBench 通过率（Opus 5.5，1.5 版）",
+          "value": "75.7%",
+          "tone": "up"
+        },
+        {
+          "en": "Cost per task v1.0 → v1.5",
+          "zh": "每任务成本 1.0 → 1.5",
+          "value": "$2,542 → $2,140",
+          "tone": "up"
+        },
+        {
+          "en": "DeepSWE-20, 8 agents",
+          "zh": "DeepSWE-20，8 个 agent",
+          "value": "33.3% → 43.3%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.26966",
+      "authors": "Ting Song, Zhihao Zhan, Li Dong, Shundi Wu, Maoquan Wang, Hanze Dong, Xinxing Xu, Shaohan Huang, Rao Fu, Shengyu Fu, Yan Xia, Furu Wei (Microsoft Research)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.26966"
+        },
+        {
+          "zh": "GitHub",
+          "en": "GitHub",
+          "url": "https://github.com/microsoft/Agensh"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2133599358574809354"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-claude-conjectures-agentic-discovery-2026-12-17",
+      "edition": "2026-12-17",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Claude Conjectures (Anthropic): Thousands of Self-Organizing Claude Agents Mined Public Genomic Data into 2.3 Million Leads, 270 Curated Conjectures and Four Wet-Lab Confirmations",
+        "zh": "Claude Conjectures（Anthropic）：数千个自组织 Claude agent 从公开基因组数据中挖出 230 万条线索，整理出 270 条猜想，其中 4 条已被湿实验初步证实"
+      },
+      "short_title": {
+        "en": "Claude Conjectures: agent swarms proposing biology",
+        "zh": "Claude Conjectures：agent 群体提出生物学猜想"
+      },
+      "why": {
+        "en": "Large teams of Claude agents given raw biological data and only a loose brief (find anything novel that would change biology) can generate testable, high-quality conjectures at scale, because agents critique, literature-check, reproduce and rate each other's leads before humans see them, and the yield of top-rated leads per token rose about 50-fold across six model generations.",
+        "zh": "给大批 Claude agent 原始生物数据和一个很宽泛的任务（找出任何会改变生物学认知的新东西），就能大规模产出可检验的高质量猜想，原因在于 agent 会先互相批评、查文献、复现并打分，再交给人类；而且每个 token 产出的高分线索在六代模型间增长了约 50 倍。"
+      },
+      "what": {
+        "en": "Public genomes, proteomes and predicted structures have outgrown the expert judgment needed to interpret them, and in biology most claims can only be confirmed by slow experiments, so an agent has to judge on its own which hypotheses are worth testing.",
+        "zh": "公开的基因组、蛋白质组和预测结构数据增长太快，已经超出了专家能解读的范围；而生物学中大多数结论只能靠缓慢的实验验证，所以 agent 必须自己判断哪些假设值得检验。"
+      },
+      "how": {
+        "en": "Agents ran open-ended campaigns over ~600 billion bases of raw DNA (“genome gazing”, reading up to 64 kb windows without tools), a published repeat-array protein database, and an all-by-all comparison of 2.27 million protein structures using VIA-align, a new open-source aligner the agents helped build; ~2.3M leads were filtered by agent critique to ~60,000 forum posts, ~2,000 got human engagement and 270 were curated. Anthropic's lab has preliminary support for four, including a new family of RNA-guided nucleases and self-splicing inteins in animals; benchmarking shows discovery can run without human input, 100 agents for 24 hours match an estimated two months of one agent, and the newest internal model restated the central claim of hidden conjectures in 99.7% of rederivation attempts; The catalog is open with up to $100M in grants, but the remaining conjectures are untested and the scaling numbers come from Anthropic's own internal models.",
+        "zh": "agent 在三类数据上做开放式探索：约 6000 亿碱基的原始 DNA（“genome gazing”，不借助工具直接读最长 64 kb 的序列窗口）、一个已发表的重复阵列蛋白数据库，以及用 agent 参与开发的开源比对工具 VIA-align 对 227 万个蛋白结构做全对全比对；约 230 万条线索经 agent 互评筛到约 6 万条论坛帖，人类深入参与约 2000 条，最终整理出 270 条猜想。Anthropic 自己的实验室已对其中 4 条获得初步支持，包括一类新的 RNA 引导核酸酶和动物中的自剪接 intein；基准测试显示发现过程可以完全无人参与，100 个 agent 跑 24 小时约等于单个 agent 两个月，最新内部模型在“隐藏猜想再推导”测试中 99.7% 能说出核心结论；目录已公开并提供最高 1 亿美元资助，但其余猜想尚未经实验验证，扩展规律的数据也来自 Anthropic 的内部模型。"
+      },
+      "metric": {
+        "en": "~2.3M leads → 270 conjectures → 4 with preliminary wet-lab support; top leads per token ~50× across six models",
+        "zh": "约 230 万线索 → 270 条猜想 → 4 条获湿实验初步支持；高分线索/token 在六代模型间约 50 倍"
+      },
+      "pills": [
+        {
+          "en": "Leads generated",
+          "zh": "产生的线索",
+          "value": "~2.3M",
+          "tone": "up"
+        },
+        {
+          "en": "Curated conjectures",
+          "zh": "整理出的猜想",
+          "value": "270",
+          "tone": "up"
+        },
+        {
+          "en": "Preliminary wet-lab support",
+          "zh": "湿实验初步支持",
+          "value": "4",
+          "tone": "up"
+        },
+        {
+          "en": "Top leads per token across 6 models",
+          "zh": "六代模型高分线索/token",
+          "value": "~50×",
+          "tone": "up"
+        }
+      ],
+      "authors": "Peter H. Yoon, Jonah Kallenbach, Tianyi Peng, Raul S. Molina, … Eric Kauderer-Abrams, Matthew G. Durrant, Nicholas T. Perry (Anthropic)",
+      "handle": "@AnthropicAI",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://www.anthropic.com/conjectures"
+        },
+        {
+          "zh": "技术论文",
+          "en": "Technical paper",
+          "url": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf"
+        },
+        {
+          "zh": "猜想目录",
+          "en": "Catalog",
+          "url": "https://conjectures.claude.com/"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/AnthropicAI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/AnthropicAI/status/2133613460378243115"
+        },
+        {
+          "zh": "X 原帖（论文）",
+          "en": "X Post (paper)",
+          "url": "https://x.com/AnthropicAI/status/2133613472479064284"
+        }
+      ]
+    },
+    {
+      "id": "aisle-ai-scientists-last-exam-2612-09490",
+      "edition": "2026-12-17",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "AISLE: AI Scientists That Hit 87% in Simulation Succeed Only 7% of the Time on Real Lab Hardware, Because Simulators Leave Out Saturation and Measurement Noise",
+        "zh": "AISLE：在模拟中成功率 87% 的 AI 科学家，到了真实实验硬件上只有 7%，因为模拟器缺少饱和与测量噪声"
+      },
+      "short_title": {
+        "en": "AISLE: real wet-lab exam for AI scientists",
+        "zh": "AISLE：给 AI 科学家的真实湿实验考试"
+      },
+      "why": {
+        "en": "Scores from deterministic simulators rank AI scientists plausibly but badly overstate lab readiness: once a robot runs the experiment and a real instrument grades it, success collapses, agents violate safety constraints and none diagnose a hidden hardware fault, because simulated readings are always trustworthy and real ones are not.",
+        "zh": "确定性模拟器给出的分数能大致给 AI 科学家排序，但严重高估了它们在实验室的能力：一旦由机器人执行实验、真实仪器打分，成功率就崩了，agent 会违反安全约束，也没有一个能诊断出被悄悄改动的硬件故障，原因是模拟读数永远可信，而真实读数不是。"
+      },
+      "what": {
+        "en": "Most AI-scientist benchmarks return the same answer to the same question, so they cannot tell whether a model can learn from noisy, drifting, physically measured feedback in a closed loop.",
+        "zh": "大多数 AI 科学家基准对同一个问题总是返回同样的答案，因此无法判断模型能否在闭环中从有噪声、会漂移的真实物理测量里学习。"
+      },
+      "how": {
+        "en": "AISLE connects automated labs across 12 laboratories (UNSW, EPFL, Berkeley, Toronto, BEARS and others) so that each model's proposed experiment is executed by a robot and measured by an instrument, covering optimization, safety, adaptive robustness and multimodal spectral reasoning over 4,303 real experiments and 49,033 minutes. On comparable colour-matching tasks success fell from 87% in simulation to 7% on hardware (every model's first recipe saturated the plate reader); in simulated safety tests 73% of runs that reached the target crossed the forbidden zone and 35% violated it on the very first proposal; after a hidden liquid-handler drift 62% of runs recovered the target but none identified an instrument fault; Model rankings were preserved (Spearman 0.87) but compressed, no model led across tasks and single-run successes often failed to replicate; tasks and code are at MasterAI-EAM/ai-scientists-last-exam.",
+        "zh": "AISLE 把 12 个实验室（UNSW、EPFL、伯克利、多伦多大学、BEARS 等）的自动化平台连起来，模型提出的实验由机器人执行、仪器测量，涵盖优化、安全、自适应鲁棒性和多模态光谱推理，共 4,303 次真实实验、49,033 分钟。在可比的调色任务上，成功率从模拟中的 87% 降到硬件上的 7%（每个模型的第一个配方都让酶标仪读数饱和）；模拟安全测试中，到达目标的运行有 73% 至少一次越过禁区，35% 的运行第一步就违规；悄悄引入液体处理器漂移后，62% 的运行重新达到目标，但没有一个识别出仪器故障；模型排序大体保持（Spearman 0.87）但被压缩，没有模型在所有任务上领先，单次成功也常常无法复现；任务与代码见 MasterAI-EAM/ai-scientists-last-exam。"
+      },
+      "metric": {
+        "en": "Colour-matching success: 87% simulated → 7% physical; 73% of target-reaching runs violated safety; 0 diagnosed the hardware fault",
+        "zh": "调色任务成功率：模拟 87% → 实物 7%；到达目标的运行 73% 违反安全约束；0 个诊断出硬件故障"
+      },
+      "pills": [
+        {
+          "en": "Optimization success, sim → bench",
+          "zh": "优化成功率，模拟 → 实物",
+          "value": "87% → 7%",
+          "tone": "down"
+        },
+        {
+          "en": "Target-reaching runs that crossed the safety zone",
+          "zh": "到达目标但越过安全禁区的运行",
+          "value": "73%",
+          "tone": "down"
+        },
+        {
+          "en": "Runs that diagnosed the hidden fault",
+          "zh": "诊断出隐藏故障的运行",
+          "value": "0%",
+          "tone": "down"
+        },
+        {
+          "en": "Real experiments",
+          "zh": "真实实验数",
+          "value": "4,303",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.09490",
+      "authors": "Gan Zhang, Xu Huang, Hubert He, JiaEn Yee, … Tong Xie, Philippe Schwaller, Alán Aspuru-Guzik and others (UNSW, EPFL, UC Berkeley, BEARS, University of Toronto, …)",
+      "handle": "@0xTongXie",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.09490"
+        },
+        {
+          "zh": "项目主页",
+          "en": "Project",
+          "url": "https://aisle.science/"
+        },
+        {
+          "zh": "GitHub",
+          "en": "GitHub",
+          "url": "https://github.com/MasterAI-EAM/ai-scientists-last-exam"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/0xTongXie"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/0xTongXie/status/2133352019255787647"
+        }
+      ]
+    },
+    {
+      "id": "transformers-learn-in-context-harness-optimization-2612-20328",
+      "edition": "2026-12-17",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Transformers Learn to Optimize In-Context Harnesses: A Proof That a Trained Proposer Can Learn an Accelerated Harness-Revision Rule from Execution Traces Alone",
+        "zh": "Transformer 能学会优化 in-context harness：理论证明，训练出的 proposer 仅凭执行轨迹就能学到加速的 harness 修订规则"
+      },
+      "short_title": {
+        "en": "Theory of learned in-context harness optimization",
+        "zh": "in-context harness 优化的学习理论"
+      },
+      "why": {
+        "en": "In a simplified linear model, a Transformer proposer trained only on recorded execution traces provably learns to revise a frozen model's harness at the optimal accelerated (Chebyshev) rate without being told the problem's spectrum, and the loop fixes a bias under covariate shift that adding more demonstrations cannot, but the guarantees do not yet cover text prompts, tools or nonlinear models.",
+        "zh": "在一个简化的线性模型里，只用执行轨迹训练的 Transformer proposer 可以被证明学会以最优加速（Chebyshev）速率修订冻结模型的 harness，而且不需要知道问题的谱；这个闭环还能纠正协变量偏移下的偏差，而单纯增加示例做不到；不过这些保证还不涵盖文本提示、工具或非线性模型。"
+      },
+      "what": {
+        "en": "Automated harness optimization works empirically, but there was no theory of whether a learned model can itself acquire a good rule for revising a harness from execution feedback.",
+        "zh": "自动 harness 优化在实践中有效，但此前没有理论回答：一个学习出来的模型能否从执行反馈中自己学到好的 harness 修订规则。"
+      },
+      "how": {
+        "en": "The harness is the set of demonstrations placed before each query of a frozen linear-attention in-context learner for linear regression; a linear-attention proposer writes each new context from earlier contexts and their traces, round by round. The authors prove that gradient flow on the proposer converges globally and exponentially each round and reaches the accelerated rate in the number of evaluations, that extra trained layers adapt each harness to its task without more evaluations under a spectral condition, and that the loop corrects the frozen executor's bias under covariate shift; Evidence is controlled numerical tests of the theorems (for example d=5 over 8,000 tasks), not language-model benchmarks, and the authors list the linear, real-valued setting as the main limit.",
+        "zh": "这里的 harness 是放在冻结的线性注意力 in-context learner（做线性回归）每个查询前的一组示例；一个线性注意力 proposer 逐轮根据之前的上下文和执行轨迹写出新的上下文。作者证明：proposer 上的梯度流每一轮都全局指数收敛，并在评估次数上达到加速速率；在一个谱条件下，额外训练的层能在不增加评估的情况下让 harness 适配各自任务；该闭环还能纠正冻结执行器在协变量偏移下的偏差；证据是对定理的受控数值实验（如 d=5、8000 个任务），而非语言模型基准；作者也把线性、实值的设定列为主要局限。"
+      },
+      "metric": {
+        "en": "Proved: global exponential convergence per round and the accelerated Chebyshev rate without knowing the spectrum (controlled tests only)",
+        "zh": "已证明：每轮全局指数收敛，且不知道谱也能达到 Chebyshev 加速速率（仅受控实验）"
+      },
+      "pills": [
+        {
+          "en": "Evidence type",
+          "zh": "证据类型",
+          "value": "Theory + controlled tests",
+          "tone": "neutral"
+        },
+        {
+          "en": "Rate in evaluations",
+          "zh": "评估次数上的速率",
+          "value": "Accelerated (Chebyshev)",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.20328",
+      "authors": "Wei Huang, Mingyuan Bai, Atsushi Nitanda, Taiji Suzuki (RIKEN AIP, ISM, A*STAR CFAR, NTU, University of Tokyo)",
+      "handle": "@btreetaiji",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.20328"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/btreetaiji"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/btreetaiji/status/2133490121043292592"
+        },
+        {
+          "zh": "作者 X 主页",
+          "en": "Author X Profile",
+          "url": "https://x.com/WeiHuang_USTC"
+        },
+        {
+          "zh": "作者 X 原帖",
+          "en": "Author X Post",
+          "url": "https://x.com/WeiHuang_USTC/status/2132674735322669513"
+        }
+      ]
+    },
     {
       "id": "anchoropt-structured-runtime-harness-optimization-2612-25069",
       "edition": "2026-12-16",
