@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-18",
+      "date": "2026-12-18",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-18",
+        "en": "18 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-17",
       "date": "2026-12-17",
       "slot": "",
@@ -566,6 +575,406 @@
     }
   ],
   "items": [
+    {
+      "id": "what-do-additional-agents-buy-sas-vs-mas-2612-28759",
+      "edition": "2026-12-18",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "What Do Additional Agents Buy? (Cambridge × Google Cloud AI): On Modern Backbones, an Optimized Single-Agent Harness Matches or Beats Every Multi-Agent System at Up to 3× Lower Cost and Latency",
+        "zh": "What Do Additional Agents Buy?（剑桥 × Google Cloud AI）：在现代基座模型上，经过优化的单智能体 harness 在同等算力下持平或击败所有多智能体系统，且成本和延迟最高低 3 倍"
+      },
+      "short_title": {
+        "en": "Cambridge × Google: single-agent vs multi-agent harnesses",
+        "zh": "剑桥 × Google：单智能体与多智能体 harness 对照"
+      },
+      "why": {
+        "en": "On frontier backbones (Claude Sonnet 5 and Gemini 3.8 Flash), optimizing a single-agent harness matches or beats every multi-agent system tested at equal test-time compute—at up to 3× lower cost and median latency—because most multi-agent gains come from the workflow and extra compute rather than separate context windows, which add handoff losses and prompt-cache misses.",
+        "zh": "在前沿基座模型（Claude Sonnet 5 与 Gemini 3.8 Flash）上，在同等测试时算力下优化单智能体 harness，效果持平或超过所有被测多智能体系统，且成本与中位延迟最高低 3 倍；因为多智能体的多数收益其实来自工作流本身与额外算力，而非拆分上下文窗口——拆分窗口反而引入交接损耗和 prompt cache 未命中。"
+      },
+      "what": {
+        "en": "Multi-agent systems are widely assumed to outperform single agents via role specialization and fresh context windows, yet few studies compare an optimized multi-agent system against an equally optimized single agent under matched test-time compute.",
+        "zh": "业界普遍认为多智能体能靠角色分工和干净上下文战胜单智能体，但很少有研究在同等优化预算和测试时算力下，把优化后的多智能体与同样优化过的单智能体做严格对照。"
+      },
+      "how": {
+        "en": "The authors compare automatically optimized (including SAS-only versus MAS-permitted code-editing GEPA and AutoSaddler) and hand-designed SAS and MAS across AutomationBench, BBEH, BrowseComp-Plus, SWE-bench Lite, WideSearch, ADRS, and SkyDiscover on Claude Sonnet 4.6 and 5, Gemini 3.8 Flash, and Qwen3-235B. When GEPA could build either design, 35.0% of BBEH candidates were MAS yet only 1 of 24 searches returned one (and 1 of 28 on BrowseComp-Plus); on SWE-bench Lite (Sonnet 4.6), an optimized SAS beat HyperAgent 66.2% versus 60.0% at $0.87 versus $1.29 per instance, and on WideSearch a single-context Notebook SAS beat Optimized A-MapReduce on all four models (52.3% versus 49.0% Row F1 at $2.64 versus $8.53 on Gemini 3.8 Flash), with MAS winning only on older or weaker backbones (Sonnet 4.6, Qwen3-235B) where fresh subagent contexts prevent early stopping.",
+        "zh": "作者在 AutomationBench、BBEH、BrowseComp-Plus、SWE-bench Lite、WideSearch、ADRS 和 SkyDiscover 上，用 Claude Sonnet 4.6/5、Gemini 3.8 Flash 与 Qwen3-235B 系统对比了自动优化（含仅限 SAS 与允许 MAS 的代码编辑 GEPA、AutoSaddler）及手工设计的单/多智能体。允许 GEPA 自由构造 MAS 时，BBEH 候选中有 35.0% 是 MAS，但 24 次搜索里仅 1 次最终选出 MAS（BrowseComp-Plus 为 28 次仅 1 次）；在 SWE-bench Lite（Sonnet 4.6）上，优化后的 SAS 以 66.2% 对 60.0% 击败 HyperAgent，单题成本 0.87 美元对 1.29 美元；在 WideSearch 上，单上下文 Notebook SAS 在全部四个模型上都击败优化后的 A-MapReduce（例如 Gemini 3.8 Flash 上 Row F1 52.3% 对 49.0%，成本 2.64 美元对 8.53 美元）；MAS 仅在较旧或较弱基座（Sonnet 4.6、Qwen3-235B）上靠新鲜子上下文避免过早停止而占优。"
+      },
+      "metric": {
+        "en": "SWE-bench Lite SAS vs HyperAgent: 66.2% ($0.87) vs 60.0% ($1.29); WideSearch (Gemini 3.8 Flash): 52.3% ($2.64) vs 49.0% ($8.53)",
+        "zh": "SWE-bench Lite：SAS 66.2%（$0.87）vs HyperAgent 60.0%（$1.29）；WideSearch（Gemini 3.8 Flash）：52.3%（$2.64）vs 49.0%（$8.53）"
+      },
+      "pills": [
+        {
+          "en": "SWE-bench Lite (SAS vs HyperAgent)",
+          "zh": "SWE-bench Lite（SAS vs HyperAgent）",
+          "value": "66.2% vs 60.0%",
+          "tone": "up"
+        },
+        {
+          "en": "WideSearch Row F1 (Gemini 3.8 Flash)",
+          "zh": "WideSearch Row F1（Gemini 3.8 Flash）",
+          "value": "52.3% vs 49.0%",
+          "tone": "up"
+        },
+        {
+          "en": "Cost & median latency savings",
+          "zh": "成本与中位延迟降幅",
+          "value": "up to 3×",
+          "tone": "up"
+        },
+        {
+          "en": "GEPA searches returning MAS (BBEH / BrowseComp)",
+          "zh": "GEPA 搜索最终选出 MAS 比例",
+          "value": "1/24 & 1/28",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.28759",
+      "authors": "Max Ruiz Luyten, Rahul Duggal, Tomas Pfister, Mihaela van der Schaar, Jinsung Yoon",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.28759"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2133944381535387959"
+        }
+      ]
+    },
+    {
+      "id": "self-induced-livelock-llm-agent-harnesses-2612-29384",
+      "edition": "2026-12-18",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Self-Induced Livelock in LLM Agent Harnesses (CMU × SFSU): Context Compaction Alone Can Trap Even a Perfect Cooperative Agent in Infinite Token-Burning Loops",
+        "zh": "LLM Agent Harness 中的自诱发活锁（CMU × SFSU）：仅上下文压缩机制本身就能把完全配合的编程智能体锁进无限烧 token 的死循环"
+      },
+      "short_title": {
+        "en": "Self-induced livelock in coding-agent compaction",
+        "zh": "编程智能体上下文压缩的自诱发活锁"
+      },
+      "why": {
+        "en": "Blindly summarizing old turns in a coding-agent harness can trap even a deterministic, fully cooperative agent in an infinite livelock—burning up to 132M input tokens with zero output—because compaction evicts a file the current step still needs, and re-reading it triggers another compaction that evicts another required file.",
+        "zh": "在编程智能体 harness 中盲目对历史轮次做摘要压缩，即使把模型换成完全配合的确定性脚本也会陷入无限活锁——单次运行最高烧掉 1.32 亿输入 token 却零产出——因为压缩会丢掉当前步骤仍需的文件，重新读取该文件又会触发下一次压缩并挤掉另一个必需文件。"
+      },
+      "what": {
+        "en": "Loop-related bug reports across 20 public coding-agent harnesses reached 2,452 of 6,011 filtered issues (more than doubling in share from 2025Q1 to 2026Q3), and even after 46 loop-limit patches users still reported the targeted loop types.",
+        "zh": "作者在 20 个开源编程智能体 harness 的公开 issue 中筛出 6,011 条候选，其中 2,452 条与循环有关（占比从 2025Q1 到 2026Q3 翻倍以上），且在 46 次针对循环上限的修复后，用户仍持续报告同类循环。"
+      },
+      "how": {
+        "en": "By replacing the LLM with a deterministic script that reads missing files and acts immediately once all are present, the authors proved the harness itself causes the cycle—reproducing loops in 6 released harnesses (including Hermes sending 132M input tokens without a result) and prospectively predicting 60 of 62 outcomes from harness code and calibration sizes alone, while real GPT-5-mini on pi looped in 11/40 runs below the predicted compaction threshold versus 0/40 above it. Their proxy governor counts only unseen tool output (at least 64 chars and 10% novel lines) or novel write calls as progress, halting 48/48 held-out scripted loops with 0/48 false stops on control runs and cutting forwarded loop tokens by 86.8%–99.8%, while moving completed work to an external progress file outside the summary let all 20 subgoals finish where summary-only stalled at 8.",
+        "zh": "作者用确定性脚本替换大模型（缺文件就读、集齐立刻写），证明死循环由 harness 本身导致：在 6 个已发布 harness 中稳定复现（Hermes 单次发出 1.32 亿输入 token 无果），仅凭 harness 源码与校准请求大小就事前预测对 62 个设置中的 60 个；在 pi 上用真实 GPT-5-mini 测试时，低于预测压缩阈值有 11/40 陷入活锁，高于阈值则为 0/40。他们设计的代理监督器（governor）仅将未见过的新工具输出（≥64 字符且 ≥10% 新行）或新写入调用计为进展，在留出集上拦下 48/48 个活锁、对 48 个正常对照零误杀，并将循环转发 token 削减 86.8%–99.8%；同时把已完成工作放到摘要外的外部进度文件后，20 个子目标全部完成，而仅靠摘要在 8 个处停滞。"
+      },
+      "metric": {
+        "en": "60/62 prospective loop predictions; governor stops 48/48 loops (0/48 false stops, −86.8% to −99.8% loop tokens)",
+        "zh": "事前预测 60/62；监督器拦截 48/48 活锁（0/48 误杀，循环 token −86.8% 至 −99.8%）"
+      },
+      "pills": [
+        {
+          "en": "Prospective predictions",
+          "zh": "事前预测准确数",
+          "value": "60 / 62",
+          "tone": "up"
+        },
+        {
+          "en": "Held-out loops stopped / false stops",
+          "zh": "留出集活锁拦截 / 误杀",
+          "value": "48/48 · 0/48",
+          "tone": "up"
+        },
+        {
+          "en": "Loop tokens cut by governor",
+          "zh": "监督器削减循环 token",
+          "value": "86.8%–99.8%",
+          "tone": "up"
+        },
+        {
+          "en": "Worst Hermes livelock",
+          "zh": "Hermes 最严重活锁消耗",
+          "value": "132M tokens",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.29384",
+      "authors": "Xin Xu, Yuxiang Liu, Yang Liu, Jiayu Lu",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.29384"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2133945640183029857"
+        }
+      ]
+    },
+    {
+      "id": "capy-swarms-multiplayer-coding-agent-harness-2026-12-17",
+      "edition": "2026-12-18",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Capy Swarms: Rebuilding Coding-Agent Runtimes Around Vertical Trees, Immutable Prompt Prefixes, Shared State, and Blind Second-Model Verification Turns Chaotic Swarms Into 990 Verified Exploits",
+        "zh": "Capy Swarms：围绕垂直树通信、不可变提示前缀、共享状态与跨模型盲验重构编程智能体运行时，将混乱蜂群转化为 990 个经验证的真实漏洞"
+      },
+      "short_title": {
+        "en": "Capy Swarms: multiplayer coding-agent harness",
+        "zh": "Capy Swarms：多人协作编程智能体 harness"
+      },
+      "why": {
+        "en": "Scaling coding agents to hundreds of concurrent workers collapses from single-session runtime assumptions rather than weak models—naive nesting burned over $18,000 across 34,491 subagents for only 2 viable bugs—whereas enforcing runtime vertical trees, immutable prompt prefixes, sandboxed codemode, shared filesystem state, and blind cross-model verification turned 104,397 runs into 990 verified vulnerabilities.",
+        "zh": "把编程智能体扩展到数百并发 worker 时，崩溃根源不是模型不够强，而是单会话运行时假设失效——早期朴素嵌套跑了 34,491 个子智能体、烧掉超 1.8 万美元却只换来 2 个可用漏洞——改用运行时强制垂直树、不可变提示前缀、沙箱 codemode、共享文件系统状态与跨模型盲验后，104,397 次运行产出了 990 个经验证漏洞。"
+      },
+      "what": {
+        "en": "When multi-agent coding fleets push past a dozen workers, chat-stored state, O(N²) cross-talk, git push collisions, prompt-cache invalidation, and self-grading workers cause costs to explode and output quality to collapse (week one produced 142 drafts and zero usable disclosures).",
+        "zh": "当多智能体编程集群超过十几个并发 worker 时，把状态塞进聊天历史、O(N²) 群聊噪音、git 推送冲突、prompt cache 失效以及自我打分会导致成本暴涨、产出归零（第一周生成 142 份草稿但零可用披露）。"
+      },
+      "how": {
+        "en": "Capy's Captain coordinator assigns isolated cloud VMs per crew thread (93% of nested subagents share the parent VM; 8,121 VMs across 104,397 runs), blocks sibling subagent cross-talk while allowing peer crew handoffs (9,191 lateral handoffs), syncs artifacts via Capy Drive and an atomic Issue Board, runs tool loops as TypeScript codemode (cutting Captain model turns by 62% and keeping 46% of raw tool output out of context across 1,679 calls, 91% on the 15 widest sweeps), freezes prompt prefixes (96.95% cache hit rate on 117.9B tokens), and sends frozen reproduction kits with zero finder notes to a fresh VM on a second model family. Across 325 open-source repos over three weeks (435 runs per direct human turn), the swarms found 990 verified vulnerabilities with working PoCs, and 94.6% of returned maintainer verdicts confirmed real bugs.",
+        "zh": "Capy 的 Captain 协调器为每个工作组线程分配隔离云 VM（93% 的嵌套子智能体共享父 VM，104,397 次运行共用 8,121 台 VM），在运行时禁止同级子智能体互发消息而仅允许顶层工作组横向交接（9,191 次），用 Capy Drive 共享文件与原子 Issue Board 管理认领，默认用 TypeScript 沙箱 codemode 批处理工具调用（1,679 次 Captain 调用中减少 62% 模型轮次、过滤 46% 原始输出，最宽 15 次扫描达 91%），冻结提示前缀使 117.9B token 的缓存命中率达 96.95%，最后把不含发现者笔记的冻结复现包交给第二模型家族的全新 VM 盲验。三周审计 325 个开源仓库（平均每人工介入 1 轮驱动 435 次运行），共发现 990 个带可运行 PoC 的已验证漏洞，维护者回复确认率为 94.6%。"
+      },
+      "metric": {
+        "en": "990 verified PoCs across 325 repos (94.6% maintainer confirmation); 96.95% cache hit rate; −62% Captain turns via codemode",
+        "zh": "325 仓库 990 个已验证 PoC（维护者确认率 94.6%）；96.95% 缓存命中率；codemode 降 62% 轮次"
+      },
+      "pills": [
+        {
+          "en": "Verified exploits / maintainer confirm",
+          "zh": "已验证漏洞 / 维护者确认率",
+          "value": "990 · 94.6%",
+          "tone": "up"
+        },
+        {
+          "en": "Prompt cache hit rate (117.9B tok)",
+          "zh": "提示缓存命中率（117.9B tok）",
+          "value": "96.95%",
+          "tone": "up"
+        },
+        {
+          "en": "Captain turns cut (codemode)",
+          "zh": "codemode 减少 Captain 轮次",
+          "value": "−62%",
+          "tone": "up"
+        },
+        {
+          "en": "Naive nested burst (34.5k subagents)",
+          "zh": "朴素嵌套爆发（3.45 万子智能体）",
+          "value": "$18k → 2 bugs",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "",
+      "authors": "Capy Team (Scrapybara)",
+      "handle": "@capydotai",
+      "links": [
+        {
+          "zh": "技术博客",
+          "en": "Technical Report",
+          "url": "https://capy.ai/blog/introducing-capy-swarms"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/capydotai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/capydotai/status/2133972355907309693"
+        },
+        {
+          "zh": "评述帖",
+          "en": "Commentary Post",
+          "url": "https://x.com/omarsar0/status/2133977987771199878"
+        }
+      ]
+    },
+    {
+      "id": "lila-qd-nature-as-verifier-autonomous-quantum-dots-2026-12-18",
+      "edition": "2026-12-18",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "Lila-QD (Lila Sciences): Closing an Autonomous Wet-Lab and Millisecond Digital-Lab Loop Beats Frontier Models on Quantum Dot Synthesis at 27% of the Token Cost",
+        "zh": "Lila-QD（Lila Sciences）：用自动化湿实验与毫秒级数字实验室构成闭环，在量子点合成上以 27% 的 token 价格超越前沿大模型"
+      },
+      "short_title": {
+        "en": "Lila-QD: autonomous wet-lab & digital-lab AI scientist",
+        "zh": "Lila-QD：湿实验与数字实验室闭环 AI 科学家"
+      },
+      "why": {
+        "en": "Coupling a scientific reasoning agent to an automated robotic wet lab and a continually updated millisecond-latency 'digital lab' lets Lila-QD substantially outperform frontier LLMs on quantum dot synthesis at roughly a quarter of the token cost, because real physical measurements continually anchor fast simulated exploration across a 100-billion-recipe chemical space.",
+        "zh": "将科学推理智能体与自动化机器人湿实验室、以及持续更新的毫秒级“数字实验室”耦合闭环，让 Lila-QD 在量子点合成上以约四分之一的 token 价格显著超越前沿大模型；因为真实物理测量持续校准快速模拟探索，覆盖超千亿级配方空间。"
+      },
+      "what": {
+        "en": "Unlike math where verifiers are instant and exact, colloidal CsPbX₃ perovskite quantum dot design spans over 100 billion discretized reagent recipes (about 180,000 years to exhaustively test on one robotic workcell), making pure physical search too slow and ungrounded LLM reasoning too inaccurate.",
+        "zh": "与拥有即时精确验证器的数学不同，胶体 CsPbX₃ 钙钛矿量子点配方空间超过 1,000 亿种离散试剂组合（单台机器人工作站穷举需约 18 万年），纯靠物理实验太慢，而脱离实测的大模型推理又不够准。"
+      },
+      "how": {
+        "en": "Lila's agent proposes 96 synthesis recipes per 96-well plate and a robotic workcell synthesizes and measures photoluminescence in about 90 minutes (over 1,500 syntheses/day at continuous operation), feeding outcomes both into agent weight updates and into a continually retrained digital lab for millisecond training feedback while the agent refines hypotheses in context at inference time. On Lila's quantum dot benchmark, Lila-QD hits target specs for color, brightness, and spectral purity on 48% of targets versus 28% for Claude Fable 5.1, and reaches a 71.6% geometric-mean design score at roughly $0.80/M tokens versus 66.0% for Claude Opus 5.5 (about 27% of its per-token list price); Caveat: the benchmark and weights are proprietary and not publicly released.",
+        "zh": "Lila 智能体每次为 96 孔板提出 96 个合成配方，机器人工作站在约 90 分钟内完成合成与光致发光表征（连续运行每天超 1,500 次合成），实测数据既用于更新智能体权重，也持续重训毫秒级反馈的数字实验室，推理时智能体还在上下文中迭代修正假设。在 Lila 量子点基准上，Lila-QD 在 48% 的目标上同时满足颜色、亮度与光谱纯度指标（对比最强前沿模型 Claude Fable 5.1 的 28%），四项指标几何平均设计分达 71.6%（估算 $0.80/百万 token），高于 Claude Opus 5.5 的 66.0%（约为其标价的 27%）；注意：基准与模型权重均未开源。"
+      },
+      "metric": {
+        "en": "48% specs met vs 28% (Claude Fable 5.1); 71.6% design score vs 66.0% (Opus 5.5) at ~27% per-token price",
+        "zh": "达标率 48% vs 28%（Claude Fable 5.1）；设计分 71.6% vs 66.0%（Opus 5.5），token 价格约 27%"
+      },
+      "pills": [
+        {
+          "en": "Targets meeting all specs",
+          "zh": "全部指标达标比例",
+          "value": "48% vs 28%",
+          "tone": "up"
+        },
+        {
+          "en": "Design score vs Opus 5.5",
+          "zh": "设计分对比 Opus 5.5",
+          "value": "71.6% vs 66.0%",
+          "tone": "up"
+        },
+        {
+          "en": "Per-token cost vs Opus 5.5",
+          "zh": "单 token 成本对比 Opus 5.5",
+          "value": "~27% ($0.80/M)",
+          "tone": "up"
+        },
+        {
+          "en": "Robotic cycle (96 recipes)",
+          "zh": "机器人 96 配方闭环周期",
+          "value": "~90 min",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "",
+      "authors": "Gregory W. Kyro, Arushi Jain, Ben Steimle, Andrew L. Beam et al. (Lila Sciences)",
+      "handle": "@AndrewLBeam",
+      "links": [
+        {
+          "zh": "研究博客",
+          "en": "Research Blog",
+          "url": "https://www.lila.ai/news/how-lilas-ai-learns-to-design-quantum-dots"
+        },
+        {
+          "zh": "工作站详解",
+          "en": "AI NanoScientist",
+          "url": "https://www.lila.ai/news/building-the-ai-nanoscientist"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/AndrewLBeam"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/AndrewLBeam/status/2133955398923067607"
+        }
+      ]
+    },
+    {
+      "id": "matrix-3d-agent-autoresearch-simulation-midcentury-2026-12-18",
+      "edition": "2026-12-18",
+      "tags": [
+        "autoresearch",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "Matrix 3D Agent (Midcentury): Autoresearch With a Hierarchical Object-Family Skill Tree Catches Hidden Physics Failures in SimReady Assets, Though Benchmark Numbers Are Preliminary",
+        "zh": "Matrix 3D Agent（Midcentury）：用分层物体族技能树把 autoresearch 引入物理仿真，能揪出渲染图里看不见的机械与接触缺陷（但基准数据仍属初步结果）"
+      },
+      "short_title": {
+        "en": "Matrix 3D Agent: autoresearch for physics simulation",
+        "zh": "Matrix 3D Agent：面向物理仿真的 autoresearch"
+      },
+      "why": {
+        "en": "Applying an autoresearch test-and-revise loop to 3D physics reconstruction—and promoting reusable calibration tests up a hierarchical object-family skill tree—catches missing rails, rigid screws, and broken contact geometry that visually convincing 3D generations miss, though the team candidly notes its headline comparison is still preliminary and not yet matched-input controlled.",
+        "zh": "将“实验—验证—修改”的 autoresearch 闭环引入 3D 物理重建，并把可迁移的校准测试沉淀到分层物体族技能树中，能抓出外观逼真但物理失效的隐蔽缺陷（如缺失导轨、无法转动的丝杠、漏建碰撞体）；不过团队坦承目前的对比数据仍为初步结果，尚未完成同输入严格对照。"
+      },
+      "what": {
+        "en": "Generative 3D assets often look realistic in renders while breaking in robotic simulation because hand-calibrating physical affordances, clearances, and contact geometry for every new object does not scale.",
+        "zh": "生成的 3D 资产往往渲染逼真却在机器人仿真中失效，而为每个新物体手工校准运动学、间隙与碰撞接触几何完全无法规模化。"
+      },
+      "how": {
+        "en": "Matrix runs eight structured physical checks (evidence/scale, overall shape, surface relief, affordance, clearance, part structure, contact geometry, material appearance) against real-world recordings, repairs diverging assets, and stores generalizable tests on shared parent branches of a taxonomy tree (for example, a clamping-under-load test shared between bench vises and locking pliers). Across 12 industrial assets, Midcentury reports 99.9% versus Astra's 59.7% contact-surface coverage within 2 mm and claims 1.55× faster convergence at 34% lower cost on unseen assets via recursive self-improvement; Caveat: the blog explicitly flags the quantitative evaluation as preliminary, noting the archive gave Astra one reference photo while Matrix used extra observations, multiple passes, and human fine-tuning, and no code is public.",
+        "zh": "Matrix 围绕八类物理检查（尺度证据、整体轮廓、表面起伏、可供性/运动响应、间隙、部件结构、接触几何、材质外观）对照真实录像反复测试并修复资产，再将可复用测试上移到分类技能树的公共分支（例如“夹紧工件后松手测是否打滑”被台虎钳与大力钳共享）。在 12 件工业资产上，团队报告 Matrix 的 2 mm 接触面覆盖率为 99.9%（对比 Astra 的 59.7%），并称借递归自我改进在未见资产上达到同等精度快 1.55 倍、成本降 34%；注意：博客明确声明该定量评测仍属初步，其中 Astra 仅给单张参考图，而 Matrix 用到了额外观测、多轮迭代与人工微调，且未开源代码。"
+      },
+      "metric": {
+        "en": "99.9% vs 59.7% contact-surface coverage (preliminary, 12 assets); 1.55× faster & −34% cost on unseen assets",
+        "zh": "12 工业资产接触面覆盖率 99.9% vs 59.7%（初步结果）；未见资产快 1.55 倍、成本 −34%"
+      },
+      "pills": [
+        {
+          "en": "Contact coverage (preliminary, 12 assets)",
+          "zh": "接触面覆盖率（初步，12 资产）",
+          "value": "99.9% vs 59.7%",
+          "tone": "up"
+        },
+        {
+          "en": "Unseen-asset convergence speed",
+          "zh": "未见资产收敛速度",
+          "value": "1.55× faster",
+          "tone": "up"
+        },
+        {
+          "en": "Unseen-asset cost",
+          "zh": "未见资产成本",
+          "value": "−34%",
+          "tone": "up"
+        },
+        {
+          "en": "Evaluation caveat",
+          "zh": "评测注意",
+          "value": "Unmatched inputs",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "",
+      "authors": "The Midcentury Team",
+      "handle": "@MidcenturyAI",
+      "links": [
+        {
+          "zh": "研究博客",
+          "en": "Research Blog",
+          "url": "https://www.midcentury.xyz/blog/matrix-3d-agent"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/MidcenturyAI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/MidcenturyAI/status/2133955680943919200"
+        }
+      ]
+    },
     {
       "id": "navrsi-multi-objective-rsi-agent-harnesses-2612-25663",
       "edition": "2026-12-17",
