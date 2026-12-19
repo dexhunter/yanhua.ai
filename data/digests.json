@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-19",
+      "date": "2026-12-19",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-19",
+        "en": "19 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-18",
       "date": "2026-12-18",
       "slot": "",
@@ -575,6 +584,441 @@
     }
   ],
   "items": [
+    {
+      "id": "swarm-scaling-laws-nanoclimb-paradigm-2026-12-18",
+      "edition": "2026-12-19",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Swarm Scaling Laws & nanoclimb (Paradigm): Stateless Code-Only Relay Swarms Break Single-Agent Lock-In and Scale Superlinearly on Hard Automated Research",
+        "zh": "Swarm Scaling Laws 与 nanoclimb（Paradigm）：仅交接代码的无状态接力蜂群打破单智能体局部锁死，并在高难度自动科研上实现超线性成本缩放"
+      },
+      "short_title": {
+        "en": "Paradigm: Swarm Scaling Laws & nanoclimb",
+        "zh": "Paradigm：蜂群缩放定律与 nanoclimb 框架"
+      },
+      "why": {
+        "en": "Running parallel swarms of short-lived relays that wipe all context and pass forward only the best verified code artifact beats long-running solo agents and chatting swarms on both speed and cost for hard automated research, because continuous agents and prose/script handoffs lock into polishing their first architecture rather than backtracking to a stronger one.",
+        "zh": "在高难度自动科研任务上，用短期“接力”智能体组成并行蜂群、每次重置全部上下文且仅交接最优已验证代码，在速度和总成本上都能击败长时运行单智能体与自由通信蜂群——因为长运行智能体及文本/脚本交接会锁死在早期架构的微调上，无法回退探索更优结构。"
+      },
+      "what": {
+        "en": "Despite billions spent on multi-agent swarms for automated research, it remained unclear whether parallel agents truly outperform a single long-running agent on total cost, or how swarm coordination and context resets actually affect architectural discovery.",
+        "zh": "尽管业界已投入巨资用多智能体蜂群做自动科研与黑盒优化，但并行蜂群在总花费上能否真正胜过长时单智能体、以及蜂群通信与上下文重置如何影响结构性突破，一直缺乏大规模实证。"
+      },
+      "how": {
+        "en": "Across $75,000+ of experiments (1.47B open-sourced output tokens, up to 128 agents, primarily Claude Opus 5.5 on the Anthropic VLIW Take-Home Challenge and Rust Prop-AMM), 1,027 continuous single-agent runs produced 0 major architectural breakthroughs after the first $20 despite $6,490 of subsequent spend, and carrying prose summaries, ledgers, or sweep scripts across resets collapsed breakthrough rates from 27.8% to 0.0%. Passing only clean verified code won 14/14 prospective paired trials (6/6 on Opus 5.5 Rust Prop-AMM, 8/8 on Gemini 4 Neon VLIW; combined p = 0.00012), and the open-source nanoclimb harness—combining a number-free Two-Gate qualitative stall referee, asynchronous greedy global-best code sharing without direct chat, and stateless numeric stretch targets—reached 880 VLIW cycles at $270 (K=4) and 873 cycles at K=16 from 147,734-cycle scratch (~15×–22× cheaper than a $4,500 128-agent communicating swarm).",
+        "zh": "作者投入超 7.5 万美元算力（开源 14.7 亿输出 token，最高 128 智能体，主要用 Claude Opus 5.5 测试 Anthropic VLIW 挑战与 Rust Prop-AMM）：在 1,027 条连续单智能体轨迹中，超过前 20 美元后（即便再花 6,490 美元）产生 0 次重大架构突破；重置时若保留文字总结、结果账本或调参脚本，结构突破率会从 27.8% 骤降至 0.0%。仅传递干净的已验证代码在 14/14 组前瞻对照试验中全胜（Opus 5.5 Prop-AMM 6/6、Gemini 4 Neon VLIW 8/8，合并 p = 0.00012）；其开源框架 nanoclimb 结合无数字双门定性停滞裁判、无自由聊天的异步贪心全局最优代码共享与无状态数值拉伸目标，从 147,734 周期起步，以 270 美元（K=4）打到 880 VLIW 周期、K=16 打到 873 周期（较 4,500 美元的 128 智能体通信蜂群便宜约 15–22 倍）。"
+      },
+      "metric": {
+        "en": "880 VLIW cycles at $270 (K=4) / 873 (K=16) (~15×–22× cheaper than $4,500 swarm); code-only resets 14/14 paired wins (p = 0.00012)",
+        "zh": "270 美元（K=4）达 880 VLIW 周期 / K=16 达 873（较 4,500 美元蜂群省 15–22 倍）；纯代码重置 14/14 对照全胜（p = 0.00012）"
+      },
+      "pills": [
+        {
+          "en": "VLIW cycles ($270, K=4 / K=16)",
+          "zh": "VLIW 周期（$270 K=4 / K=16）",
+          "value": "880 / 873",
+          "tone": "up"
+        },
+        {
+          "en": "Cost vs. $4,500 communicating swarm",
+          "zh": "相比 4,500 美元通信蜂群省费",
+          "value": "~15×–22×",
+          "tone": "up"
+        },
+        {
+          "en": "Code-only reset paired wins",
+          "zh": "纯代码重置前瞻对照胜率",
+          "value": "14/14 (p=0.00012)",
+          "tone": "up"
+        },
+        {
+          "en": "Solo breakthroughs after $20 (1,027 runs)",
+          "zh": "单智能体 20 美元后架构突破",
+          "value": "0 / $6,490",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "",
+      "authors": "Dan Robinson, Josu San Martin (Paradigm)",
+      "handle": "@danrobinson",
+      "links": [
+        {
+          "zh": "研究博客",
+          "en": "Blog Post",
+          "url": "https://www.paradigm.xyz/writing/swarm-scaling-laws"
+        },
+        {
+          "zh": "GitHub 仓库 (nanoclimb)",
+          "en": "GitHub Repo (nanoclimb)",
+          "url": "https://github.com/paradigmxyz/nanoclimb"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/danrobinson"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/danrobinson/status/2134060291562561814"
+        },
+        {
+          "zh": "X 原帖 (nanoclimb)",
+          "en": "X Post (nanoclimb)",
+          "url": "https://x.com/danrobinson/status/2134060300496437566"
+        }
+      ]
+    },
+    {
+      "id": "wingbench-ai-agents-aerodynamic-design-2611-28418",
+      "edition": "2026-12-19",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "WingBench (Northwestern × UIUC × TUM, ICLR 2027): A Simple Open-Ended AI Research Agent Matches Classical Optimizers Within 32 Failure-Prone CFD Queries, While Extra Reflection and Planning Don't Consistently Help",
+        "zh": "WingBench（西北大学 × UIUC × TUM，ICLR 2027）：在仅 32 次易失败 CFD 仿真预算内，简洁的开放式 AI 研究智能体即追平最强经典优化器，而显式反思与多步规划并未稳定带来提升"
+      },
+      "short_title": {
+        "en": "WingBench: AI research agents vs. CFD wing optimizers",
+        "zh": "WingBench：AI 研究智能体对比经典机翼 CFD 优化器"
+      },
+      "why": {
+        "en": "On real-world transonic wing design where high-fidelity CFD simulations frequently fail and burn evaluation budget, a simple open-ended research agent reaches aerodynamic quality comparable to the strongest classical optimizers within 32 CFD queries—while bolted-on reflection and multi-step planning scaffolds fail to consistently outperform it in early search.",
+        "zh": "在仿真频繁失败且每次失败都消耗预算的真实跨声速机翼气动设计中，简洁的开放式研究智能体仅用 32 次 CFD 查询就能找到与最强经典优化器相当的设计；而在早期搜索中，外加的显式反思与多步规划脚手架反而未能稳定超越它。"
+      },
+      "what": {
+        "en": "Engineering optimization relies on cheap learned surrogates that break down on unusual candidate designs, yet few benchmarks test whether AI research agents can manage failure-prone high-fidelity simulators and return a valid final recommendation.",
+        "zh": "真实工程优化依赖廉价代理模型筛选候选，但代理模型在优化偏好的奇异设计上容易失真；现有基准很少在易失败的高保真仿真闭环中同时评估 AI 智能体的最终推荐有效性与气动质量。"
+      },
+      "how": {
+        "en": "WingBench (200,000+ CPU core-hours, 6,629 released CFD records) tests five numerical optimizers and three LLM agent scaffolds on 38 continuous wing variables across three lift coefficients (three Mach conditions each) with 4,096 surrogate queries and 32 sequential CFD evaluations. Over 32 queries, the open-ended agent delivered valid online designs in 10/10 episodes per task (28/30 standing recommendations valid), reaching mean L/D of 18.23 at low load (beating DE's 17.52), 33.04 at nominal load (matching feedback-guided CMA-ES's 33.04), and 30.24 at high load (compared to CMA-ES 31.64 and DE 27.05)—though the authors caution that differing priors and unmatched total compute preclude a strict resource-matched ranking, and at the 4-query checkpoint neither reflection (30/30 valid) nor planning (28/30) consistently beat open-ended search (29/30).",
+        "zh": "WingBench（消耗超 20 万 CPU 核时、开源全部 6,629 条 CFD 记录与提示词）在 38 个连续机翼参数、3 组升力系数（各 3 个马赫数）上，以 4,096 次代理模型查询与 32 次串行 CFD 仿真评测了 5 种经典优化器与 3 种智能体脚手架。在 32 次查询内，开放式研究智能体每项任务 10/10 回合均产出有效设计（28/30 最终推荐有效），低载荷平均升阻比 L/D 达 18.23（超过差分进化 DE 的 17.52）、名义载荷达 33.04（持平反馈引导 CMA-ES 的 33.04）、高载荷达 30.24（高于 DE 的 27.05、低于 CMA-ES 的 31.64）；作者同时指出因先验与总算力未完全对齐尚不能做严格等算力排名，且在 4 次查询对照中显式反思（30/30 有效）与规划（28/30）均未稳定优于开放式搜索（29/30）。"
+      },
+      "metric": {
+        "en": "Open-ended agent L/D over 32 CFD queries: 18.23 / 33.04 / 30.24 (vs. CMA-ES nominal 33.04, DE 17.52 / 27.05); 6,629 CFD records open-sourced",
+        "zh": "32 次 CFD 查询升阻比 L/D：18.23 / 33.04 / 30.24（名义载荷持平 CMA-ES 33.04）；开源 6,629 条 CFD 记录"
+      },
+      "pills": [
+        {
+          "en": "Nominal-load L/D (Agent vs. CMA-ES)",
+          "zh": "名义载荷升阻比（智能体 vs CMA-ES）",
+          "value": "33.04 vs 33.04",
+          "tone": "up"
+        },
+        {
+          "en": "Low-load L/D (Agent vs. DE)",
+          "zh": "低载荷升阻比（智能体 vs DE）",
+          "value": "18.23 vs 17.52",
+          "tone": "up"
+        },
+        {
+          "en": "Standing recommendations valid",
+          "zh": "最终推荐有效率",
+          "value": "28 / 30",
+          "tone": "up"
+        },
+        {
+          "en": "Open-sourced CFD records",
+          "zh": "开源 CFD 评测记录",
+          "value": "6,629",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2611.28418",
+      "authors": "Yiming Yang, David Xia, Jisen Li, Yuqing Jian, Yunjia Yang, Koray Aydin, Zhaoran Wang",
+      "handle": "@zhaoran_wang",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.28418"
+        },
+        {
+          "zh": "项目主页",
+          "en": "Project Site",
+          "url": "https://davidxia3.github.io/wingbench"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/davidxia3/wingbench"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/zhaoran_wang"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/zhaoran_wang/status/2134062263845687805"
+        }
+      ]
+    },
+    {
+      "id": "cirrus-search-35b-policy-guided-task-synthesis-2612-28290",
+      "edition": "2026-12-19",
+      "tags": [
+        "co-evolution",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "Cirrus-Search-35B (Google Cloud AI × Georgia Tech): Offline Self-Improving Search Agents Trained on Policy-Guided Evidence Graphs Transfer Zero-Shot to Live Web Search",
+        "zh": "Cirrus-Search-35B（Google Cloud AI × 佐治亚理工）：在本地索引上基于策略引导证据图自演进训练的搜索智能体，零样本迁移至实时联网搜索并刷新 ≤35B 纪录"
+      },
+      "short_title": {
+        "en": "Google × GaTech: Cirrus-Search-35B self-improving search",
+        "zh": "Google × 佐治亚理工：Cirrus-Search-35B 自改进搜索智能体"
+      },
+      "why": {
+        "en": "Training a search agent entirely offline over a local 645M-document index while continuously regenerating questions at the current checkpoint's failure boundary transfers directly to live web search and beats every ≤35B model on BrowseComp, because the policy's own trajectories keep the curriculum calibrated and supply graph-grounded supervision for context compression.",
+        "zh": "完全离线在 6.45 亿本地网页索引上训练搜索智能体、并持续围绕当前检查点的失败边界再生题目，能够直接零样本迁移到实时联网搜索并在 BrowseComp 上击败所有 ≤35B 模型——因为策略自身的搜索轨迹既让课程难度始终贴合能力前沿，又为上下文压缩提供了基于证据图的精确监督。"
+      },
+      "what": {
+        "en": "Training long-horizon search agents directly on the live web is prohibitively expensive (over $10,000 in search fees per 50,000 200-step rollouts), while static training benchmarks rapidly saturate as the agent improves.",
+        "zh": "直接在实时互联网上训练长程搜索智能体成本高昂（5 万次 200 步采样仅搜索 API 费即超 1 万美元），而固定训练集会随着智能体能力提升迅速饱和失去信号。"
+      },
+      "how": {
+        "en": "Starting from Qwen3.5-35B-A3B, the authors build Wikipedia hyperlink evidence graphs and run two synthesis loops over a local 645M-document search environment—high-throughput screening for SFT cold-start, followed by verification-guided synthesis conditioned on the updated policy's failures for iterative asynchronous RL—with an outcome-gated reward scoring final-report claim coverage and context-compression retention of graph-supported facts. Internal eval accuracy climbs from 17.5% (base) to 46.8% (SFT), 69.6% (RL round 1), and 73.1% (RL round 2); zero-shot on public benchmarks, Cirrus-Search-35B reaches 95.54% on BrowseComp-Plus, 85.6% on live BrowseComp (up from 61.0%), and 55.4% on text-only HLE with tools (up from 47.4%), while a 3-agent team (Cirrus-Search-35B-M) reaches 89.1% on BrowseComp and 59.4% on HLE.",
+        "zh": "作者基于 Qwen3.5-35B-A3B 与 6.45 亿本地文档索引，利用维基百科超链证据图设计两阶段合成闭环：先用高吞吐批量筛选生成 SFT 冷启动题，再结合最新策略的搜索失败记录进行验证引导合成与多轮异步 RL，并用结果门控奖励同时评估最终报告对证据图论断的覆盖度及上下文压缩对已收集证据的保留度。内部评测从基座 17.5% 升至 SFT 46.8%、首轮 RL 69.6%、二轮 RL 73.1%；零样本评测在 BrowseComp-Plus 达 95.54%，实时联网 BrowseComp 从 61.0% 跃升至 85.6%，纯文本带工具 HLE 从 47.4% 升至 55.4%；三智能体协同版 Cirrus-Search-35B-M 在 BrowseComp 达 89.1%、HLE 达 59.4%。"
+      },
+      "metric": {
+        "en": "Live BrowseComp: 61.0% → 85.6% (89.1% multi-agent); BrowseComp-Plus: 95.54%; internal eval: 17.5% → 73.1%",
+        "zh": "实时 BrowseComp：61.0% → 85.6%（三智能体 89.1%）；BrowseComp-Plus：95.54%；内部评测：17.5% → 73.1%"
+      },
+      "pills": [
+        {
+          "en": "Live BrowseComp (single / 3-agent)",
+          "zh": "实时 BrowseComp（单 / 三智能体）",
+          "value": "85.6% / 89.1%",
+          "tone": "up"
+        },
+        {
+          "en": "BrowseComp-Plus (fixed corpus)",
+          "zh": "BrowseComp-Plus（固定语料）",
+          "value": "95.54%",
+          "tone": "up"
+        },
+        {
+          "en": "HLE text+tools (single / 3-agent)",
+          "zh": "HLE 纯文本+工具（单 / 三智能体）",
+          "value": "55.4% / 59.4%",
+          "tone": "up"
+        },
+        {
+          "en": "Internal eval (base → RL2)",
+          "zh": "内部评测（基座 → RL2）",
+          "value": "17.5% → 73.1%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.28290",
+      "authors": "Siqi Miao, Xuehan Xiong, Youbao Tang, Bo Wu, Pan Li, Ting Yu",
+      "handle": "@rohanpaul_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.28290"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/rohanpaul_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/rohanpaul_ai/status/2134106443108241857"
+        },
+        {
+          "zh": "X 论文链接帖",
+          "en": "X Post (Paper Link)",
+          "url": "https://x.com/rohanpaul_ai/status/2134106443859001374"
+        }
+      ]
+    },
+    {
+      "id": "intellect-4-rlm-prime-agent-2026-12-18",
+      "edition": "2026-12-19",
+      "tags": [
+        "agentic-rl",
+        "harness-search"
+      ],
+      "title": {
+        "en": "INTELLECT-4 & Prime Agent (Prime Intellect): Co-Designing a 13B-Active Recursive Language Model With Its Python-Kernel Multi-Agent Harness Beats Larger Open Models at Half the Cost",
+        "zh": "INTELLECT-4 与 Prime Agent（Prime Intellect）：将 13B 激活参数的递归语言模型与其持久化 Python 内核多智能体 harness 协同设计，以一半成本超越更大开源模型"
+      },
+      "short_title": {
+        "en": "Prime Intellect: INTELLECT-4 RLM & Prime Agent",
+        "zh": "Prime Intellect：INTELLECT-4 递归模型与 Prime Agent"
+      },
+      "why": {
+        "en": "Co-training an open-weight 13B-active MoE model natively as a Recursive Language Model inside its own Python-kernel multi-agent harness matches or beats models twice its size on long-horizon coding and knowledge work, because the model learns end-to-end when to run code, delegate subtasks to sub-agents, and self-compact context.",
+        "zh": "将开源 13B 激活参数的 MoE 模型作为递归语言模型（RLM）与专属 Python 内核多智能体 harness 原生协同训练，能在长程编码与知识工作上持平或超越两倍参数规模的模型——因为模型端到端学会了何时用代码调工具、何时派发子智能体以及何时自主压缩上下文。"
+      },
+      "what": {
+        "en": "Most open agentic post-training pipelines tune models on static trajectories detached from the execution harness, leaving long-horizon delegation and context compaction brittle.",
+        "zh": "多数开源智能体后训练管线只在脱离执行框架的静态轨迹上微调，导致模型在长程任务中的子智能体编排与上下文压缩十分脆弱。"
+      },
+      "how": {
+        "en": "Starting from DeepSeek-V4-Flash Base (284B total / 13B active, 1M context), Prime Intellect synthesized 5.2M SFT sequences and ~21,400 RL tasks via its multi-agent propose–solve–review Data Factory, then ran 1,130 steps of asynchronous RL (>5M rollouts over 9.5 days on 456 B200s using prime-rl and verifiers) co-designed for the open-source Prime Agent harness. DeepSWE max-effort rose from 38.0% to 56.6% during RL (58.0% on DeepSWE 1.1; low-effort beat starting max-effort using 33% fewer tokens), and across 14 benchmarks INTELLECT-4 averaged 54.3% (APEX-Agents 1.1 64.3%, HLE-Diamond 68.3%, AutomationBench 74.5%, SWE-sweep 2.35)—edging out 594B Inkling 2 Small (54.0% at ~2× episode cost) and 320B GLM-5.3 Flash (49.3%), with free Prime Agent traces feeding INTELLECT-4.1.",
+        "zh": "Prime Intellect 基于 DeepSeek-V4-Flash Base（284B 总参 / 13B 激活，1M 上下文），用多智能体提议-求解-评审管线 Data Factory 生成 520 万条 SFT 序列与约 21,400 个 RL 任务，再在 456 张 B200 上历时 9.5 天完成 1,130 步异步 RL（超 500 万次 rollout，基于开源 prime-rl、verifiers 与 Prime Agent 协同训练）。RL 期间 DeepSWE 最高推理档从 38.0% 升至 56.6%（DeepSWE 1.1 达 58.0%，低推理档省 33% token 仍高于初始最高档）；14 项基准均分 54.3%（APEX-Agents 1.1 64.3%、HLE-Diamond 68.3%、AutomationBench 74.5%、SWE-sweep 2.35），小胜 594B Inkling 2 Small（54.0%、理论单回合成本约 2 倍）和 320B GLM-5.3 Flash（49.3%），且免费版 Prime Agent 轨迹将反哺 INTELLECT-4.1。"
+      },
+      "metric": {
+        "en": "14-benchmark mean: 54.3% (vs. 594B Inkling 2 Small 54.0% at ~2× cost); DeepSWE RL: 38.0% → 56.6%; MIT open weights + stack",
+        "zh": "14 项基准均分 54.3%（胜 594B Inkling 2 Small 54.0% 且成本约一半）；DeepSWE RL：38.0% → 56.6%；MIT 开源权重与全栈"
+      },
+      "pills": [
+        {
+          "en": "14-benchmark mean (13B active)",
+          "zh": "14 项基准均分（13B 激活）",
+          "value": "54.3%",
+          "tone": "up"
+        },
+        {
+          "en": "DeepSWE during RL (max effort)",
+          "zh": "DeepSWE 强化学习提升",
+          "value": "38.0% → 56.6%",
+          "tone": "up"
+        },
+        {
+          "en": "APEX-Agents 1.1 / HLE-Diamond",
+          "zh": "APEX-Agents 1.1 / HLE-Diamond",
+          "value": "64.3% / 68.3%",
+          "tone": "up"
+        },
+        {
+          "en": "Async RL rollouts (456 B200s)",
+          "zh": "异步 RL 采样量（456×B200）",
+          "value": ">5M",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "",
+      "authors": "Prime Intellect Team",
+      "handle": "@PrimeIntellect",
+      "links": [
+        {
+          "zh": "发布博客",
+          "en": "Blog Post",
+          "url": "https://www.primeintellect.ai/blog/intellect-4"
+        },
+        {
+          "zh": "Hugging Face 权重",
+          "en": "Hugging Face Weights",
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+        },
+        {
+          "zh": "GitHub 仓库 (Prime Agent)",
+          "en": "GitHub Repo (Prime Agent)",
+          "url": "https://github.com/PrimeIntellect-ai/prime-agent"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/PrimeIntellect"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/PrimeIntellect/status/2134141352564969675"
+        }
+      ]
+    },
+    {
+      "id": "string-world-schema-thinking-robot-agent-2611-39251",
+      "edition": "2026-12-19",
+      "tags": [
+        "embodied",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "STRING & STRING World (Stanford × UCLA × Utah): Abstracting Physical Schemas in a Multi-Physics World Reaches 50% Real-Robot Success on Dexterous Tasks With Zero Teleoperation Data",
+        "zh": "STRING 与 STRING World（斯坦福 × UCLA × 犹他大学）：在多物理场仿真中抽象物理图式而非过拟合技能，零遥操作数据在真机灵巧操作上达到 50% 成功率"
+      },
+      "short_title": {
+        "en": "STRING: schema-thinking robot agent in multiphysics world",
+        "zh": "STRING：多物理场中的物理图式推理机器人智能体"
+      },
+      "why": {
+        "en": "Rehearsing a single human demonstration inside a coupled multi-physics simulator to abstract reusable physical schemas—rather than accumulating task-overfit skill libraries or teleoperated trajectories—raises bimanual dexterous robot success from 2.5% to 50.0% without any policy network, though current rollouts are still offline and slow (up to 16 minutes).",
+        "zh": "让机器人智能体在耦合多物理场仿真中排练单条人类演示、从中抽象可复用的物理图式（而非堆砌易过拟合的技能库或遥操作轨迹），在无需任何策略网络的情况下将双臂灵巧手真机成功率从 2.5% 提升至 50.0%；不过论文局限性也坦言仿真尚未实时，单次真机执行最长需 16 分钟。"
+      },
+      "what": {
+        "en": "Teleoperation policies generalize poorly on deformable, contact-rich manipulation, while existing LLM robot agents accumulate brittle task-specific skills and code memories that break on new scenes.",
+        "zh": "面向柔性、强接触灵巧操作的遥操作策略泛化差，而现有 LLM 机器人智能体积累的技能与程序记忆往往严重过拟合到原始场景，换任务就失效。"
+      },
+      "how": {
+        "en": "The authors built STRING World from scratch—coupling elastic solids, thin shells, fracturing, granular/liquid matter, strings with audio, and air—and expose solver observables (contact reactions, solver state) so an LLM agent abstracts physical schemas (roles, relations, phases, and force ranges as predicates over observables) from one human demo and executes them on a real bimanual robot via 3D scene reconstruction. Across 10 real-world tasks (from rope knotting to flying a paper plane with a hair dryer), STRING achieves 50.0% average success versus 2.5% for the strongest general-purpose agent given the same demo and simulator, and 43.8% versus 27.5% for the best fine-tuned policy on the four hardest tasks (caveat from Section 5: unlike the X post's real-time claim, no STRING World scene runs in real time yet).",
+        "zh": "作者从零构建了多物理场引擎 STRING World（在同一场景中耦合弹性体、薄壳、断裂、颗粒与流体、带声学的绳索及气流），并将接触反力与求解器状态作为观测量反馈给 LLM 智能体；智能体仅凭 1 条人类演示在仿真中排练并抽象出物理图式（以观测量谓词定义角色、关系、阶段与力区间），再结合实时 3D 重建直接驱动双臂真机。在 10 项真机任务（含绳索打结、吹风机托飞纸飞机等）上，STRING 平均成功率达 50.0%（同等演示与仿真下最强通用智能体仅 2.5%），在 4 项最难任务上达 43.8%（对比最佳微调策略 27.5%）；但需注意论文第 5 节明确指出，与 X 原帖宣称不同，STRING World 目前无任何场景达到实时运行。"
+      },
+      "metric": {
+        "en": "10 real-robot tasks: 50.0% vs. 2.5% best agent baseline; 4 hardest tasks: 43.8% vs. 27.5% best fine-tuned policy (0 teleop data)",
+        "zh": "10 项真机任务：50.0% vs 最佳智能体基线 2.5%；4 项最难任务：43.8% vs 最佳微调策略 27.5%（零遥操作数据）"
+      },
+      "pills": [
+        {
+          "en": "10 real-robot tasks (vs. best agent)",
+          "zh": "10 项真机任务（vs 最佳智能体）",
+          "value": "50.0% vs 2.5%",
+          "tone": "up"
+        },
+        {
+          "en": "4 hardest tasks (vs. fine-tuned policy)",
+          "zh": "4 项最难任务（vs 微调策略）",
+          "value": "43.8% vs 27.5%",
+          "tone": "up"
+        },
+        {
+          "en": "Teleoperation data / policy net",
+          "zh": "遥操作数据 / 策略网络",
+          "value": "0 / None",
+          "tone": "up"
+        },
+        {
+          "en": "Real-world rollout latency (limitation)",
+          "zh": "单次真机耗时（局限）",
+          "value": "up to 16 min",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2611.39251",
+      "authors": "Zhi Cao, Zesen Zhao, Zixuan Lu, Yining Hong, Peihao Li, Yin Yang, Zhuoqing Mao, Chenfanfu Jiang, Li Fei-Fei, Jiajun Wu, Huang Huang",
+      "handle": "@ZhiCao01756604",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2611.39251"
+        },
+        {
+          "zh": "项目主页",
+          "en": "Project Site",
+          "url": "https://string-1-0.github.io/"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/ExcitedButter/String"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/ZhiCao01756604"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ZhiCao01756604/status/2134114890662936598"
+        }
+      ]
+    },
     {
       "id": "what-do-additional-agents-buy-sas-vs-mas-2612-28759",
       "edition": "2026-12-18",
