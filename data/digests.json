@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-20",
+      "date": "2026-12-20",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-20",
+        "en": "20 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-19",
       "date": "2026-12-19",
       "slot": "",
@@ -584,6 +593,414 @@
     }
   ],
   "items": [
+    {
+      "id": "recurva-nested-loops-explicit-rsi-2612-29132",
+      "edition": "2026-12-20",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Recurva (HKUST(GZ) LARK × Ant International × Cambridge × UCLA): Nested Loops Make Recursive Self-Improvement Measurable, and Show a Two-Layer Harness Improver Gains Only When Online Feedback Is Sharp",
+        "zh": "Recurva（港科大（广州）LARK × 蚂蚁国际 × 剑桥 × UCLA）：用嵌套循环让递归自我改进变得可测量，并揭示两层 harness 改进器只在在线反馈足够清晰时才有收益"
+      },
+      "short_title": {
+        "en": "Recurva: nested loops for explicit RSI",
+        "zh": "Recurva：用嵌套循环显式刻画递归自我改进"
+      },
+      "why": {
+        "en": "A harness improver can look recursively self-improving while its outer loop is only storing lessons the solver never reads, and Recurva shows this by keeping the feedback a method sees separate from a sealed held-out evaluation.",
+        "zh": "一个 harness 改进器可能看起来在递归地自我改进，但外层循环其实只是在堆积求解器从不读取的经验；Recurva 通过把方法可见的反馈与封存的留出评估分开，揭示了这一点。"
+      },
+      "what": {
+        "en": "Claims of recursive self-improvement usually report task gains, which cannot tell a better system from a better improver and can hide overfitting to the feedback used during optimization.",
+        "zh": "递归自我改进（RSI）的说法通常只报告任务得分提升，而这无法区分“系统变好”和“改进机制变好”，还可能掩盖对优化期间所用反馈的过拟合。"
+      },
+      "how": {
+        "en": "Recurva runs RSI as nested loops, where an outer loop optimizes the inner loop's improvement rule and is scored by executing that inner loop, and its case study instantiates the two-layer Harness² on frozen DeepSeek-V4.1-Flash: CyberGym reproduction rises from 28.47% to 42.87% (+14.40 points, 95% CI +12.21 to +16.59, 1,507 tasks), while Harvey LAB moves only +1.04 points (CI −1.08 to +3.98) and its all-pass rate falls from 13% to 8%; on Harvey LAB the solver made zero verified reads of stored experience across 252 runs, and an A/B test of a held-out retention gate on WorkBuddy Bench changed which lessons were kept (11 of 20) without a decisive gain (0.684 vs 0.675, CI −0.042 to +0.061).",
+        "zh": "Recurva 把 RSI 组织成嵌套循环：外层循环优化内层循环的改进规则，并通过实际运行内层循环来评估外层候选；案例研究在冻结的 DeepSeek-V4.1-Flash 上实例化两层 Harness²：CyberGym 漏洞复现率从 28.47% 升至 42.87%（+14.40 个百分点，95% CI +12.21 至 +16.59，共 1,507 题），而 Harvey LAB 仅变化 +1.04 个百分点（CI −1.08 至 +3.98），全通过率从 13% 降至 8%；在 Harvey LAB 上，求解器在 252 次运行中对已存经验的可验证读取为 0 次；在 WorkBuddy Bench 上对留出集保留门槛做 A/B 测试，改变了保留哪些经验（20 条中保留 11 条），但没有决定性提升（0.684 对 0.675，CI −0.042 至 +0.061）。"
+      },
+      "metric": {
+        "en": "CyberGym 28.47% → 42.87% (+14.40 pts); Harvey LAB +1.04 pts (not significant); 0 verified reads of stored experience on Harvey LAB",
+        "zh": "CyberGym 28.47% → 42.87%（+14.40 个百分点）；Harvey LAB +1.04 个百分点（不显著）；Harvey LAB 上已存经验的可验证读取为 0"
+      },
+      "pills": [
+        {
+          "en": "CyberGym reproduction (Base → Harness²)",
+          "zh": "CyberGym 复现率（基线 → Harness²）",
+          "value": "28.47% → 42.87%",
+          "tone": "up"
+        },
+        {
+          "en": "Harvey LAB macro partial",
+          "zh": "Harvey LAB 宏平均部分得分",
+          "value": "+1.04 pts (n.s.)",
+          "tone": "neutral"
+        },
+        {
+          "en": "Harvey LAB all-pass rate",
+          "zh": "Harvey LAB 全通过率",
+          "value": "13% → 8%",
+          "tone": "down"
+        },
+        {
+          "en": "Oracle gap from blind adoption",
+          "zh": "盲选采纳规则带来的与 oracle 差距",
+          "value": "11.55 pts",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.29132",
+      "authors": "Yilong Xu, Zilin Wang, Hangyu Ran et al. (LARK, HKUST(GZ); Ant International; Cambridge; UCLA)",
+      "handle": "@ContextWindow_",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.29132"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/LARK-AI-Lab/Recurva"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/ContextWindow_"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ContextWindow_/status/2134476488334348766"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mandarparikh/status/2134652534622913008"
+        }
+      ]
+    },
+    {
+      "id": "borsi-brain-oriented-memory-anchors-2612-24958",
+      "edition": "2026-12-20",
+      "tags": [
+        "harness-search",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "BoRSI (Nanjing University × NTU × Nankai): Consolidating Diagnosed Episodes into Reusable Memory Anchors Lifts a Frozen Coding Agent from 64.3% to 83.9% on Held-Out DeepSWE, While Several Harness-Search Baselines Fall Below the Original Harness",
+        "zh": "BoRSI（南京大学 × 南洋理工 × 南开）：把诊断过的经历整合为可复用记忆锚点，使冻结的编码智能体在留出 DeepSWE 上从 64.3% 提升到 83.9%，而多个 harness 搜索基线反而低于原始 harness"
+      },
+      "short_title": {
+        "en": "BoRSI: memory anchors for harness self-improvement",
+        "zh": "BoRSI：用于 harness 自我改进的记忆锚点"
+      },
+      "why": {
+        "en": "A self-improving agent generalizes better when it consolidates past runs into a few abstract, verified lessons and rebinds them to the current task, rather than replaying raw notes that carry task-specific details.",
+        "zh": "自我改进的智能体如果把过往运行整合为少量抽象且经过验证的经验，并在当前任务中重新绑定，就比回放夹带任务细节的原始笔记更能泛化。"
+      },
+      "what": {
+        "en": "Agents that learn from task feedback often overfit that feedback and overwrite earlier knowledge, so gains on the tasks used for improvement do not carry over to held-out tasks.",
+        "zh": "从任务反馈中学习的智能体常常过拟合这些反馈并覆盖已有知识，因此在改进阶段任务上的提升无法延续到留出任务。"
+      },
+      "how": {
+        "en": "Inspired by complementary learning systems, BoRSI keeps episodic, long-term and working memory: Abstraction links diagnosed episodes into experience anchors with roles, relations and applicability boundaries, Reverse Grounding binds those roles to the current task and rebuilds a task-specific chain of thought, and independent verification updates whether an anchor should be reused. With frozen DeepSeek-V4.1-Flash, it resolves 83.93% of 56 held-out DeepSWE tasks versus 64.29% for the original harness and 75.00% for RRSI, completes 94.64% of AppWorld tasks (original 65.48%), and reaches 68.00% HotpotQA EM and 76.67% Terminal-Bench 2.0; ACE, SkillOpt, AHE and ADAS score below the original harness on DeepSWE, removing Abstraction drops AppWorld from 94% to 68%, no code is linked, and frozen knowledge transferred to Step-5 regresses on Terminal-Bench (76.67% → 63.33%).",
+        "zh": "受互补学习系统启发，BoRSI 维护情景记忆、长期记忆与工作记忆：Abstraction 把诊断过的经历连接为带角色、关系和适用边界的经验锚点，Reverse Grounding 把这些角色绑定到当前任务并重建任务特定的思维链，独立验证则更新某个锚点是否应被复用。在冻结的 DeepSeek-V4.1-Flash 上，它解决了 56 个留出 DeepSWE 任务中的 83.93%，原始 harness 为 64.29%，RRSI 为 75.00%；AppWorld 完成率 94.64%（原始 65.48%），HotpotQA EM 68.00%，Terminal-Bench 2.0 为 76.67%；ACE、SkillOpt、AHE、ADAS 在 DeepSWE 上低于原始 harness，去掉 Abstraction 后 AppWorld 从 94% 降至 68%；论文未附代码，且把冻结知识迁移到 Step-5 时 Terminal-Bench 出现回退（76.67% → 63.33%）。"
+      },
+      "metric": {
+        "en": "Held-out DeepSWE 64.29% → 83.93% (RRSI 75.00%); AppWorld 65.48% → 94.64%; no public code",
+        "zh": "留出 DeepSWE 64.29% → 83.93%（RRSI 75.00%）；AppWorld 65.48% → 94.64%；无公开代码"
+      },
+      "pills": [
+        {
+          "en": "DeepSWE held-out resolved",
+          "zh": "DeepSWE 留出集解决率",
+          "value": "64.29% → 83.93%",
+          "tone": "up"
+        },
+        {
+          "en": "AppWorld completion",
+          "zh": "AppWorld 完成率",
+          "value": "65.48% → 94.64%",
+          "tone": "up"
+        },
+        {
+          "en": "Without Abstraction (AppWorld)",
+          "zh": "去掉 Abstraction（AppWorld）",
+          "value": "94% → 68%",
+          "tone": "down"
+        },
+        {
+          "en": "Step-5 transfer, Terminal-Bench",
+          "zh": "迁移到 Step-5 的 Terminal-Bench",
+          "value": "76.67% → 63.33%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.24958",
+      "authors": "Yanjing Yang, Lyuye Zhang, Shi Yan, Wenbo Guo, Bohan Liu, Chenxing Zhong, Yang Liu, He Zhang (Nanjing University, NTU, Nankai)",
+      "handle": "@i_Am_Snow_Flake",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.24958"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/i_Am_Snow_Flake"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/i_Am_Snow_Flake/status/2134686591163449480"
+        }
+      ]
+    },
+    {
+      "id": "rsi-drift-silent-platform-change-2612-21771",
+      "edition": "2026-12-20",
+      "tags": [
+        "verification",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "RSI-Drift (Shanghai Jiao Tong, WWW 2027): Self-Improving Agents Keep Reusing Old Skills After a Silent Platform Change, and Letting Them Rewrite Their Own Improvement Procedure Helps Only 3 of 8 Models",
+        "zh": "RSI-Drift（上海交通大学，WWW 2027）：平台悄然变化后，自我改进智能体仍继续复用旧技能；允许它们改写自身改进流程只对 8 个模型中的 3 个有帮助"
+      },
+      "short_title": {
+        "en": "RSI-Drift: silent platform change breaks self-improving agents",
+        "zh": "RSI-Drift：平台静默变化让自我改进智能体失灵"
+      },
+      "why": {
+        "en": "Self-improving agents fail after a silent platform change not because they cannot adapt, but because they never notice the change: they keep running skills learned earlier and report most wrong results as done.",
+        "zh": "自我改进智能体在平台静默变化后失败，并不是因为它们无法适应，而是因为它们根本没察觉变化：它们继续运行先前学到的技能，并把大多数错误结果报告为已完成。"
+      },
+      "what": {
+        "en": "Benchmarks for self-improving and recursively self-improving agents assume a fixed environment, so they do not show whether accumulated skills and rewritten improvement procedures still help when a live platform changes without warning.",
+        "zh": "针对自我改进与递归自我改进智能体的基准默认环境固定，因此无法说明当线上平台在没有提示的情况下发生变化时，积累的技能和被改写的改进流程是否仍然有效。"
+      },
+      "how": {
+        "en": "RSI-Drift runs 165 multi-round tasks on three simulated web platforms, with changes adapted from the real change history of Saleor, GitHub and MLflow, and compares the same agent from one checkpoint in a changed and an unchanged world: proprietary models fall from 91–100% accuracy to 41–60% after a silent change (GPT-5.6, perfect while nothing changed, drops to 40.6%), agents call old skills on over 91% of tickets and report over 83% of wrong results as done, and letting agents rewrite their improvement procedure helps only GPT-5.6 (37 → 74), GLM-5 (33 → 58) and DeepSeek-V4.1-Flash (63 → 78) while lowering stable-world accuracy for GPT-5.6 (100 → 86) and Claude Sonnet 5 (91 → 75).",
+        "zh": "RSI-Drift 在三个模拟 Web 平台上运行 165 个多轮任务，变化改编自 Saleor、GitHub 和 MLflow 的真实变更历史，并让同一智能体从同一检查点分别进入有变化和无变化的世界：静默变化后闭源模型准确率从 91–100% 降至 41–60%（环境不变时满分的 GPT-5.6 跌到 40.6%），智能体在超过 91% 的工单上调用旧技能、把超过 83% 的错误结果报告为已完成，而允许改写自身改进流程只帮助了 GPT-5.6（37 → 74）、GLM-5（33 → 58）和 DeepSeek-V4.1-Flash（63 → 78），还让 GPT-5.6（100 → 86）和 Claude Sonnet 5（91 → 75）在环境不变时的准确率下降。"
+      },
+      "metric": {
+        "en": "Proprietary accuracy after silent change: 91–100% → 41–60%; GPT-5.6 100% → 40.6%; recursive rewrite helps 3 of 8 models",
+        "zh": "静默变化后闭源模型准确率：91–100% → 41–60%；GPT-5.6 100% → 40.6%；递归改写仅帮助 8 个模型中的 3 个"
+      },
+      "pills": [
+        {
+          "en": "GPT-5.6 after silent change",
+          "zh": "GPT-5.6 静默变化后",
+          "value": "100% → 40.6%",
+          "tone": "down"
+        },
+        {
+          "en": "Wrong results reported as done",
+          "zh": "错误结果被报告为完成",
+          "value": ">83%",
+          "tone": "down"
+        },
+        {
+          "en": "GPT-5.6 with recursive rewrite",
+          "zh": "GPT-5.6 递归改写后",
+          "value": "37% → 74%",
+          "tone": "up"
+        },
+        {
+          "en": "Tasks / models",
+          "zh": "任务 / 模型",
+          "value": "165 / 8",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.21771",
+      "authors": "Xianyang Liu, Shangding Gu (Safe AI and Robot Learning Lab, Shanghai Jiao Tong University)",
+      "handle": "@rohanpaul_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.21771"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/SAIL-Research-Lab/RSI-Drift"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/rohanpaul_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/rohanpaul_ai/status/2134500326900412436"
+        }
+      ]
+    },
+    {
+      "id": "cogrow-planner-controller-co-evolution-2612-18192",
+      "edition": "2026-12-20",
+      "tags": [
+        "co-evolution",
+        "embodied"
+      ],
+      "title": {
+        "en": "CoGrow (Peking University × BIGAI): Letting the Planner Harness and Its Skill Controllers Evolve Together Beats Fixed Skill Structures on Long-Horizon Minecraft, Craftax and RoboCasa Tasks",
+        "zh": "CoGrow（北京大学 × 北京通用人工智能研究院）：让规划器 harness 与技能控制器协同演化，在 Minecraft、Craftax 和 RoboCasa 的长时程任务上超过固定技能结构"
+      },
+      "short_title": {
+        "en": "CoGrow: planner harness and controllers co-evolve",
+        "zh": "CoGrow：规划器 harness 与控制器协同演化"
+      },
+      "why": {
+        "en": "Long-horizon agents do better when the planner's skill breakdown is rewritten to match what its controllers can actually execute, and the controllers are trained only on the stages that keep failing, because a skill split chosen in advance is either too coarse to learn or too fine to plan.",
+        "zh": "长时程智能体表现更好，是因为规划器的技能划分会根据控制器实际能执行的程度被重写，而控制器只针对持续失败的阶段训练；预先定好的技能划分要么太粗而难以学会，要么太细而难以规划。"
+      },
+      "what": {
+        "en": "Hierarchical agents use a planner to split a task into skills and low-level controllers to execute them, but the planner's decomposition often does not match the controllers' real capabilities.",
+        "zh": "分层智能体由规划器把任务拆成技能，再由底层控制器执行，但规划器的拆分常常与控制器的真实能力不匹配。"
+      },
+      "how": {
+        "en": "CoGrow treats the planner as an executable harness, uses execution feedback to find bottleneck stages, improves those controllers with targeted online RL, and, when local learning plateaus, refines the planner harness and lets the affected controllers learn the new skills. Against the strongest baselines it gains 9.3% relative on Minecraft (58.6% vs MineEvolve 53.6%; harness evolution alone with frozen controllers reaches 52.8%), 76.9% on Craftax (40.13% vs PPO-RNN 22.68%) and 21.4% on RoboCasa (72.36% vs fixed-prior PPO 59.62%), and it discovers finer splits such as breaking “close the drawer” into reaching, contacting and pushing; code is public.",
+        "zh": "CoGrow 把规划器视为可执行 harness，用执行反馈找出瓶颈阶段，并用有针对性的在线强化学习改进这些控制器；当局部学习陷入平台期时，它会修改规划器 harness，并让受影响的控制器学习新技能。相对最强基线，它在 Minecraft 上相对提升 9.3%（58.6% 对 MineEvolve 的 53.6%；控制器冻结时仅演化 harness 也达到 52.8%），在 Craftax 上提升 76.9%（40.13% 对 PPO-RNN 的 22.68%），在 RoboCasa 上提升 21.4%（72.36% 对固定先验 PPO 的 59.62%），并自动发现更细的拆分，例如把“关上抽屉”拆成伸手、接触和推动；代码已公开。"
+      },
+      "metric": {
+        "en": "Relative gains vs strongest baseline: Minecraft +9.3%, Craftax +76.9%, RoboCasa +21.4%",
+        "zh": "相对最强基线提升：Minecraft +9.3%，Craftax +76.9%，RoboCasa +21.4%"
+      },
+      "pills": [
+        {
+          "en": "Minecraft success (vs MineEvolve)",
+          "zh": "Minecraft 成功率（对比 MineEvolve）",
+          "value": "58.6% vs 53.6%",
+          "tone": "up"
+        },
+        {
+          "en": "Craftax average (vs PPO-RNN)",
+          "zh": "Craftax 平均（对比 PPO-RNN）",
+          "value": "40.13% vs 22.68%",
+          "tone": "up"
+        },
+        {
+          "en": "RoboCasa average (vs fixed-prior PPO)",
+          "zh": "RoboCasa 平均（对比固定先验 PPO）",
+          "value": "72.36% vs 59.62%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.18192",
+      "authors": "Kaichen He, Siyuan Cao, Zihao Wang, Yitao Liang, Zilong Zheng, Yiwu Zhong (Peking University, BIGAI)",
+      "handle": "@HuggingPapers",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.18192"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/PKU-VaLuE-Lab/CoGrow"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/HuggingPapers"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/HuggingPapers/status/2134683432286372279"
+        }
+      ]
+    },
+    {
+      "id": "thinker-rsi-ubtech-humanoid-harness-2612-18668",
+      "edition": "2026-12-20",
+      "tags": [
+        "embodied",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "Thinker-RSI (UBTECH): A Humanoid Harness That Reviews Proposed Actions Against World-Model Previews and Learns From Its Own Execution Records Raises Two RoboDojo Tasks from 60% to 90% and Real-Robot Pick-and-Place from 3/50 to 22/50",
+        "zh": "Thinker-RSI（优必选）：用世界模型预演审查候选动作、并从自身执行记录中学习的人形机器人 harness，把两项 RoboDojo 任务从 60% 提升到 90%，真实机器人抓放从 3/50 提升到 22/50"
+      },
+      "short_title": {
+        "en": "UBTECH Thinker-RSI: self-improving humanoid harness",
+        "zh": "优必选 Thinker-RSI：自进化人形机器人 harness"
+      },
+      "why": {
+        "en": "A humanoid robot improves with experience when the harness stores verified checks and recovery strategies from past executions and uses predicted outcomes to review each action before it moves, while a separate loop retrains the low-level skill models on verified segments.",
+        "zh": "人形机器人能随经验变好，是因为 harness 保存了过往执行中验证过的检查与恢复策略，并在动作执行前用预测结果审查每个候选动作；另一条循环则用验证过的片段重新训练底层技能模型。"
+      },
+      "what": {
+        "en": "Humanoid robots need reasoning, skill coordination and real-time control to work together over long tasks, and long runs with a frontier reasoning model can burn many calls and tokens.",
+        "zh": "人形机器人需要让推理、技能协调和实时控制在长任务中协同工作，而用前沿推理模型长时间运行会消耗大量调用和 token。"
+      },
+      "how": {
+        "en": "Thinker-RSI stacks a reasoning agent (S2), a skill library of VLA, world-action and motion models (S1) and real-time control (S0), where Harness RSI reuses distilled memories of checks and recoveries and Policy RSI trains the VLA on verified subtask segments and the world-action model on executed actions: on RoboDojo bowl stacking and ball pouring, success goes from 12/20 (60%) with RGB-D review to 16/20 with Harness RSI and 18/20 (90%) with both loops, with S2 tokens per success falling from 1.40M to 0.58M, and on the Walker C1 humanoid S2 coordination raises success from 3/50 to 22/50, though the 60%→90% result covers only two tasks and 20 trials and no code is released.",
+        "zh": "Thinker-RSI 由推理智能体（S2）、包含 VLA、世界-动作模型和运动模型的技能库（S1）以及实时控制（S0）组成，其中 Harness RSI 复用提炼出的检查与恢复记忆，Policy RSI 用验证过的子任务片段训练 VLA、用已执行动作训练世界-动作模型：在 RoboDojo 的叠碗和向花瓶倒球任务上，成功率从 RGB-D 审查的 12/20（60%）升至加入 Harness RSI 的 16/20，再到两个循环都启用的 18/20（90%），每次成功的 S2 token 从 140 万降至 58 万；在 Walker C1 人形机器人上，S2 协调把成功率从 3/50 提升到 22/50，但 60%→90% 的结果只覆盖两项任务、共 20 次试验，且未发布代码。"
+      },
+      "metric": {
+        "en": "RoboDojo (2 tasks) 60% → 90% (12/20 → 18/20); Walker C1 real robot 3/50 → 22/50; S2 tokens 1.40M → 0.58M",
+        "zh": "RoboDojo（两项任务）60% → 90%（12/20 → 18/20）；Walker C1 真机 3/50 → 22/50；S2 token 140 万 → 58 万"
+      },
+      "pills": [
+        {
+          "en": "RoboDojo success, two tasks",
+          "zh": "RoboDojo 两项任务成功率",
+          "value": "60% → 90%",
+          "tone": "up"
+        },
+        {
+          "en": "Walker C1 success",
+          "zh": "Walker C1 成功率",
+          "value": "3/50 → 22/50",
+          "tone": "up"
+        },
+        {
+          "en": "S2 tokens per success",
+          "zh": "每次成功的 S2 token",
+          "value": "1.40M → 0.58M",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.18668",
+      "authors": "Thinker Team, UBTECH (Xiongwei Zhao, Zihao Mao, Jiyuan Wang, Peng Gao, Yiming Wang et al.)",
+      "handle": "@thePandaily",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.18668"
+        },
+        {
+          "zh": "项目主页",
+          "en": "Project Page",
+          "url": "https://thinkercosmos.ubtrobot.com/thinker-rsi/"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/thePandaily"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/thePandaily/status/2134643423504195589"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/tphuang/status/2134663464555524490"
+        }
+      ]
+    },
     {
       "id": "swarm-scaling-laws-nanoclimb-paradigm-2026-12-18",
       "edition": "2026-12-19",
