@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-21",
+        "en": "21 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-20",
       "date": "2026-12-20",
       "slot": "",
@@ -593,6 +602,420 @@
     }
   ],
   "items": [
+    {
+      "id": "duetharness-bidirectional-policy-harness-co-optimization-2612-30014",
+      "edition": "2026-12-21",
+      "tags": [
+        "harness-search",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "DuetHarness (Hong Kong Polytechnic University): Alternating Harness Edits and Policy Training Beats Tuning Either Side Alone, Lifting ALFWorld Unseen Success to 94.8%",
+        "zh": "DuetHarness（香港理工大学）：交替更新 harness 编辑器与策略，优于只优化其中一侧，把 ALFWorld unseen 成功率提升到 94.8%"
+      },
+      "short_title": {
+        "en": "DuetHarness: alternating policy–harness co-optimization",
+        "zh": "DuetHarness：策略与 harness 交替协同优化"
+      },
+      "why": {
+        "en": "An agent improves more when its harness editor and its policy take turns learning than when either side is optimized alone, because a harness fitted to the old policy can become a handicap once the policy itself has changed.",
+        "zh": "当 harness 编辑器和策略轮流学习时，智能体的提升大于只优化其中一侧，因为贴合旧策略的 harness 在策略本身改变之后可能变成负担。"
+      },
+      "what": {
+        "en": "Most harness evolution freezes the policy, and most policy training freezes the harness, so each update changes the problem the other side is solving without the other side adapting.",
+        "zh": "多数 harness 演化会冻结策略，多数策略训练会冻结 harness，于是一侧的更新改变了另一侧正在解决的问题，而另一侧并不会随之调整。"
+      },
+      "how": {
+        "en": "DuetHarness treats policy and harness as a common-payoff game and alternates approximate best-response steps, training a hook-editing agent from rollout evidence while the policy is frozen and then training the policy with GRPO under the new harness plus earlier harnesses; on held-out Qwen3.5-9B tests it reaches 45.8% WebShop success, 94.8% / 90.7% ALFWorld unseen/seen success and 66.0% DBBench success, above Harness-R1 at 41.0% WebShop success and 77.6% / 70.7% ALFWorld, while freezing the editor drops WebShop success to 18.6%, below the 22.8% start, and the public code is at github.com/wxxv/DuetHarness.",
+        "zh": "DuetHarness 把策略和 harness 看成共同收益博弈，并交替执行近似最佳响应：策略冻结时，根据 rollout 证据训练一个修改 hook 的编辑器，随后在新 harness 与历史 harness 上用 GRPO 训练策略；在 Qwen3.5-9B 的留出测试上，它达到 WebShop 成功率 45.8%、ALFWorld unseen/seen 成功率 94.8% / 90.7%、DBBench 成功率 66.0%，高于 Harness-R1 的 WebShop 成功率 41.0% 和 ALFWorld 的 77.6% / 70.7%，而冻结编辑器会让 WebShop 成功率降到 18.6%，低于起始的 22.8%，公开代码在 github.com/wxxv/DuetHarness。"
+      },
+      "metric": {
+        "en": "ALFWorld unseen 94.8% vs Harness-R1 77.6%; WebShop success 45.8% vs 41.0%; frozen editor 18.6% vs start 22.8%",
+        "zh": "ALFWorld unseen 94.8% 对 Harness-R1 77.6%；WebShop 成功率 45.8% 对 41.0%；冻结编辑器 18.6% 对起始 22.8%"
+      },
+      "pills": [
+        {
+          "en": "ALFWorld unseen success",
+          "zh": "ALFWorld unseen 成功率",
+          "value": "94.8%",
+          "tone": "up"
+        },
+        {
+          "en": "WebShop success",
+          "zh": "WebShop 成功率",
+          "value": "45.8%",
+          "tone": "up"
+        },
+        {
+          "en": "DBBench success",
+          "zh": "DBBench 成功率",
+          "value": "66.0%",
+          "tone": "up"
+        },
+        {
+          "en": "Frozen editor, WebShop success",
+          "zh": "冻结编辑器的 WebShop 成功率",
+          "value": "18.6%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.30014",
+      "authors": "Wenxin Xu, Chen Jason Zhang, Xiao-Yong Wei, Yuanfeng Song (Hong Kong Polytechnic University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.30014"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/wxxv/DuetHarness"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2134911291290492984"
+        }
+      ]
+    },
+    {
+      "id": "hace-heterogeneous-agentic-coevolution-2610-16078",
+      "edition": "2026-12-21",
+      "tags": [
+        "co-evolution",
+        "harness-search"
+      ],
+      "title": {
+        "en": "HACE (Meta AI × University of Virginia, ICLR 2027): An LLM Agent, a Specialist Model, and the Harness Between Them Can Keep Improving One Another After the Specialist Has Already Converged",
+        "zh": "HACE（Meta AI × 弗吉尼亚大学，ICLR 2027）：即使专家模型已经收敛，LLM 智能体、专家模型和连接二者的 harness 仍能继续互相改进"
+      },
+      "short_title": {
+        "en": "HACE: agent, specialist, and harness coevolve",
+        "zh": "HACE：智能体、专家模型与 harness 协同演化"
+      },
+      "why": {
+        "en": "A specialist model that has already been trained to convergence can still improve when an LLM agent chooses its next training examples and the harness between them is allowed to change, because the useful teaching strategy itself shifts as the specialist catches up.",
+        "zh": "已经训练到收敛的专家模型仍能继续提升，前提是由 LLM 智能体挑选它下一步的训练样本，并允许二者之间的 harness 一起改变，因为专家模型追上来之后，有效的教学策略本身也会变化。"
+      },
+      "what": {
+        "en": "Self-improving LLM agents usually rewrite their own harness around a frozen model, but domain specialists such as recommenders, protein models, and materials models still depend on people to decide how they should be improved next.",
+        "zh": "自我改进的 LLM 智能体通常是在冻结模型周围改写自己的 harness，但推荐系统、蛋白质模型和材料模型这类领域专家模型，下一步该如何改进仍然依赖人工决定。"
+      },
+      "how": {
+        "en": "HACE trains the specialist on examples chosen by the agent, trains the agent only when its answer beats the current specialist, and uses evolutionary search to update the harness that controls what the agent sees and which examples each side learns from; from already converged specialists it leads mean HR@10 in all 15 recommendation settings with a 12.1% average relative gain, raises ESM-2 protein NDCG from 0.6285 to 0.6745 where earlier evolution methods gain at most 0.0040, and raises materials NDCG from 0.6388 to 0.6541, with code at github.com/facebookresearch/hace.",
+        "zh": "HACE 用智能体挑选的样本训练专家模型，只在智能体答案超过当前专家模型时训练智能体，并用进化搜索更新 harness，以决定智能体看到什么以及双方用哪些样本学习；从已经收敛的专家模型出发，它在全部 15 个推荐设置中平均 HR@10 最高，平均相对提升 12.1%，把 ESM-2 蛋白质 NDCG 从 0.6285 提升到 0.6745，而此前演化方法最多提升 0.0040，并把材料 NDCG 从 0.6388 提升到 0.6541，代码在 github.com/facebookresearch/hace。"
+      },
+      "metric": {
+        "en": "Recommendation mean HR@10 best in 15/15 settings, +12.1% average relative gain; ESM-2 NDCG 0.6285 → 0.6745; WBM NDCG 0.6388 → 0.6541",
+        "zh": "推荐任务 15/15 个设置平均 HR@10 最高，平均相对提升 12.1%；ESM-2 NDCG 0.6285 → 0.6745；WBM NDCG 0.6388 → 0.6541"
+      },
+      "pills": [
+        {
+          "en": "Recommendation settings led",
+          "zh": "推荐设置领先数",
+          "value": "15/15",
+          "tone": "up"
+        },
+        {
+          "en": "Average relative HR@10 gain",
+          "zh": "HR@10 平均相对提升",
+          "value": "+12.1%",
+          "tone": "up"
+        },
+        {
+          "en": "ESM-2 NDCG",
+          "zh": "ESM-2 NDCG",
+          "value": "0.6285 → 0.6745",
+          "tone": "up"
+        },
+        {
+          "en": "WBM NDCG",
+          "zh": "WBM NDCG",
+          "value": "0.6388 → 0.6541",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2610.16078",
+      "authors": "Wenqian Ye, Ziwei Guan, Zi Yang et al. (Meta AI; University of Virginia)",
+      "handle": "@wy2029",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2610.16078"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project Page",
+          "url": "https://facebookresearch.github.io/hace/"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/facebookresearch/hace"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/wy2029"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/wy2029/status/2134752271984668802"
+        }
+      ]
+    },
+    {
+      "id": "prelude-feedback-aware-recursive-self-improvement-2612-30693",
+      "edition": "2026-12-21",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "PRELUDE (UCAS Hangzhou Institute for Advanced Study): Choosing a Self-Training Update by the Next Learning Cycle It Creates Beats Picking the Update That Looks Best Right Now",
+        "zh": "PRELUDE（国科大杭州高等研究院）：按一次更新会造就的下一轮学习来选择自训练更新，优于挑选当下看起来最好的更新"
+      },
+      "short_title": {
+        "en": "PRELUDE: select updates for future learning",
+        "zh": "PRELUDE：为后续学习选择更新"
+      },
+      "why": {
+        "en": "In recursive self-training, the update that scores best immediately can be the worse choice for later rounds, because even fully correct solutions change the supervision the updated model will generate next.",
+        "zh": "在递归自训练中，当下得分最高的更新，对后续轮次可能反而是更差的选择，因为即使完全正确的解答也会改变更新后的模型接下来生成的监督信号。"
+      },
+      "what": {
+        "en": "A model that learns from its own verified solutions is also the generator of the next round's training material, so selecting an update by its immediate score, or by scoring every candidate through a full continuation, either misses that feedback or wastes compute.",
+        "zh": "从自身已验证解答中学习的模型，同时也是下一轮训练材料的生成者，因此按即时分数选择更新，或者把每个候选都完整往后训练一遍再比较，要么漏掉这种反馈，要么浪费算力。"
+      },
+      "how": {
+        "en": "PRELUDE uses learning dynamics to propagate both the learner change and the change in the material it will later generate along one shared reference continuation, then commits to at most one alternative, and the paper proves that even entirely correct material can reverse which update looks better; at matched compute on seven math benchmarks, PRELUDE-RFT beats Iterative RFT by 28.37 cumulative points on Qwen3-4B-Base and 21.98 on OLMo-3-7B-Base, and PRELUDE-GRPO beats GRPO by 34.99 and 31.28 points, with no public code linked in the paper.",
+        "zh": "PRELUDE 用学习动力学，沿着同一条参考延续同时传播学习者变化及其之后生成的训练材料变化，并且最多只完整继续一个备选方案，论文还证明即使训练材料完全正确，也可能逆转哪个更新看起来更好；在七个数学基准的匹配算力下，PRELUDE-RFT 相对 Iterative RFT 在 Qwen3-4B-Base 上累计多 28.37 个百分点、在 OLMo-3-7B-Base 上多 21.98 个百分点，PRELUDE-GRPO 相对 GRPO 分别多 34.99 和 31.28 个百分点，论文未链接公开代码。"
+      },
+      "metric": {
+        "en": "PRELUDE-RFT vs Iterative RFT: +28.37 / +21.98 pts cumulative gain; PRELUDE-GRPO vs GRPO: +34.99 / +31.28 pts",
+        "zh": "PRELUDE-RFT 相对 Iterative RFT：累计增益 +28.37 / +21.98 个百分点；PRELUDE-GRPO 相对 GRPO：+34.99 / +31.28 个百分点"
+      },
+      "pills": [
+        {
+          "en": "Qwen PRELUDE-RFT vs Iterative RFT",
+          "zh": "Qwen 上 PRELUDE-RFT 相对 Iterative RFT",
+          "value": "+28.37 pts",
+          "tone": "up"
+        },
+        {
+          "en": "OLMo PRELUDE-RFT vs Iterative RFT",
+          "zh": "OLMo 上 PRELUDE-RFT 相对 Iterative RFT",
+          "value": "+21.98 pts",
+          "tone": "up"
+        },
+        {
+          "en": "Qwen PRELUDE-GRPO vs GRPO",
+          "zh": "Qwen 上 PRELUDE-GRPO 相对 GRPO",
+          "value": "+34.99 pts",
+          "tone": "up"
+        },
+        {
+          "en": "OLMo PRELUDE-GRPO vs GRPO",
+          "zh": "OLMo 上 PRELUDE-GRPO 相对 GRPO",
+          "value": "+31.28 pts",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.30693",
+      "authors": "Xinrui Chen, Feihu Che, Ou Wu, Yi Du (Hangzhou Institute for Advanced Study, UCAS)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.30693"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2134958577911578651"
+        }
+      ]
+    },
+    {
+      "id": "manicycle-policy-self-improvement-weight-editing-2612-30834",
+      "edition": "2026-12-21",
+      "tags": [
+        "embodied",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "ManiCycle (Tsinghua University): After Setup, One Coding Agent Collects Demonstrations, Trains a Robot Policy, and Fixes Failures by Editing Weights, Raising Real Cup Handover from 2/13 to 10/13",
+        "zh": "ManiCycle（清华大学）：完成设置后，一个 coding agent 自行收集示范、训练机器人策略，并通过改权重修复失败，把真实杯子交接从 2/13 提升到 10/13"
+      },
+      "short_title": {
+        "en": "ManiCycle: a coding agent edits robot policy weights",
+        "zh": "ManiCycle：coding agent 直接修改机器人策略权重"
+      },
+      "why": {
+        "en": "A coding agent can run the robot-learning loop unattended after the task is set up, and when a failure is a specific wrong action it can repair the policy by editing weights instead of collecting another round of demonstrations.",
+        "zh": "任务设置完成后，coding agent 可以无人值守地跑完机器人学习闭环；当失败来自某个具体的错误动作时，它可以通过修改权重来修复策略，而不必再收集一轮示范。"
+      },
+      "what": {
+        "en": "Reliable manipulation policies usually need people to collect demonstrations, reset scenes, and diagnose deployment failures, so the improvement cycle stops whenever a person is not there.",
+        "zh": "可靠的操作策略通常需要人来收集示范、重置场景并诊断部署失败，所以只要人不在，改进循环就会停下来。"
+      },
+      "how": {
+        "en": "After setup, the agent writes and checks task and reset programs, collects verified demonstrations, trains an ACT policy, and then chooses between targeted fine-tuning and direct weight editing before retesting in closed loop; on 372 held-out starts across 17 LIBERO tasks, success rises from 64.52% to 79.57% and then 84.68%, versus 74.19% for ACT with random-start demonstrations, and on hardware weight editing raises cup handover from 2/13 to 10/13 and bowl placement from 69.2% to 84.6%, with code at github.com/ManiCycle/manicycle.",
+        "zh": "设置完成后，智能体编写并检查任务程序和重置程序，收集经过验证的示范，训练 ACT 策略，然后在针对性微调和直接改权重之间做选择，再闭环复测；在 17 个 LIBERO 任务的 372 个留出起点上，成功率从 64.52% 升至 79.57%，再到 84.68%，而用随机起点示范训练的 ACT 为 74.19%，真机上改权重把杯子交接从 2/13 提升到 10/13、把碗的放置从 69.2% 提升到 84.6%，代码在 github.com/ManiCycle/manicycle。"
+      },
+      "metric": {
+        "en": "LIBERO held-out 64.52% → 79.57% → 84.68%; cup handover 2/13 → 10/13; bowl placement 69.2% → 84.6%",
+        "zh": "LIBERO 留出集 64.52% → 79.57% → 84.68%；杯子交接 2/13 → 10/13；碗的放置 69.2% → 84.6%"
+      },
+      "pills": [
+        {
+          "en": "LIBERO held-out success",
+          "zh": "LIBERO 留出成功率",
+          "value": "64.52% → 84.68%",
+          "tone": "up"
+        },
+        {
+          "en": "Cup handover",
+          "zh": "杯子交接",
+          "value": "2/13 → 10/13",
+          "tone": "up"
+        },
+        {
+          "en": "Bowl placement",
+          "zh": "碗的放置",
+          "value": "69.2% → 84.6%",
+          "tone": "up"
+        },
+        {
+          "en": "Coin insertion, 20 demos",
+          "zh": "硬币插入（20 条示范）",
+          "value": "0% → 38.5%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.30834",
+      "authors": "Guangqi Jiang, Guanxing Qu, Ningyue Wang et al. (Tsinghua University)",
+      "handle": "@LuccaChiang",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.30834"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project Page",
+          "url": "https://manicycle.github.io/"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/ManiCycle/manicycle"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/LuccaChiang"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/LuccaChiang/status/2135019747582611498"
+        }
+      ]
+    },
+    {
+      "id": "roborsibench-embodied-rsi-transfer-2612-25122",
+      "edition": "2026-12-21",
+      "tags": [
+        "embodied",
+        "verification"
+      ],
+      "title": {
+        "en": "RoboRSIBench (Shanghai Jiao Tong × Shanghai AI Lab × NUS × UNC): A High Practice Score Is Not Recursive Self-Improvement When It Comes From Memorized Trajectories, and Current Embodied Agents Still Improve Only Inside a Fixed Workflow",
+        "zh": "RoboRSIBench（上海交大 × 上海人工智能实验室 × NUS × UNC）：练习时的高分如果来自记住的轨迹，就不能算递归自我改进，而当前具身智能体仍只在固定工作流内部改进"
+      },
+      "short_title": {
+        "en": "RoboRSIBench: practice gains are not transferable RSI",
+        "zh": "RoboRSIBench：练习得分不等于可迁移的 RSI"
+      },
+      "why": {
+        "en": "A robot agent that gets better at a task it keeps practicing has not necessarily improved itself in a transferable way, because the gain can be a memorized trajectory, and the agents tested still revise skills inside a fixed learning workflow rather than revising how they learn.",
+        "zh": "机器人智能体在反复练习的任务上变好，并不等于它获得了可迁移的自我改进，因为提升可能只是记住了轨迹；被测智能体仍然只是在固定学习流程里修改技能，而没有修改自己如何学习。"
+      },
+      "what": {
+        "en": "Embodied agents can revise their code, skills, or memory after physical interaction, but a rising success rate on the practiced task cannot tell reusable competence from narrow memorization, and peak practice scores can collapse by the final attempt.",
+        "zh": "具身智能体可以在物理交互后修改自己的代码、技能或记忆，但练习任务上不断上升的成功率无法区分可复用能力和狭窄的记忆，而且练习中的峰值分数可能在最后一次尝试时崩掉。"
+      },
+      "how": {
+        "en": "RoboRSIBench uses 30 dynamic manipulation tasks arranged as a skill-dependency DAG and a Playground-Exam protocol that gives a 6,000-step practice budget, freezes versioned experience, and scores one held-out attempt under Zero-Shot, Direct Practice and DAG Transfer; EmbodiedEvo's supermarket macro-mean falls from 87.0 at peak practice to 16.0 on the final attempt, prerequisite practice raises macro autonomous completion by 5.3 points for both tested agents but also causes negative transfer, and the authors conclude the gains are task-level improvement inside fixed workflows rather than full recursive self-improvement.",
+        "zh": "RoboRSIBench 使用按技能依赖 DAG 组织的 30 个动态操作任务，以及 Playground-Exam 协议：智能体获得 6,000 步练习预算，冻结带版本的经验，再在 Zero-Shot、Direct Practice 和 DAG Transfer 下各做一次留出评估；EmbodiedEvo 在超市场景的宏平均从练习峰值 87.0 降到最后一次尝试的 16.0，前置练习让两个被测智能体的宏平均自主完成率提高 5.3 个百分点，但也会造成负迁移，作者因此认为这些收益是固定工作流内的任务级改进，而不是完整的递归自我改进。"
+      },
+      "metric": {
+        "en": "EmbodiedEvo supermarket practice peak 87.0 → final attempt 16.0; prerequisite practice +5.3 pts macro autonomous completion for both agents",
+        "zh": "EmbodiedEvo 超市练习峰值 87.0 → 最后一次尝试 16.0；前置练习使两个智能体的宏平均自主完成率都 +5.3 个百分点"
+      },
+      "pills": [
+        {
+          "en": "Supermarket practice peak → final",
+          "zh": "超市练习峰值 → 最终尝试",
+          "value": "87.0 → 16.0",
+          "tone": "down"
+        },
+        {
+          "en": "Prerequisite-practice completion gain",
+          "zh": "前置练习带来的完成率提升",
+          "value": "+5.3 pts",
+          "tone": "up"
+        },
+        {
+          "en": "Tasks",
+          "zh": "任务数",
+          "value": "30",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.25122",
+      "authors": "Weiye Hu, Baijun Chen, Zhangzheng Tu et al. (Shanghai Jiao Tong University; Shanghai AI Laboratory; Zhejiang University; NUS; UNC Chapel Hill)",
+      "handle": "@OWW",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.25122"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project Page",
+          "url": "https://scalelab-evolve.github.io/roborsibench.github.io"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/OWW"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/OWW/status/2134729513074299093"
+        }
+      ]
+    },
     {
       "id": "recurva-nested-loops-explicit-rsi-2612-29132",
       "edition": "2026-12-20",
