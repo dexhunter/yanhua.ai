@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-22",
+        "en": "22 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-21",
       "date": "2026-12-21",
       "slot": "",
@@ -602,6 +611,405 @@
     }
   ],
   "items": [
+    {
+      "id": "rhe-rubric-guided-harness-evolution-2612-33053",
+      "edition": "2026-12-22",
+      "tags": [
+        "harness-search",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "RHE (Zhejiang University, Westlake University, Meituan): Turning Failures into Behavioral Rubrics Before Editing the Harness Lifts Held-Out SWE-bench Verified to 76.67% with GLM-5, Ahead of AHE",
+        "zh": "RHE（浙江大学、西湖大学、美团）：先把失败写成行为 rubric 再改 harness，让 GLM-5 在 SWE-bench Verified 留出集达到 76.67%，领先 AHE"
+      },
+      "short_title": {
+        "en": "RHE: rubric-guided harness evolution",
+        "zh": "RHE：行为 rubric 引导的 harness 演化"
+      },
+      "why": {
+        "en": "Harness evolution generalizes better when each failure is first written as a behavioral rubric (what the agent should do, when, and within what limits) instead of being mapped straight to a code edit, because one rubric can be realized in prompts, memory, tools or middleware and reused across rounds and even across environments.",
+        "zh": "如果先把每次失败写成一条行为 rubric（智能体该做什么、何时做、边界在哪里），而不是直接映射成一处代码修改，harness 演化的泛化会更好，因为同一条 rubric 可以落实到 prompt、记忆、工具或 middleware 中，并能跨轮次乃至跨环境复用。"
+      },
+      "what": {
+        "en": "Automated harness evolution usually couples execution traces directly to task-specific edits, with no intermediate specification separating what the agent should do from how the harness implements it.",
+        "zh": "自动 harness 演化通常把执行轨迹直接对应到针对具体任务的修改，缺少一层中间规格，把“智能体该做什么”和“harness 怎么实现”分开。"
+      },
+      "how": {
+        "en": "RHE keeps the model fixed, runs the agent, writes behavioral rubrics from failures, realizes each rubric as structural or guidance edits, and stores the evidence–rubric–edit provenance in a hierarchical experience memory; starting from the same single-tool harness over ten rounds, held-out SWE-bench Verified success reaches 76.67% with GLM-5 versus 71.05% for AHE and 71.90% initially, and 68.48% with GPT-5 versus 64.57% for AHE, AppWorld overall reaches 93.52% with GPT-5, and under a shared 2.40B-token optimization cap RHE still leads AHE 74.95% to 73.05% held-out; applicability-selected rubrics transfer from SWE-bench to AppWorld (61.60% vs 60.49% held-out), whereas importing all 40 rubrics hurts (59.26%), and the paper links no public code.",
+        "zh": "RHE 固定模型，运行智能体，从失败中写出行为 rubric，把每条 rubric 落实为结构类或指导类修改，并在分层经验记忆中保存“证据—rubric—修改”的来源关系；从同一个单工具 harness 出发演化十轮后，GLM-5 在 SWE-bench Verified 留出集的成功率达到 76.67%，AHE 为 71.05%，初始为 71.90%；GPT-5 为 68.48%，AHE 为 64.57%；GPT-5 在 AppWorld 总体达到 93.52%；在共享 2.40B token 的优化预算下，RHE 在留出集仍以 74.95% 对 73.05% 领先 AHE；按适用性筛选的 rubric 可从 SWE-bench 迁移到 AppWorld（留出集 61.60% 对 60.49%），而导入全部 40 条 rubric 反而下降到 59.26%；论文没有给出公开代码。"
+      },
+      "metric": {
+        "en": "SWE-bench Verified held-out (GLM-5) 76.67% vs AHE 71.05%; matched 2.40B-token cap 74.95% vs 73.05%",
+        "zh": "SWE-bench Verified 留出集（GLM-5）76.67% 对 AHE 71.05%；同等 2.40B token 预算 74.95% 对 73.05%"
+      },
+      "pills": [
+        {
+          "en": "SWE-bench Verified held-out, GLM-5",
+          "zh": "SWE-bench Verified 留出集（GLM-5）",
+          "value": "76.67%",
+          "tone": "up"
+        },
+        {
+          "en": "AppWorld overall, GPT-5",
+          "zh": "AppWorld 总体（GPT-5）",
+          "value": "93.52%",
+          "tone": "up"
+        },
+        {
+          "en": "Matched token cap, held-out",
+          "zh": "同等 token 预算留出集",
+          "value": "74.95%",
+          "tone": "up"
+        },
+        {
+          "en": "Importing all 40 rubrics",
+          "zh": "导入全部 40 条 rubric",
+          "value": "59.26%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.33053",
+      "authors": "Ruishan Fang, Xin Ye, Huaisheng Zhu, Bowen Ding, Jingang Wang, Zhengyu Chen, Tao Lin (Zhejiang University, Westlake University, Meituan)",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.33053"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2135390206685831473"
+        }
+      ]
+    },
+    {
+      "id": "winners-curse-double-checked-acceptance-2612-35155",
+      "edition": "2026-12-22",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "The Winner's Curse in Recursive Self-Improvement (Harvard, MIT): Scoring Each Chosen Edit on the Other Half of the Validation Batch Removes Selection Bias and Adds 6.6–8.8 Points Held-Out",
+        "zh": "递归自我改进中的赢家诅咒（哈佛、MIT）：在验证集另一半上为选中的修改打分，消除选择偏差，留出集提升 6.6–8.8 个百分点"
+      },
+      "short_title": {
+        "en": "Winner's curse: double-checked acceptance",
+        "zh": "赢家诅咒：双重核验接受规则"
+      },
+      "why": {
+        "en": "Self-improving code agents that keep whichever edit scores highest on a validation batch largely commit lucky noise, and simply picking the winner on one half and scoring it on the other half removes that bias and turns a stalled loop into real held-out gains.",
+        "zh": "自我改进的代码智能体如果总是保留验证集上得分最高的修改，大多是在接受运气带来的噪声；只要在一半数据上选出赢家、在另一半上打分，就能消除这种偏差，让停滞的循环变成真实的留出集提升。"
+      },
+      "what": {
+        "en": "When an agent proposes K scaffold edits and accepts the top scorer, the largest observed gain overstates the true gain, so validation scores climb while held-out performance stalls.",
+        "zh": "当智能体提出 K 个 scaffold 修改并接受得分最高者时，观测到的最大增益会高估真实增益，于是验证分数不断上升，留出集表现却停滞。"
+      },
+      "how": {
+        "en": "Double-Checked Acceptance splits the validation batch in two, selects a winner on each half and scores it on the other half (Consensus requires agreement; Argmax keeps the better cross-fitted pick); across 12 independent 15-step runs on HumanEval+ and Polyglot with Claude Sonnet 4 and GPT-4o at equal per-step validation cost, it cuts per-step confirmation bias from +3.90–4.37 pp to within [−0.54, +0.23] pp and lifts held-out solve rate by +6.58 to +8.80 pp over pooled greedy acceptance, which inflated HumanEval+ validation from 81.4% to 95.2% while held-out stalled at 79.0%; against a single 50/50 split it cuts confirmation MSE by 28–51% at K=8 and adds +4.83 pp held-out pooled over 48 paired runs, and the paper lists no public code.",
+        "zh": "Double-Checked Acceptance 把验证集一分为二，在每一半上选出赢家，再在另一半上为它打分（Consensus 要求两半一致；Argmax 保留交叉打分更好的那个）；在 HumanEval+ 和 Polyglot 上用 Claude Sonnet 4 与 GPT-4o 做 12 次独立的 15 步运行，在每步验证成本相同的情况下，它把每步确认偏差从 +3.90–4.37 pp 压到 [−0.54, +0.23] pp 以内，并比合并贪心接受在留出集上多解出 +6.58 到 +8.80 pp；贪心接受把 HumanEval+ 验证分数从 81.4% 推高到 95.2%，留出集却停在 79.0%；与单次 50/50 划分相比，在 K=8 时确认 MSE 降低 28–51%，48 组配对运行合并后留出集多 +4.83 pp；论文没有列出公开代码。"
+      },
+      "metric": {
+        "en": "Held-out +6.58 to +8.80 pp vs pooled greedy; confirmation bias +3.90–4.37 pp → within ±0.54 pp",
+        "zh": "留出集比合并贪心 +6.58 到 +8.80 pp；确认偏差从 +3.90–4.37 pp 降到 ±0.54 pp 以内"
+      },
+      "pills": [
+        {
+          "en": "Held-out gain vs greedy",
+          "zh": "相对贪心的留出集增益",
+          "value": "+6.58–8.80 pp",
+          "tone": "up"
+        },
+        {
+          "en": "Gain vs single split",
+          "zh": "相对单次划分的增益",
+          "value": "+4.83 pp",
+          "tone": "up"
+        },
+        {
+          "en": "Confirmation MSE cut, K=8",
+          "zh": "K=8 确认 MSE 降幅",
+          "value": "28–51%",
+          "tone": "up"
+        },
+        {
+          "en": "Greedy overfit gap, HumanEval+",
+          "zh": "贪心在 HumanEval+ 的过拟合差距",
+          "value": "16.2 pp",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.35155",
+      "authors": "Erfan Darzi, Buse Demir (Harvard University, MIT)",
+      "handle": "@DailyAIandSI",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.35155"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/DailyAIandSI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/DailyAIandSI/status/2135428119204901229"
+        }
+      ]
+    },
+    {
+      "id": "ai-reshaping-empirical-research-practices-2612-31175",
+      "edition": "2026-12-22",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "AI Agents Are Reshaping Research Practice (HPI, LMU, UPenn, ELLIS Tübingen et al.): Agent-Favored Statistics Like Holm's Correction Surged in 2026 Preprints and Are Echoed by AI-Assisted Peer Review",
+        "zh": "AI 智能体正在重塑科研实践（HPI、LMU、宾大、ELLIS 图宾根等）：Holm 校正等智能体偏好的统计方法在 2026 年预印本中激增，并被 AI 辅助的同行评审放大"
+      },
+      "short_title": {
+        "en": "AI agents reshape empirical research practice",
+        "zh": "AI 智能体重塑实证科研实践"
+      },
+      "why": {
+        "en": "AI agents are already changing how science is done, not just how it is written: the statistical habits agents favor surged in 2026 preprints and are praised by AI-assisted peer review, which can improve rigor but also risks a feedback loop that homogenizes methods and turns preregistration into a label rather than a commitment.",
+        "zh": "AI 智能体已经在改变科研怎么做，而不只是怎么写：智能体偏好的统计习惯在 2026 年预印本中激增，又被 AI 辅助的同行评审称赞，这可能提升严谨性，但也可能形成反馈回路，让方法趋同，并把预注册变成一个标签而不是真正的承诺。"
+      },
+      "what": {
+        "en": "It asks whether AI agents influence how researchers plan studies and analyze data, beyond helping write manuscripts and code.",
+        "zh": "它研究 AI 智能体除了帮忙写论文和代码之外，是否也在影响研究者如何设计研究、分析数据。"
+      },
+      "how": {
+        "en": "The authors combine 1.4M arXiv, bioRxiv and medRxiv preprints and over half a million peer reviews from 2022–2026 with experiments where Claude and GPT models answer the research questions of 200 arXiv studies using the same data; on arXiv, preregistration claims rose 16.2-fold (0.09% to 1.40%) from January to November 2026 and multiple-testing corrections 3.85-fold, driven by an 11.7-fold rise in Holm's correction, which overtook Bonferroni, while preregistration claims were 6.40 times as common in preprints flagged for AI-generated text and agents reported these practices far more often than the original authors.",
+        "zh": "作者把 2022–2026 年 140 万篇 arXiv、bioRxiv 和 medRxiv 预印本以及 50 多万份同行评审，与让 Claude 和 GPT 模型用同样数据回答 200 篇 arXiv 研究问题的实验结合起来；在 arXiv 上，2026 年 1 月到 11 月，预注册声明增加 16.2 倍（0.09% 到 1.40%），多重检验校正增加 3.85 倍，主要来自 Holm 校正 11.7 倍的增长，它已超过 Bonferroni；被标记为 AI 生成文本的预印本中，预注册声明的出现率是 6.40 倍，而智能体报告这些做法的频率远高于原作者。"
+      },
+      "metric": {
+        "en": "arXiv preregistration claims ×16.2 (0.09% → 1.40%); Holm's correction ×11.7 in 2026",
+        "zh": "arXiv 预注册声明 ×16.2（0.09% → 1.40%）；2026 年 Holm 校正 ×11.7"
+      },
+      "pills": [
+        {
+          "en": "Preregistration claims, Jan→Nov 2026",
+          "zh": "预注册声明（2026 年 1→11 月）",
+          "value": "×16.2",
+          "tone": "up"
+        },
+        {
+          "en": "Holm's correction mentions",
+          "zh": "Holm 校正提及",
+          "value": "×11.7",
+          "tone": "up"
+        },
+        {
+          "en": "Prereg claims in AI-flagged text",
+          "zh": "AI 文本标记中的预注册声明",
+          "value": "×6.40",
+          "tone": "up"
+        },
+        {
+          "en": "Preprints analyzed",
+          "zh": "分析的预印本",
+          "value": "1.4M",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.31175",
+      "authors": "Manuel Tonneau, Benedikt Höltgen, Valentin Hofmann, Neil Sehgal, Jonas Geiping, Hause Lin, Gillian Bolsover, Paul Röttger (HPI/University of Potsdam, LMU Munich, University of Pennsylvania, ELLIS Institute Tübingen and others)",
+      "handle": "@ManuelTonneau",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.31175"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/ManuelTonneau"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ManuelTonneau/status/2135388751627264447"
+        }
+      ]
+    },
+    {
+      "id": "smat-self-managing-agent-teams-2612-34628",
+      "edition": "2026-12-22",
+      "tags": [
+        "co-evolution",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "SMAT (Microsoft Research Asia, HUST, Fudan): Agent Teams Where Every Member Can Recruit and Reorganize Beat Orchestrators, and Built an SMT Solver in Three Hours That Outscored All Five SMT-COMP 2026 Track Winners Locally",
+        "zh": "SMAT（微软亚洲研究院、华中科技大学、复旦）：每个成员都能招募和重组团队的智能体团队胜过编排器，并在三小时内构建出本地评测中超过 SMT-COMP 2026 全部五个赛道冠军的 SMT 求解器"
+      },
+      "short_title": {
+        "en": "SMAT: self-managing agent teams",
+        "zh": "SMAT：自我管理的智能体团队"
+      },
+      "why": {
+        "en": "Agent teams beat both lone agents and orchestrator-led teams on long-horizon builds when every member can recruit, pause or dismiss teammates and curate shared context, because organizing the work then scales with the team instead of bottlenecking in one designer or orchestrator.",
+        "zh": "当每个成员都能招募、暂停或解散队友并整理共享上下文时，智能体团队在长程构建任务上会同时胜过单个智能体和编排器主导的团队，因为组织工作会随团队一起扩展，而不是卡在某一个设计者或编排器身上。"
+      },
+      "what": {
+        "en": "Most multi-agent systems fix roles and team size in advance or route all organizing through one orchestrator, which cannot keep up as long tasks evolve.",
+        "zh": "多数多智能体系统事先固定角色和团队规模，或把所有组织工作交给一个编排器，而它跟不上长任务的变化。"
+      },
+      "how": {
+        "en": "In SMAT every member holds equal authority to have teammates join, pause, resume and leave and to edit the team's shared context; within the cost of 16 independent runs it beats Best@16 on all five ProgramBench tasks and exceeds Union@16 by 8.36 points on average at 35.1% lower cost, leads native subagents by 11.94 points at 44.1% lower cost, and beats 32-agent teams by 8.9 points at 43% lower cost, while with GPT-6.3 Astra a team starting from one agent grew to 147 active members in under 19 minutes and built a 124,998-line SMT solver that outscored all five SMT-COMP 2026 track winners in local evaluation; code is announced for github.com/microsoft/SMAT.",
+        "zh": "在 SMAT 中，每个成员都有同等权限让队友加入、暂停、恢复和离开，也能编辑团队的共享上下文；在 16 次独立运行的成本内，它在 ProgramBench 全部五个任务上胜过 Best@16，平均超过 Union@16 8.36 个百分点且总成本低 35.1%，比原生 subagents 高 11.94 个百分点且成本低 44.1%，比 32 个智能体的团队高 8.9 个百分点且成本低 43%；使用 GPT-6.3 Astra 时，一个从单个智能体起步的团队在不到 19 分钟内扩展到 147 个活跃成员，构建出 124,998 行的 SMT 求解器，在本地评测中超过 SMT-COMP 2026 全部五个赛道冠军；代码宣布将发布在 github.com/microsoft/SMAT。"
+      },
+      "metric": {
+        "en": "ProgramBench +8.36 pts over Union@16 at 35.1% lower cost; +8.9 pts over 32-agent teams at 43% lower cost",
+        "zh": "ProgramBench 比 Union@16 高 8.36 分、成本低 35.1%；比 32 智能体团队高 8.9 分、成本低 43%"
+      },
+      "pills": [
+        {
+          "en": "Over Union@16, ProgramBench",
+          "zh": "ProgramBench 相对 Union@16",
+          "value": "+8.36 pts",
+          "tone": "up"
+        },
+        {
+          "en": "Over 32-agent teams",
+          "zh": "相对 32 智能体团队",
+          "value": "+8.9 pts",
+          "tone": "up"
+        },
+        {
+          "en": "Cost vs 32-agent teams",
+          "zh": "相对 32 智能体团队的成本",
+          "value": "−43%",
+          "tone": "up"
+        },
+        {
+          "en": "Peak active agents, SMT run",
+          "zh": "SMT 运行峰值活跃智能体",
+          "value": "147",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.34628",
+      "authors": "Xinglang Zhang, Hang Li, Donglin Bai, Yiqiu Guo, Xueting Han, Jing Bai (Microsoft Research Asia, Huazhong University of Science and Technology, Fudan University)",
+      "handle": "@ZhangXing3552",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.34628"
+        },
+        {
+          "zh": "GitHub 仓库（待发布）",
+          "en": "GitHub Repo (announced)",
+          "url": "https://github.com/microsoft/SMAT"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/ZhangXing3552"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ZhangXing3552/status/2135375294676816191"
+        }
+      ]
+    },
+    {
+      "id": "skill2env-agent-skills-to-rl-environments-2612-31936",
+      "edition": "2026-12-22",
+      "tags": [
+        "memory-skills",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "Skill2Env (NVIDIA): Turning 3.4k Public Agent Skills into 8k Executable RL Environments Lifts Qwen3.8-27B 9 Points on Terminal-Bench 2.1 in 150 Steps",
+        "zh": "Skill2Env（NVIDIA）：把 3.4k 个公开 Agent Skills 变成 8k 个可执行 RL 环境，150 步即让 Qwen3.8-27B 在 Terminal-Bench 2.1 提升 9 个百分点"
+      },
+      "short_title": {
+        "en": "Skill2Env: Agent Skills as RL environments",
+        "zh": "Skill2Env：把 Agent Skills 变成 RL 环境"
+      },
+      "why": {
+        "en": "Public Agent Skills already encode the tasks people want automated and how to check them, so converting them into executable RL environments gives a cheap, broadly transferable training signal, while adding LLM-judged rubric rewards slowed rather than helped benchmark gains.",
+        "zh": "公开的 Agent Skills 本身就编码了人们想自动化的任务以及检验方法，把它们变成可执行 RL 环境就能得到便宜且迁移性强的训练信号；而加入 LLM 评判的 rubric 奖励反而拖慢了基准提升。"
+      },
+      "what": {
+        "en": "Agentic RL needs many executable, verifiable environments that reflect real-world use, which repo-mined or taxonomy-seeded corpora capture only partly.",
+        "zh": "智能体 RL 需要大量贴近真实用途、可执行且可验证的环境，而从代码库挖掘或按分类体系生成的语料只能部分覆盖。"
+      },
+      "how": {
+        "en": "Skill2Env runs Codex agents in containers to turn 3.4k web-crawled, license-filtered Agent Skills into 8k Harbor-format terminal tasks (7,496 released) with programmatic tests and Skill-derived rubrics; outcome-only FlashREINFORCE RL on Qwen3.8-27B for 150 updates raises Terminal-Bench 2.1 pass@1 from 49.4% to 58.4% and the hand-verified S2EBench from 33.4% to 40.5%, while adding rubric-calibrated LLM-judge reward reached only 50.1% on Terminal-Bench 2.1, and the pipeline, SkillHub and dataset are public.",
+        "zh": "Skill2Env 在容器中运行 Codex 智能体，把 3.4k 个爬取并按许可证筛选的 Agent Skills 转成 8k 个 Harbor 格式终端任务（已发布 7,496 个），每个任务带程序化测试和由 Skill 派生的 rubric；在 Qwen3.8-27B 上只用结果奖励做 150 次 FlashREINFORCE 更新，Terminal-Bench 2.1 的 pass@1 从 49.4% 升到 58.4%，人工核验的 S2EBench 从 33.4% 升到 40.5%；而加入 rubric 校准的 LLM 评判奖励后，Terminal-Bench 2.1 只有 50.1%；pipeline、SkillHub 和数据集均已公开。"
+      },
+      "metric": {
+        "en": "Terminal-Bench 2.1 pass@1 49.4% → 58.4%; S2EBench 33.4% → 40.5%; rubric-calibrated RL 50.1%",
+        "zh": "Terminal-Bench 2.1 pass@1 49.4% → 58.4%；S2EBench 33.4% → 40.5%；rubric 校准 RL 50.1%"
+      },
+      "pills": [
+        {
+          "en": "Terminal-Bench 2.1 pass@1",
+          "zh": "Terminal-Bench 2.1 pass@1",
+          "value": "58.4%",
+          "tone": "up"
+        },
+        {
+          "en": "S2EBench pass@1",
+          "zh": "S2EBench pass@1",
+          "value": "40.5%",
+          "tone": "up"
+        },
+        {
+          "en": "Executable environments",
+          "zh": "可执行环境",
+          "value": "8k",
+          "tone": "up"
+        },
+        {
+          "en": "With rubric-judge reward, TB 2.1",
+          "zh": "加入 rubric 评判奖励（TB 2.1）",
+          "value": "50.1%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.31936",
+      "authors": "Binfeng Xu, Jian Hu, Hao Zhang, Shaokun Zhang, Yifan Zhang, Michael Demoret, Jan Kautz, Yi Dong (NVIDIA)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.31936"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/NVlabs/Skill2Env"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2135383615899128261"
+        }
+      ]
+    },
     {
       "id": "duetharness-bidirectional-policy-harness-co-optimization-2612-30014",
       "edition": "2026-12-21",
