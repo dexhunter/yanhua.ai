@@ -964,7 +964,7 @@
       },
       "why": {
         "en": "An autonomous research loop that keeps a change because one run scored higher is often keeping noise, because re-running unchanged code can move the score as much as the improvement being sought, and better statistical accept rules cannot help until the loop measures how noisy its score is.",
-        "zh": "自主科研循环如果因为一次运行分数更高就保留改动，往往保留的是噪声，因为重新运行未改动的代码也可能让分数变动到与所追求的提升相当的程度；在循环测量出分数有多嘈杂 之前，更好的统计接受规则也帮不上忙。"
+        "zh": "自主科研循环如果因为一次运行分数更高就保留改动，往往保留的是噪声，因为重新运行未改动的代码也可能让分数变动到与所追求的提升相当的程度；在循环测量出分数有多嘈杂之前，更好的统计接受规则也帮不上忙。"
       },
       "what": {
         "en": "Recent work proposes better statistical tests for the keep-or-discard decision in autonomous research agents, but the authors argue the first problem is that nobody measures the score's noise floor.",
