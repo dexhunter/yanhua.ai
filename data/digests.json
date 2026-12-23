@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-23",
+        "en": "23 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-22",
       "date": "2026-12-22",
       "slot": "",
@@ -611,6 +620,411 @@
     }
   ],
   "items": [
+    {
+      "id": "cls-rsi-complementary-learning-systems-harness-edits-2612-35114",
+      "edition": "2026-12-23",
+      "tags": [
+        "harness-search",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "CLS-RSI (NTU, HUST, CMU, UAE University): Admitting a Harness Edit Only If It Fixes More Than It Breaks, and Promoting It to the Always-On Core Only If Held-Out Tasks Hold Up, Beats Twelve Self-Improvement Methods (77.11 vs 68.35 Average)",
+        "zh": "CLS-RSI（南洋理工、华中科技、CMU、阿联酋大学）：只接受“修好的多于弄坏的”harness 修改，且只有留出任务不掉分才把它提升到常驻核心，平均分 77.11 对最强基线 68.35，超过十二种自我改进方法"
+      },
+      "short_title": {
+        "en": "CLS-RSI: two-speed harness edits",
+        "zh": "CLS-RSI：双速 harness 修改"
+      },
+      "why": {
+        "en": "Self-improving agents that keep any harness edit that raises the average score often break answers they already got right, while CLS-RSI improves without this forgetting because it judges each edit by how many tasks it fixes versus breaks and lets a rule apply to every future task only after held-out tasks show no loss beyond noise.",
+        "zh": "只要平均分上升就保留 harness 修改的自我改进智能体，常常会把原本答对的题弄错；CLS-RSI 能在不遗忘的情况下持续改进，因为它按每个修改“修好多少、弄坏多少”来判断，并且只有留出任务的损失不超过噪声时，才让一条规则作用于之后的所有任务。"
+      },
+      "what": {
+        "en": "Most harness-level self-improvement keeps an edit whenever it raises the benchmark mean, but an edit learned from a few failures is applied to every later input, so it can turn correct answers wrong and fail to transfer; of twelve published optimizers, 10 fell below their starting harness on DeepSearchQA and 7 on SWE-bench Verified.",
+        "zh": "大多数 harness 层面的自我改进只要基准平均分上升就保留修改，但由少数失败学来的修改会作用于之后的每个输入，可能把原本正确的答案改错，也无法迁移；十二种已发表优化器中，有 10 种在 DeepSearchQA、7 种在 SWE-bench Verified 上低于初始 harness。"
+      },
+      "how": {
+        "en": "Inspired by complementary learning systems, a fast wake stage writes scoped skills and code and admits an edit only if fixes minus breaks on paired probes of recent failures and solved tasks reach a threshold, while a slow sleep stage replays experience, drops or narrows skills and moves a skill into the always-on core only if held-out tasks lose no more than re-evaluation noise (~3%); with a frozen DeepSeek V4.1 Flash target and DeepSeek V4 Pro worker, CLS-RSI averaged 77.11 across nine QA, coding and deep-search benchmarks versus 68.35 for the strongest of twelve baselines (GEPA, ACE, ADAS, MetaHarness and others), passed 83.33% of Terminal-Bench 2.0 versus 76.67%, led DeepSearchQA 74.00 to 58.00, and was the only method above its initial harness on all nine; on QA it fixed 9.6–17.5% of questions while breaking 0.3–5.0%, and it also improved Claude Code as the evolved harness, but it needs verifiable outcomes to count flips, was tested with one target model, and its linked GitHub repo currently says only \"Open soon\".",
+        "zh": "受互补学习系统启发，快速的“清醒”阶段写出限定范围的技能和代码，只有当修改在近期失败任务与已解决任务的配对探针上“修好数减弄坏数”达到阈值时才接受；缓慢的“睡眠”阶段回放经验、删除或收窄技能，并且只有留出任务的损失不超过重复评测噪声（约 3%）时，才把技能并入常驻核心；在冻结的 DeepSeek V4.1 Flash 目标模型和 DeepSeek V4 Pro 修改模型下，CLS-RSI 在九个问答、编程和深度搜索基准上平均 77.11，十二个基线（GEPA、ACE、ADAS、MetaHarness 等）中最强者为 68.35；Terminal-Bench 2.0 通过率 83.33% 对 76.67%，DeepSearchQA 领先 74.00 对 58.00，并且是唯一在全部九个基准上都高于初始 harness 的方法；在问答任务上它修好 9.6–17.5% 的问题、弄坏 0.3–5.0%，作为被演化的 harness 也能改进 Claude Code；但它需要可验证的结果来统计翻转，只测试了一个目标模型，其链接的 GitHub 仓库目前只写着 “Open soon”。"
+      },
+      "metric": {
+        "en": "Nine-benchmark average 77.11 vs 68.35 (best of 12); Terminal-Bench 2.0 83.33% vs 76.67%; DeepSearchQA 74.00 vs 58.00",
+        "zh": "九基准平均 77.11 对 68.35（十二个基线中最强）；Terminal-Bench 2.0 83.33% 对 76.67%；DeepSearchQA 74.00 对 58.00"
+      },
+      "pills": [
+        {
+          "en": "Nine-benchmark average",
+          "zh": "九基准平均",
+          "value": "77.11",
+          "tone": "up"
+        },
+        {
+          "en": "Terminal-Bench 2.0",
+          "zh": "Terminal-Bench 2.0",
+          "value": "83.33%",
+          "tone": "up"
+        },
+        {
+          "en": "DeepSearchQA lead",
+          "zh": "DeepSearchQA 领先",
+          "value": "+16.0",
+          "tone": "up"
+        },
+        {
+          "en": "Optimizers below start, DeepSearchQA",
+          "zh": "DeepSearchQA 上低于初始的优化器",
+          "value": "10/12",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.35114",
+      "authors": "Ziyang Zhou, Fangzhou Xie, Ziqi Liu, Moayad Aloqaily, Kun Wang, Yang Liu (Nanyang Technological University, Huazhong University of Science and Technology, Carnegie Mellon University, United Arab Emirates University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.35114"
+        },
+        {
+          "zh": "GitHub 仓库（待发布）",
+          "en": "GitHub Repo (announced)",
+          "url": "https://github.com/Azhou0/CLS-RSI"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2135779822433407354"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/SionL73334"
+        },
+        {
+          "zh": "X 讨论帖",
+          "en": "X Commentary",
+          "url": "https://x.com/SionL73334/status/2135685398231728580"
+        }
+      ]
+    },
+    {
+      "id": "leah-jointly-training-agents-act-revise-harness-2612-36154",
+      "edition": "2026-12-23",
+      "tags": [
+        "harness-search",
+        "agentic-rl",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "LEAH (University of Minnesota, Uber, Virginia Tech, Amazon AGI, GE HealthCare): Training an Agent to Decide When and How to Revise Its Own Harness Mid-Task, With Separate Credit for Revisions, Reaches 96.43% on ALFWorld",
+        "zh": "LEAH（明尼苏达大学、Uber、弗吉尼亚理工、Amazon AGI、GE HealthCare）：训练智能体在任务中自主决定何时、如何修改自己的 harness，并为修改单独分配信用，ALFWorld 达到 96.43%"
+      },
+      "short_title": {
+        "en": "LEAH: learned mid-task harness revision",
+        "zh": "LEAH：学会在任务中修改 harness"
+      },
+      "why": {
+        "en": "Letting an agent rewrite parts of its harness while it works only helps if the agent is trained together with those revisions and each revision is credited for the later actions it shapes; adding revisions without that joint, hierarchical training barely beats a fixed harness.",
+        "zh": "让智能体在执行过程中改写自己 harness 的一部分，只有在智能体与这些修改一起训练、并且每次修改都因它影响的后续动作而获得信用时才有效；如果没有这种联合的分层训练，加入修改几乎不比固定 harness 好。"
+      },
+      "what": {
+        "en": "Most approaches optimize either the model or the harness while holding the other fixed, and the resulting harness gives the same guidance throughout a task, even though a useful harness should fit what the model can do and adapt to what each step requires.",
+        "zh": "大多数方法要么优化模型、要么优化 harness，同时固定另一个；得到的 harness 在整个任务中给出相同的指导，而有用的 harness 应当适配模型已有的能力，并随每一步的需求调整。"
+      },
+      "how": {
+        "en": "LEAH treats harness revision (skills, memory, extra instructions) as a decision the agent makes during execution and uses hierarchical RL with separate advantage estimates: revisions are credited for the downstream execution they induce, and actions are evaluated relative to their harness context; with Qwen3.5-9B it reaches 96.43% on ALFWorld versus 90.00% for joint GRPO with the same revision mechanism and 88.57% for ReAct + GRPO, 65.48 task-goal completion on AppWorld Test-Normal versus 61.90 and 58.33, and 76.04% average on MedAgentGym (Qwen2.5-7B-Instruct) versus 69.79 and 71.88; over three seeds it beats flat PPO with on-demand revision by 5.7 points on ALFWorld and 7.6 on MedAgentGym, training only execution while revisions come from a frozen model falls to 83.57%, and with the Deep Agents harness it solves 138 of 140 ALFWorld tasks (98.57%); the authors say they plan to release the code.",
+        "zh": "LEAH 把 harness 修改（技能、记忆、附加指令）视为智能体在执行中做出的决策，并用分层强化学习分别估计优势：修改因其引发的后续执行而获得信用，动作则相对于其所处的 harness 上下文来评估；使用 Qwen3.5-9B 时，它在 ALFWorld 达到 96.43%，而采用相同修改机制的联合 GRPO 为 90.00%，ReAct + GRPO 为 88.57%；AppWorld Test-Normal 任务目标完成率为 65.48，对比 61.90 和 58.33；MedAgentGym（Qwen2.5-7B-Instruct）平均 76.04%，对比 69.79 和 71.88；在三个随机种子上，它比带按需修改的扁平 PPO 在 ALFWorld 高 5.7 个点、在 MedAgentGym 高 7.6 个点；若只训练执行、修改来自冻结模型，则降到 83.57%；配合 Deep Agents harness 时，它解出 140 个 ALFWorld 任务中的 138 个（98.57%）；作者表示计划 发布代码。"
+      },
+      "metric": {
+        "en": "ALFWorld 96.43% vs 90.00% joint GRPO; AppWorld Test-N 65.48 vs 61.90; MedAgentGym 76.04% vs 71.88%",
+        "zh": "ALFWorld 96.43% 对联合 GRPO 90.00%；AppWorld Test-N 65.48 对 61.90；MedAgentGym 76.04% 对 71.88%"
+      },
+      "pills": [
+        {
+          "en": "ALFWorld success",
+          "zh": "ALFWorld 成功率",
+          "value": "96.43%",
+          "tone": "up"
+        },
+        {
+          "en": "AppWorld Test-Normal TGC",
+          "zh": "AppWorld Test-Normal TGC",
+          "value": "65.48",
+          "tone": "up"
+        },
+        {
+          "en": "MedAgentGym average",
+          "zh": "MedAgentGym 平均",
+          "value": "76.04%",
+          "tone": "up"
+        },
+        {
+          "en": "Deep Agents harness, ALFWorld",
+          "zh": "Deep Agents harness，ALFWorld",
+          "value": "98.57%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.36154",
+      "authors": "Jiangweizhi Peng, Adel Elmahdy, Jiaxiang Li, Ruida Zhou, Taha Kass-Hout, Cao Xiao, Mingyi Hong (University of Minnesota, Uber, Virginia Tech, Amazon AGI, GE HealthCare)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.36154"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2135701472620761489"
+        }
+      ]
+    },
+    {
+      "id": "acumen-optimizing-package-specific-agent-skills-2612-27552",
+      "edition": "2026-12-23",
+      "tags": [
+        "memory-skills",
+        "harness-search"
+      ],
+      "title": {
+        "en": "acumen (Stanford, scverse, NVIDIA, Helmholtz Munich): Skills Drafted From a Codebase Barely Help, but Rewriting Them From Agents' Real Failures Lifts Held-Out Success From 54% to 93% Across Seven Models",
+        "zh": "acumen（斯坦福、scverse、NVIDIA、亥姆霍兹慕尼黑）：直接根据代码库起草的技能几乎没用，而根据智能体真实失败反复改写后，七个模型的留出成功率从 54% 提升到 93%"
+      },
+      "short_title": {
+        "en": "acumen: failure-driven skill optimization",
+        "zh": "acumen：失败驱动的技能优化"
+      },
+      "why": {
+        "en": "Asking a coding agent to write a skill from a package's source gives little benefit, because agents often never open the skill and the draft rarely spells out the concrete steps they get wrong, whereas optimizing the skill against measured failures fixes both problems and transfers across model providers.",
+        "zh": "让编程智能体根据软件包源码写技能收效甚微，因为智能体常常根本不会打开这个技能，而且草稿很少写清它们真正出错的具体步骤；而根据实际测得的失败来优化技能，能同时解决这两个问题，并且可以跨模型提供商迁移。"
+      },
+      "what": {
+        "en": "It asks whether agent skills actually improve performance on the tasks they target and whether agents even decide to load them, since under progressive disclosure an agent sees only a one-line description and chooses whether to open the full skill file.",
+        "zh": "它研究智能体技能是否真的能提升目标任务的表现、智能体是否会选择加载它们，因为在渐进式披露下，智能体只能看到一行描述，并自行决定是否打开完整的 技能文件。"
+      },
+      "how": {
+        "en": "acumen splits curated tasks for a Python package into train, validation and test, lets agents attempt them, has a meta-agent rewrite the skill file from failure transcripts, selects the best version on validation and scores it on held-out tests; on the decoupler omics package, one-shot drafts left pooled test success at 59% (Fable) and 57% (Astra) versus 54% with no skill, while skills optimized by Claude Fable 5.1 raised mean held-out success across seven Anthropic and OpenAI models to 93%, skill loading from 45% to 85%, with five models reaching 100% and the two hard tasks going from about 0% to over 90%, at unchanged mean cost per run; skills optimized by GPT-6 Astra reached only 62%, and one optimization run costs about $200–$440, mostly agent evaluations; the code is MIT-licensed.",
+        "zh": "acumen 把为某个 Python 软件包精心设计的任务分为训练、验证和测试，让智能体去尝试，由一个元智能体根据失败记录改写 技能文件，在验证集上选出最佳版本，再在留出测试集上评分；在组学软件包 decoupler 上，一次性草稿让汇总测试成功率停留在 59%（Fable）和 57%（Astra），无技能时为 54%；而由 Claude Fable 5.1 优化的技能把七个 Anthropic 和 OpenAI 模型的平均留出成功率提升到 93%，技能加载率从 45% 提升到 85%，其中五个模型达到 100%，两个困难任务从约 0% 提升到 90% 以上，平均每次运行成本不变；由 GPT-6 Astra 优化的技能只达到 62%，一次优化运行约花费 200–440 美元，大部分用于智能体评测；代码采用 MIT 许可证。"
+      },
+      "metric": {
+        "en": "Held-out success 54% → 93% (optimized) vs 59% (one-shot draft); skill loading 45% → 85%",
+        "zh": "留出成功率 54% → 93%（优化后）对 59%（一次性草稿）；技能加载率 45% → 85%"
+      },
+      "pills": [
+        {
+          "en": "Held-out success, optimized skill",
+          "zh": "优化后技能的留出成功率",
+          "value": "93%",
+          "tone": "up"
+        },
+        {
+          "en": "No-skill baseline",
+          "zh": "无技能基线",
+          "value": "54%",
+          "tone": "flat"
+        },
+        {
+          "en": "Skill loading rate",
+          "zh": "技能加载率",
+          "value": "45% → 85%",
+          "tone": "up"
+        },
+        {
+          "en": "Optimized by GPT-6 Astra",
+          "zh": "由 GPT-6 Astra 优化",
+          "value": "62%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.27552",
+      "authors": "Pau Badia-i-Mompel, Severin Dicks, Tim Treis, Fabian J. Theis, Anshul Kundaje (Stanford University, scverse, NVIDIA, Helmholtz Munich, Technical University of Munich)",
+      "handle": "@michabbb",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.27552"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/scverse/acumen"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/michabbb"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/michabbb/status/2135516395396026861"
+        }
+      ]
+    },
+    {
+      "id": "when-does-harness-matter-llm-driven-discovery-2612-36303",
+      "edition": "2026-12-23",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "When Does the Harness Matter for LLM-Driven Discovery? (Duke, Minnesota, Caltech, Red Hat): Search Harnesses Usually Beat Best-of-N, but Switching the Model Reverses 41% of Harness Rankings and the Budget Unit Changes the Winner",
+        "zh": "LLM 驱动的发现中 harness 何时重要？（杜克、明尼苏达、加州理工、Red Hat）：搜索 harness 通常优于 Best-of-N，但更换模型会让 41% 的 harness 排名对调，预算单位也会改变赢家"
+      },
+      "short_title": {
+        "en": "When does the discovery harness matter?",
+        "zh": "发现任务的 harness 何时重要？"
+      },
+      "why": {
+        "en": "There is no universally best search harness for LLM-driven discovery, because harnesses trade the quality of each candidate against how many they can afford, so which one wins depends on the model, the task and whether the budget is counted in API dollars or evaluated candidates.",
+        "zh": "LLM 驱动的发现没有放之四海皆准的最佳搜索 harness，因为不同 harness 在每个候选的质量与可负担的候选数量之间做出不同取舍，所以谁胜出取决于模型、任务，以及预算是按 API 费用还是按评估的候选数来计算。"
+      },
+      "what": {
+        "en": "New discovery harnesses are usually evaluated on different tasks, models and budgets, which makes direct comparison difficult and leaves it unclear when the harness matters more than the model.",
+        "zh": "新的发现类 harness 通常在不同的任务、模型和预算下评估，这使得直接比较很困难，也不清楚 harness 何时比模型更重要。"
+      },
+      "how": {
+        "en": "The authors compare eleven harnesses (independent sampling, greedy refinement, tree search, evolutionary search and agent-directed search) on five tasks in mathematical construction, GPU kernel optimization and language-model training, with Claude Sonnet 4.5 and Opus 4.6 and shared evaluators, under both API-cost and candidate-count budgets; search harnesses beat Best-of-N in 78 of 100 combinations and the median gain from switching harnesses exceeds that from upgrading the model on every task except circle packing, but at equal API cost some harnesses evaluate nearly 20 times as many candidates as others, so changing the budget unit alters the top harness in five of ten task–model combinations, switching the model reverses 112 of 275 harness pairs (41%), and handing the loop to a coding agent helps with Opus but not with Sonnet.",
+        "zh": "作者在数学构造、GPU kernel 优化和语言模型训练的五个任务上，用 Claude Sonnet 4.5 和 Opus 4.6 以及共享评估器，在 API 费用和候选数量两种预算下比较了十一种 harness（独立采样、贪心改进、树搜索、进化搜索和智能体主导的搜索）；搜索 harness 在 100 种组合中的 78 种里优于 Best-of-N，除圆形填充外，每个任务上更换 harness 的中位收益都超过升级模型的收益；但在相同 API 费用下，有些 harness 评估的候选数几乎是另一些的 20 倍，因此改变预算单位会让十个任务—模型组合中的五个更换排名第一的 harness，更换模型会让 275 对 harness 中的 112 对（41%）顺序对调，而把循环交给编程智能体在 Opus 上有帮助、在 Sonnet 上则没有。"
+      },
+      "metric": {
+        "en": "Search beats Best-of-N in 78/100 settings; 41% of harness pairs reverse across models; budget unit changes the top harness in 5/10 combinations",
+        "zh": "100 种设置中 78 种搜索优于 Best-of-N；41% 的 harness 对在不同模型间顺序对调；预算单位使 5/10 组合的第一名改变"
+      },
+      "pills": [
+        {
+          "en": "Search beats Best-of-N",
+          "zh": "搜索优于 Best-of-N",
+          "value": "78/100",
+          "tone": "up"
+        },
+        {
+          "en": "Pairs reversed by model switch",
+          "zh": "换模型后顺序对调的对",
+          "value": "41%",
+          "tone": "down"
+        },
+        {
+          "en": "Candidates per dollar gap",
+          "zh": "每美元候选数差距",
+          "value": "~20x",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.36303",
+      "authors": "Furong Jia, Xinheng Ding, Chengrui Qu, Monica Agrawal, Akash Srivastava (Duke University, University of Minnesota, California Institute of Technology, Red Hat)",
+      "handle": "@i_Am_Snow_Flake",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.36303"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/i_Am_Snow_Flake"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/i_Am_Snow_Flake/status/2135730199991931083"
+        }
+      ]
+    },
+    {
+      "id": "measure-first-noise-floor-autonomous-research-loop-2612-36359",
+      "edition": "2026-12-23",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "Measure First (University of West Florida, Army Research Laboratory): Autonomous Research Loops Mostly Keep Changes After a Single Run, but the Score's Own Noise Can Exceed the Gain Being Chased, So Measure the Noise Floor Before Tuning the Accept Rule",
+        "zh": "Measure First（西佛罗里达大学、美国陆军研究实验室）：自主科研循环大多只跑一次就决定是否保留改动，但分数自身的噪声可能大于所追求的提升，因此应先测量噪声下限，再去改进接受规则"
+      },
+      "short_title": {
+        "en": "Measure first: noise floor of research loops",
+        "zh": "先测量：科研循环的噪声下限"
+      },
+      "why": {
+        "en": "An autonomous research loop that keeps a change because one run scored higher is often keeping noise, because re-running unchanged code can move the score as much as the improvement being sought, and better statistical accept rules cannot help until the loop measures how noisy its score is.",
+        "zh": "自主科研循环如果因为一次运行分数更高就保留改动，往往保留的是噪声，因为重新运行未改动的代码也可能让分数变动到与所追求的提升相当的程度；在循环测量出分数有多嘈杂 之前，更好的统计接受规则也帮不上忙。"
+      },
+      "what": {
+        "en": "Recent work proposes better statistical tests for the keep-or-discard decision in autonomous research agents, but the authors argue the first problem is that nobody measures the score's noise floor.",
+        "zh": "近期工作为自主科研智能体的“保留还是丢弃”决策提出了更好的统计检验，但作者认为首要问题是没有人测量分数的噪声下限。"
+      },
+      "how": {
+        "en": "They re-ran one production LLM distillation-and-quantization pipeline unchanged 30 times in each of 16 settings (480 runs), finding run-to-run spread varies 3.7-fold across settings and that the gain its authors were chasing cannot be told from this noise; of 18 deployed agent loops among 26 systems whose code they read, 16 keep a change after a single run and none enforces a noise estimate; replaying eleven accept rules, a five-run Welch t-test reaches 0.180 power at half a standard deviation versus 0.099 for the best valid e-process, rules that estimate noise from their own runs hold about 0.05 false-accept while rules with no measurement false-accept up to 0.46, and a noise estimate from only three runs breaks the corrected e-process in 11 of 16 settings; evaluating the same frozen weights 3,627 times on seven GPU models showed scores can move with the hardware, so they recommend re-running the unchanged pipeline at least ten times on the loop's own hardware, using a test that estimates noise from its runs, and reporting gains only from runs after the loop stops.",
+        "zh": "他们把一条生产级 LLM 蒸馏与量化流水线在不改动的情况下，于 16 种设置中各重复运行 30 次（共 480 次），发现运行间波动在不同设置间相差 3.7 倍，而其作者所追求的提升无法与这种噪声区分；在他们阅读代码的 26 个系统中，18 个已部署的智能体循环里有 16 个只跑一次就保留改动，没有一个在代码中强制估计噪声；回放十一种接受规则时，每组五次运行的 Welch t 检验在半个标准差处的检验功效为 0.180，而最好的有效 e-process 为 0.099；从自身运行估计噪声的规则把误接受率保持在约 0.05，而不做测量的规则误接受率最高达 0.46；仅用三次运行得到的噪声估计会让修正后的 e-process 在 16 种设置中的 11 种失效；在七种 GPU 上对同一冻结权重评估 3,627 次表明分数会随硬件变化；因此他们建议在循环所用的硬件上把未改动的流水线至少重跑十次，使用从自身运行估计噪声的检验，并且只根据循环停止后的运行来报告提升。"
+      },
+      "metric": {
+        "en": "16 of 18 deployed loops accept after one run; Welch power 0.180 vs 0.099 best e-process; no-measurement rules false-accept up to 0.46",
+        "zh": "18 个已部署循环中 16 个只跑一次就接受；Welch 功效 0.180 对最佳 e-process 0.099；不测量的规则误接受率最高 0.46"
+      },
+      "pills": [
+        {
+          "en": "Deployed loops keeping after one run",
+          "zh": "只跑一次就保留的已部署循环",
+          "value": "16/18",
+          "tone": "down"
+        },
+        {
+          "en": "Noise spread across settings",
+          "zh": "不同设置间噪声差异",
+          "value": "3.7x",
+          "tone": "flat"
+        },
+        {
+          "en": "Welch power at 0.5 SD",
+          "zh": "0.5 标准差处 Welch 功效",
+          "value": "0.180",
+          "tone": "up"
+        },
+        {
+          "en": "Repeated unchanged runs",
+          "zh": "未改动重复运行次数",
+          "value": "480",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.36359",
+      "authors": "Brian Jalaian, Venkat R. Dasari (University of West Florida, DEVCOM Army Research Laboratory)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.36359"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2135744686539026730"
+        }
+      ]
+    },
     {
       "id": "rhe-rubric-guided-harness-evolution-2612-33053",
       "edition": "2026-12-22",
