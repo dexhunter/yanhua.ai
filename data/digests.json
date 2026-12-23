@@ -739,7 +739,7 @@
       },
       "how": {
         "en": "LEAH treats harness revision (skills, memory, extra instructions) as a decision the agent makes during execution and uses hierarchical RL with separate advantage estimates: revisions are credited for the downstream execution they induce, and actions are evaluated relative to their harness context; with Qwen3.5-9B it reaches 96.43% on ALFWorld versus 90.00% for joint GRPO with the same revision mechanism and 88.57% for ReAct + GRPO, 65.48 task-goal completion on AppWorld Test-Normal versus 61.90 and 58.33, and 76.04% average on MedAgentGym (Qwen2.5-7B-Instruct) versus 69.79 and 71.88; over three seeds it beats flat PPO with on-demand revision by 5.7 points on ALFWorld and 7.6 on MedAgentGym, training only execution while revisions come from a frozen model falls to 83.57%, and with the Deep Agents harness it solves 138 of 140 ALFWorld tasks (98.57%); the authors say they plan to release the code.",
-        "zh": "LEAH 把 harness 修改（技能、记忆、附加指令）视为智能体在执行中做出的决策，并用分层强化学习分别估计优势：修改因其引发的后续执行而获得信用，动作则相对于其所处的 harness 上下文来评估；使用 Qwen3.5-9B 时，它在 ALFWorld 达到 96.43%，而采用相同修改机制的联合 GRPO 为 90.00%，ReAct + GRPO 为 88.57%；AppWorld Test-Normal 任务目标完成率为 65.48，对比 61.90 和 58.33；MedAgentGym（Qwen2.5-7B-Instruct）平均 76.04%，对比 69.79 和 71.88；在三个随机种子上，它比带按需修改的扁平 PPO 在 ALFWorld 高 5.7 个点、在 MedAgentGym 高 7.6 个点；若只训练执行、修改来自冻结模型，则降到 83.57%；配合 Deep Agents harness 时，它解出 140 个 ALFWorld 任务中的 138 个（98.57%）；作者表示计划 发布代码。"
+        "zh": "LEAH 把 harness 修改（技能、记忆、附加指令）视为智能体在执行中做出的决策，并用分层强化学习分别估计优势：修改因其引发的后续执行而获得信用，动作则相对于其所处的 harness 上下文来评估；使用 Qwen3.5-9B 时，它在 ALFWorld 达到 96.43%，而采用相同修改机制的联合 GRPO 为 90.00%，ReAct + GRPO 为 88.57%；AppWorld Test-Normal 任务目标完成率为 65.48，对比 61.90 和 58.33；MedAgentGym（Qwen2.5-7B-Instruct）平均 76.04%，对比 69.79 和 71.88；在三个随机种子上，它比带按需修改的扁平 PPO 在 ALFWorld 高 5.7 个点、在 MedAgentGym 高 7.6 个点；若只训练执行、修改来自冻结模型，则降到 83.57%；配合 Deep Agents harness 时，它解出 140 个 ALFWorld 任务中的 138 个（98.57%）；作者表示计划发布代码。"
       },
       "metric": {
         "en": "ALFWorld 96.43% vs 90.00% joint GRPO; AppWorld Test-N 65.48 vs 61.90; MedAgentGym 76.04% vs 71.88%",
@@ -813,11 +813,11 @@
       },
       "what": {
         "en": "It asks whether agent skills actually improve performance on the tasks they target and whether agents even decide to load them, since under progressive disclosure an agent sees only a one-line description and chooses whether to open the full skill file.",
-        "zh": "它研究智能体技能是否真的能提升目标任务的表现、智能体是否会选择加载它们，因为在渐进式披露下，智能体只能看到一行描述，并自行决定是否打开完整的 技能文件。"
+        "zh": "它研究智能体技能是否真的能提升目标任务的表现、智能体是否会选择加载它们，因为在渐进式披露下，智能体只能看到一行描述，并自行决定是否打开完整的技能文件。"
       },
       "how": {
         "en": "acumen splits curated tasks for a Python package into train, validation and test, lets agents attempt them, has a meta-agent rewrite the skill file from failure transcripts, selects the best version on validation and scores it on held-out tests; on the decoupler omics package, one-shot drafts left pooled test success at 59% (Fable) and 57% (Astra) versus 54% with no skill, while skills optimized by Claude Fable 5.1 raised mean held-out success across seven Anthropic and OpenAI models to 93%, skill loading from 45% to 85%, with five models reaching 100% and the two hard tasks going from about 0% to over 90%, at unchanged mean cost per run; skills optimized by GPT-6 Astra reached only 62%, and one optimization run costs about $200–$440, mostly agent evaluations; the code is MIT-licensed.",
-        "zh": "acumen 把为某个 Python 软件包精心设计的任务分为训练、验证和测试，让智能体去尝试，由一个元智能体根据失败记录改写 技能文件，在验证集上选出最佳版本，再在留出测试集上评分；在组学软件包 decoupler 上，一次性草稿让汇总测试成功率停留在 59%（Fable）和 57%（Astra），无技能时为 54%；而由 Claude Fable 5.1 优化的技能把七个 Anthropic 和 OpenAI 模型的平均留出成功率提升到 93%，技能加载率从 45% 提升到 85%，其中五个模型达到 100%，两个困难任务从约 0% 提升到 90% 以上，平均每次运行成本不变；由 GPT-6 Astra 优化的技能只达到 62%，一次优化运行约花费 200–440 美元，大部分用于智能体评测；代码采用 MIT 许可证。"
+        "zh": "acumen 把为某个 Python 软件包精心设计的任务分为训练、验证和测试，让智能体去尝试，由一个元智能体根据失败记录改写技能文件，在验证集上选出最佳版本，再在留出测试集上评分；在组学软件包 decoupler 上，一次性草稿让汇总测试成功率停留在 59%（Fable）和 57%（Astra），无技能时为 54%；而由 Claude Fable 5.1 优化的技能把七个 Anthropic 和 OpenAI 模型的平均留出成功率提升到 93%，技能加载率从 45% 提升到 85%，其中五个模型达到 100%，两个困难任务从约 0% 提升到 90% 以上，平均每次运行成本不变；由 GPT-6 Astra 优化的技能只达到 62%，一次优化运行约花费 200–440 美元，大部分用于智能体评测；代码采用 MIT 许可证。"
       },
       "metric": {
         "en": "Held-out success 54% → 93% (optimized) vs 59% (one-shot draft); skill loading 45% → 85%",
