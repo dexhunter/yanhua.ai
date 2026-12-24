@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-24",
+        "en": "24 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-23",
       "date": "2026-12-23",
       "slot": "",
@@ -620,6 +629,340 @@
     }
   ],
   "items": [
+    {
+      "id": "ras-recursive-autonomous-science-self-improving-harness-2612-33746",
+      "edition": "2026-12-24",
+      "tags": [
+        "harness-search",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "RAS (Northwestern, Michigan, UNC): Letting a Frozen Model's Scientific Agent Rewrite Its Own Harness, and Keeping an Edit Only When Fresh Runs Confirm It, Lifts Campaign Resolution From 19% to 67% and 86%",
+        "zh": "RAS（西北大学、密歇根大学、UNC）：让冻结模型的科研智能体改写自己的 harness，且只有新运行确认有效才保留修改，把实验战役的解决率从 19% 提升到 67% 和 86%"
+      },
+      "short_title": {
+        "en": "RAS: self-improving science harnesses",
+        "zh": "RAS：自我改进的科研 harness"
+      },
+      "why": {
+        "en": "A scientific agent can get better at science without changing its model, because RAS diagnoses whether the campaign is held back by experiment planning or by predictive modeling, edits only that part of the harness, and keeps an edit only after fresh runs confirm the gain.",
+        "zh": "科研智能体可以在不改变模型的情况下更擅长做科研，因为 RAS 会诊断实验战役是受限于实验规划还是预测建模，只修改 harness 中对应的部分，并且只有新运行确认有提升后才保留修改。"
+      },
+      "what": {
+        "en": "The harnesses of prompts, skills and code that guide autonomous scientific discovery are mostly hand-engineered, and methods that evolve harnesses automatically have been tested on software and reasoning tasks with cheap, reliable feedback, not on costly, noisy experimental campaigns.",
+        "zh": "引导自主科学发现的 prompt、技能和代码所构成的 harness 大多是人工设计的；自动演化 harness 的方法此前只在反馈廉价且可靠的软件和推理任务上测试过，而没有在代价高、噪声大的实验战役上测试。"
+      },
+      "how": {
+        "en": "On Autonomous Science Bench each campaign is graded on discovery (what the agent measures) and learning (how well its model predicts held-out designs); in each of four recursion steps RAS diagnoses which gate is weaker, has the executor's own coding agent edit the planning or modeling files, screens branches by replaying recorded measurements, simulation or two new runs, and keeps a branch only if two fresh confirmation runs beat the incumbent by more than one standard error without losing a gate it always passed; on fresh evaluation runs GPT-5.6 Luna's resolution rate rose from 19% to 67% and Sonnet 5.5's from 19% to 86% (p < 0.001), versus 33% and 64% for a flat control with the same four steps that restarts from the base harness, and selected harnesses cost $0.26 and $0.32 per run against $9.61 for Opus 5.5 and $10.57 for GPT-6 Astra, which resolved 67% and 72%; 18 of the 19 kept edits changed a script or skill, 11 of 30 branches that advanced to confirmation were rejected, and on an unseen biology campaign transferred procedures lifted both executors from 0/6 to 2/6 passing runs without further recursion, though that evidence covers one campaign and, like all campaigns here, replayed or simulated rather than live lab data; the code and evolved harnesses are public.",
+        "zh": "在 Autonomous Science Bench 上，每个实验战役按发现（智能体测到了什么）和学习（其模型对留出设计的预测有多好）两项门槛评分；在四步递归的每一步中，RAS 先诊断哪一项门槛更弱，让执行模型自己的编程智能体修改规划或建模文件，通过回放已有测量、模拟或两次新运行来筛选分支，并且只有当两次新的确认运行比当前最佳 harness 高出超过一个标准误、且不丢失它原本总能通过的门槛时才保留；在新的评估运行上，GPT-5.6 Luna 的解决率从 19% 升到 67%，Sonnet 5.5 从 19% 升到 86%（p < 0.001），而同样四步、但每步都从基础 harness 重新开始的扁平对照分别为 33% 和 64%；入选 harness 每次运行成本为 0.26 和 0.32 美元，而 Opus 5.5 为 9.61 美元、GPT-6 Astra 为 10.57 美元，后两者解决率分别为 67% 和 72%；19 个保留的修改中有 18 个改动了脚本或技能，进入确认阶段的 30 个分支中有 11 个被拒绝；在一个未见过的生物学战役上，迁移过来的流程在不再递归的情况下让两个执行模型的通过次数都从 0/6 升到 2/6，不过这一证据只覆盖一个战役，而且和这里所有战役一样，使用的是回放或模拟数据，而非真实实验室数据；代码和演化后的 harness 均已公开。"
+      },
+      "metric": {
+        "en": "Resolution rate: GPT-5.6 Luna 19% → 67%, Sonnet 5.5 19% → 86% (flat control 33%, 64%); unseen biology campaign 0/6 → 2/6 for both",
+        "zh": "解决率：GPT-5.6 Luna 19% → 67%，Sonnet 5.5 19% → 86%（扁平对照 33%、64%）；未见过的生物学战役两者均 0/6 → 2/6"
+      },
+      "pills": [
+        {
+          "en": "Sonnet 5.5 with RAS",
+          "zh": "Sonnet 5.5 + RAS",
+          "value": "86%",
+          "tone": "up"
+        },
+        {
+          "en": "GPT-5.6 Luna with RAS",
+          "zh": "GPT-5.6 Luna + RAS",
+          "value": "67%",
+          "tone": "up"
+        },
+        {
+          "en": "Base harness, both executors",
+          "zh": "基础 harness，两个执行模型",
+          "value": "19%",
+          "tone": "flat"
+        },
+        {
+          "en": "Cost per run vs frontier agents",
+          "zh": "每次运行成本对比前沿智能体",
+          "value": "~1/30",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.33746",
+      "authors": "Yibo Wen, Maojiang Su, Jiale Chen, Ali ElSheikh, Weimin Wu, Chenwei Wu, Mohit Bansal, Han Liu on behalf of the OpenSSI Team (Northwestern University, University of Michigan, UNC Chapel Hill)",
+      "handle": "@WeiminWu1199089",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.33746"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/Open-SSI/RAS"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project page",
+          "url": "https://ras.open-ssi.org"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/WeiminWu1199089"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/WeiminWu1199089/status/2136121046625563045"
+        }
+      ]
+    },
+    {
+      "id": "recursearch-autoresearch-history-dag-recursive-calls",
+      "edition": "2026-12-24",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "RecurSearch (University of Virginia): Storing AutoResearch History as an External Graph and Handing Selected Subgraphs to Fresh Recursive Sessions Keeps Long Searches Improving, Leading CORAL and SwarmResearch on All Four Tasks",
+        "zh": "RecurSearch（弗吉尼亚大学）：把 AutoResearch 的历史存成外部图，并把选定子图交给全新的递归会话，让长时间搜索持续进步，在全部四个任务上领先 CORAL 和 SwarmResearch"
+      },
+      "short_title": {
+        "en": "RecurSearch: research history as a graph",
+        "zh": "RecurSearch：把科研历史当作图"
+      },
+      "why": {
+        "en": "Long AutoResearch runs stop improving partly because the growing history of experiments either floods the agent's context or gets lost, while RecurSearch keeps making progress at large budgets because it keeps that history outside the model as a graph and lets the model pass only the relevant part to fresh sessions that can combine discoveries from separate branches.",
+        "zh": "长时间的 AutoResearch 运行会停滞，部分原因是不断增长的实验历史要么塞满智能体的上下文，要么被丢失；而 RecurSearch 在大预算下仍能持续进步，因为它把这段历史作为图保存在模型之外，并让模型只把相关部分交给全新的会话，这些会话可以组合来自不同分支的发现。"
+      },
+      "what": {
+        "en": "As an AutoResearch agent explores, it accumulates evaluated programs, test results and debugging sessions; keeping only the best program can discard work that solves the current bottleneck, while persistent sessions fill up with old logs (the 12 CORAL runs underwent 205 context compactions), and what the agent needs from history often becomes clear only during the experiment.",
+        "zh": "随着 AutoResearch 智能体不断探索，它会积累已评估的程序、测试结果和调试会话；只保留最佳程序可能丢掉恰好能解决当前瓶颈的工作，而持续会话会被旧日志塞满（12 次 CORAL 运行共经历 205 次上下文压缩），而且智能体需要历史中的哪部分，往往要到实验进行中才清楚。"
+      },
+      "how": {
+        "en": "RecurSearch stores each evaluated program with its evaluation, research notes and parent links in a directed acyclic graph; a persistent root session picks what to investigate and which prior programs to build on, passes the instruction and a reference to those programs' ancestor subgraph to a fresh session, which explores locally and can query that history on demand, and writes the best new program back into the graph; with Gemini 4 Hydrogen and the same sandboxed coding harness, three runs per method and up to 1B tokens or 14 hours per run, its mean best score across four FrontierSWE v2 and OpenWorldEngineer tasks at 500M tokens was 47.74 versus 39.40 for CORAL and 34.30 for SwarmResearch, and at each task's largest shared budget it led LVGL 55.68 vs 42.97, Git in Zig 39.38 vs 30.90, libexpat assembly 61.57 vs 60.72 and snooker prediction 72.19 vs 63.21; between 250M and 500M tokens the share of its gains from experiments that combined separate branches rose from 18.1% to 78.9%, letting the model choose what to investigate beat three rule-based schedulers on LVGL, and a single session with the same graph scored higher early but was overtaken; runs are few, ablations were run once, and the blog links no code.",
+        "zh": "RecurSearch 把每个已评估的程序连同其评估结果、研究笔记和父节点链接存入一个有向无环图；一个持续运行的根会话决定下一步研究什么、基于哪些先前程序，把研究指令和这些程序祖先子图的引用交给一个全新的会话，后者在本地探索并按需查询这段历史，再把最好的新程序写回图中；在使用 Gemini 4 Hydrogen 和相同沙箱编程 harness、每种方法运行三次、每次最多 10 亿 token 或 14 小时的设置下，它在 FrontierSWE v2 和 OpenWorldEngineer 的四个任务上，于 5 亿 token 时的平均最佳分数为 47.74，CORAL 为 39.40，SwarmResearch 为 34.30；在各任务最大的共同预算下，它在 LVGL 上 55.68 对 42.97，Zig 重写 Git 上 39.38 对 30.90，libexpat 汇编上 61.57 对 60.72，斯诺克预测上 72.19 对 63.21；在 2.5 亿到 5 亿 token 之间，来自合并不同分支的实验所贡献的提升占比从 18.1% 升到 78.9%；在 LVGL 上，让模型自行决定研究什么优于三种基于规则的调度策略；使用同一张图的单会话早期得分更高，但随后被超越；运行次数较少，消融实验只跑了一次，博客也没有链接代码。"
+      },
+      "metric": {
+        "en": "Mean best score at 500M tokens 47.74 vs 39.40 (CORAL) and 34.30 (SwarmResearch); leads all four tasks at matched budgets",
+        "zh": "5 亿 token 时平均最佳分数 47.74，对 CORAL 39.40、SwarmResearch 34.30；在相同预算下领先全部四个任务"
+      },
+      "pills": [
+        {
+          "en": "Four-task mean at 500M tokens",
+          "zh": "5 亿 token 时四任务平均",
+          "value": "47.74",
+          "tone": "up"
+        },
+        {
+          "en": "CORAL at 500M tokens",
+          "zh": "CORAL，5 亿 token",
+          "value": "39.40",
+          "tone": "flat"
+        },
+        {
+          "en": "Git in Zig at matched budget",
+          "zh": "相同预算下 Zig 重写 Git",
+          "value": "39.38 vs 30.90",
+          "tone": "up"
+        },
+        {
+          "en": "Gains from cross-branch experiments, 250M–500M",
+          "zh": "2.5 亿–5 亿 token 间跨分支实验贡献的提升",
+          "value": "78.9%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Tingyu Li, Zhepei Wei, Yu Meng (University of Virginia)",
+      "handle": "@tylilacKaruha",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://saito-karuha.github.io/blog/recursearch/"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/tylilacKaruha"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/tylilacKaruha/status/2136137169127547377"
+        }
+      ]
+    },
+    {
+      "id": "skill-coe-contrast-guided-skill-evolution-2612-36903",
+      "edition": "2026-12-24",
+      "tags": [
+        "memory-skills"
+      ],
+      "title": {
+        "en": "Skill-CoE (USTC, iFLYTEK): Revising the Current Skill and Rebuilding One From Scratch, Then Recombining Them by Pairwise Comparison, Makes Skill Evolution Gain Under Every Starting Skill (ALFWorld 93.03%)",
+        "zh": "Skill-CoE（中国科大、科大讯飞）：先修改当前技能并从零重建一个技能，再按成对比较重组两者，使技能演化在各种初始技能下都能获得提升（ALFWorld 93.03%）"
+      },
+      "short_title": {
+        "en": "Skill-CoE: contrast-guided skill evolution",
+        "zh": "Skill-CoE：对比引导的技能演化"
+      },
+      "why": {
+        "en": "Agents that learn by evolving external skills can gain or lose depending on which skills they start with, while Skill-CoE improves consistently because it explores two update directions from the same experience and recombines them using comparisons against the current skill, keeping useful old procedures while adding new ones.",
+        "zh": "通过演化外部技能来学习的智能体，其收益或损失取决于起始技能；而 Skill-CoE 能持续改进，因为它从同一批经验出发探索两种更新方向，并依据与当前技能的比较将两者重组，在加入新流程的同时保留原有的有效流程。"
+      },
+      "what": {
+        "en": "Existing methods evolve skills by revising prior skills from new interaction experience, but their learning gains vary substantially with the initial skills even under the same later training tasks, sometimes turning negative, because the initial skills shape both the experience collected and the updates made.",
+        "zh": "现有方法根据新的交互经验修改已有技能来演化技能，但即使后续训练任务相同，其学习收益也会随初始技能大幅变化，有时甚至为负，因为初始技能既影响收集到的经验，也影响随后的更新。"
+      },
+      "how": {
+        "en": "Given the same experience, Skill-CoE builds two candidates, one by revising the current skill and one by reconstructing a skill from scratch, compares their executions on the same tasks with a pairwise preference objective that uses the current skill as a fixed reference, and recombines them to add useful new procedures while preserving effective existing behavior; with a frozen Qwen3.8-27B and three runs each, starting from empty skills it reached 93.03% on ALFWorld versus 86.07% for SkillOpt and 85.07% for ACE, 85.71 task-goal completion on AppWorld versus 82.54 for ACE, 77.38 average score on ScienceWorld versus 74.60, and 81.07% on SpreadsheetBench versus 74.40; across three initial-skill settings it kept positive gains everywhere, averaging +6.55 points on ALFWorld and +3.57 on AppWorld, while SkillOpt swung from +4.37 to −4.56 on AppWorld; dropping recombination caused the largest ablation loss (ALFWorld −9.45), and it also led with Qwen3.5-9B and Ministral-3-8B, though absolute scores stayed low on Ministral; the code is an anonymous repository.",
+        "zh": "给定同一批经验，Skill-CoE 构造两个候选：一个通过修改当前技能得到，另一个从零重建；它用成对偏好目标在相同任务上比较两者的执行结果，并以当前技能作为固定参照，然后重组两者，在保留有效既有行为的同时加入有用的新流程；在冻结的 Qwen3.8-27B 上、每项三次运行，从空技能开始时，它在 ALFWorld 达到 93.03%，SkillOpt 为 86.07%，ACE 为 85.07%；AppWorld 任务目标完成率为 85.71，ACE 为 82.54；ScienceWorld 平均分 77.38，ACE 为 74.60；SpreadsheetBench 为 81.07%，SkillOpt 为 74.40；在三种初始技能设置下它始终保持正收益，ALFWorld 平均 +6.55 个点，AppWorld 平均 +3.57 个点，而 SkillOpt 在 AppWorld 上从 +4.37 变为 −4.56；去掉重组造成的消融损失最大（ALFWorld −9.45）；在 Qwen3.5-9B 和 Ministral-3-8B 上它同样领先，不过 Ministral 上的绝对分数仍然较低；代码放在匿名仓库中。"
+      },
+      "metric": {
+        "en": "ALFWorld 93.03% vs 86.07% SkillOpt; SpreadsheetBench 81.07% vs 74.40%; positive gains under all initial skills",
+        "zh": "ALFWorld 93.03% 对 SkillOpt 86.07%；SpreadsheetBench 81.07% 对 74.40%；所有初始技能下均为正收益"
+      },
+      "pills": [
+        {
+          "en": "ALFWorld success",
+          "zh": "ALFWorld 成功率",
+          "value": "93.03%",
+          "tone": "up"
+        },
+        {
+          "en": "SpreadsheetBench success",
+          "zh": "SpreadsheetBench 成功率",
+          "value": "81.07%",
+          "tone": "up"
+        },
+        {
+          "en": "Mean ALFWorld gain across initial skills",
+          "zh": "不同初始技能下 ALFWorld 平均增益",
+          "value": "+6.55",
+          "tone": "up"
+        },
+        {
+          "en": "Without recombination, ALFWorld",
+          "zh": "去掉重组后，ALFWorld",
+          "value": "−9.45",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.36903",
+      "authors": "Yizhong Zhang, Haotian Zhang, Ao Yu, Zhenya Huang, Qi Liu, Shijin Wang (University of Science and Technology of China, iFLYTEK)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.36903"
+        },
+        {
+          "zh": "代码（匿名）",
+          "en": "Code (anonymous)",
+          "url": "https://anonymous.4open.science/r/Skill-CoE-2737"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2135829549774475399"
+        }
+      ]
+    },
+    {
+      "id": "pawl-skill-lock-in-self-evolving-skill-libraries-2612-38463",
+      "edition": "2026-12-24",
+      "tags": [
+        "memory-skills",
+        "verification"
+      ],
+      "title": {
+        "en": "PAWL (AWS, HSBC): Randomly Withholding a Skill to Get a Task-Matched No-Skill Comparison Lets Self-Evolving Libraries Retire Harmful Skills That Success Counts Keep (16 of 18 vs 2 of 18)",
+        "zh": "PAWL（AWS、汇丰）：随机停用某个技能以获得同任务的无技能对照，让自我演化的技能库能淘汰成功计数法留住的有害技能（16/18 对 2/18）"
+      },
+      "short_title": {
+        "en": "PAWL: retiring harmful self-written skills",
+        "zh": "PAWL：淘汰有害的自写技能"
+      },
+      "why": {
+        "en": "Self-evolving agents can keep a harmful skill they wrote themselves even while it keeps being evaluated, because rarely used skills get their harm averaged away, optimistic judges hide failures, and newer skills take over routing; PAWL catches such skills because it compares each skill with outcomes on the same tasks when the skill is withheld.",
+        "zh": "自我演化的智能体即使持续评估自己写下的有害技能，也可能一直保留它，因为很少被使用的技能其危害会被平均掉，乐观的评判者会掩盖失败，而更新的技能会抢走路由；PAWL 能发现这类技能，因为它把每个技能与在相同任务上停用该技能时的结果进行比较。"
+      },
+      "what": {
+        "en": "Self-improving agents store experience as reusable skills, and common lifecycle rules judge a skill by counting its successes, but a skill used on few tasks cannot reach a retirement cutoff however badly it does, and a judge that calls failures passes makes raw success look fine.",
+        "zh": "自我改进的智能体会把经验存成可复用的技能，常见的生命周期规则通过统计成功次数来评判技能，但只在少数任务上被使用的技能无论表现多差都难以触及淘汰线，而把失败判为通过的评判者会让原始成功率看起来正常。"
+      },
+      "how": {
+        "en": "PAWL randomly solves 15% of the tasks routed to a skill without it, turns each outcome into the result minus the estimated no-skill success on that task, and uses confidence bounds that stay valid under repeated inspection: retire when the upper bound falls below zero, admit when the lower bound clears a set bar; with Claude Opus 4.7 as solver on MBPP+ and simulated false-pass rates of 0.45, it retired 16 of 18 planted harmful skills versus 2 of 18 for the success-count rule, and 8 of 18 versus 0 of 18 at 0.70; normalizing counts by use still caught 0 of 31 harmful sequences at 0.70 versus 14 of 31 for PAWL, and on screened synthesized coding skills under strong simulated bias it admitted 15 of 18 helpful candidates and none of 18 harmful ones, while plain mean thresholding admitted 13 of 18 harmful ones; but detection needs many attempts (median 332 at false-pass 0.70), live judges penalized skill outputs relative to references and retired 12 of 18 near-neutral skills over 1,000 rounds, held-out accuracy showed no clear gain, and the planted harms were hand-written designs.",
+        "zh": "PAWL 在路由到某个技能的任务中随机抽取 15%，不使用该技能来求解，把每个结果转换为“结果减去该任务上估计的无技能成功率”，并使用在反复检查下仍然有效的置信界：上界低于零则淘汰，下界超过设定标准则准入；在 MBPP+ 上以 Claude Opus 4.7 作为求解模型，模拟误通过率为 0.45 时，它淘汰了 18 个植入有害技能中的 16 个，成功计数规则只淘汰 2 个；误通过率为 0.70 时为 8/18 对 0/18；按使用次数归一化的计数在 0.70 时仍只发现 31 个有害序列中的 0 个，PAWL 为 14 个；在强模拟偏差下，对经过筛选的合成编程技能，它准入了 18 个有帮助候选中的 15 个、18 个有害候选中的 0 个，而简单的均值阈值法准入了 18 个有害候选中的 13 个；但检测需要很多次尝试（误通过率 0.70 时中位数为 332 次），真实评判者相对参照更严厉地评判技能输出，在 1,000 轮中淘汰了 18 个接近中性的技能中的 12 个，留出准确率没有明显提升，而且植入的有害技能是人工编写的。"
+      },
+      "metric": {
+        "en": "Harmful skills retired at false-pass 0.45: 16/18 vs 2/18; admission under bias: 15/18 helpful, 0/18 harmful",
+        "zh": "误通过率 0.45 时淘汰的有害技能：16/18 对 2/18；偏差下的准入：有帮助 15/18，有害 0/18"
+      },
+      "pills": [
+        {
+          "en": "Harmful skills retired, PAWL",
+          "zh": "PAWL 淘汰的有害技能",
+          "value": "16/18",
+          "tone": "up"
+        },
+        {
+          "en": "Harmful skills retired, success count",
+          "zh": "成功计数法淘汰的有害技能",
+          "value": "2/18",
+          "tone": "down"
+        },
+        {
+          "en": "Helpful skills admitted under bias",
+          "zh": "偏差下准入的有帮助技能",
+          "value": "15/18",
+          "tone": "up"
+        },
+        {
+          "en": "Near-neutral skills retired over 1,000 rounds",
+          "zh": "1,000 轮中被淘汰的接近中性技能",
+          "value": "12/18",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.38463",
+      "authors": "Xing Zhang, Guanghui Wang, Yanwei Cui, Ziyuan Li, Wei Qiu, Fangwei Han, Bing Zhu, Peiyang He (AWS Forward Deployed Engineering, HSBC)",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.38463"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2136153941369135542"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/omeganyanya"
+        },
+        {
+          "zh": "X 原帖（评论）",
+          "en": "X Post (commentary)",
+          "url": "https://x.com/omeganyanya/status/2136057082096808052"
+        }
+      ]
+    },
     {
       "id": "cls-rsi-complementary-learning-systems-harness-edits-2612-35114",
       "edition": "2026-12-23",
