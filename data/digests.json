@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-25",
+        "en": "25 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-24",
       "date": "2026-12-24",
       "slot": "",
@@ -629,6 +638,396 @@
     }
   ],
   "items": [
+    {
+      "id": "rsibench-can-agents-improve-own-harnesses-2612-41450",
+      "edition": "2026-12-25",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "RSIBench (Waterloo, UBC, Vector and others): All Seven Frozen-Weight Models Gained on Held-Out Tasks After Rewriting Their Own Pi Harness, but the Gains Came From Loop and Tool-Runtime Edits, Not Prompt Edits, and Stalled After Four Rounds",
+        "zh": "RSIBench（滑铁卢大学、UBC、Vector 等）：七个固定权重模型改写自己的 Pi harness 后在留出任务上全部提升，但收益来自循环与工具运行时的修改而非提示词，且四轮后停滞"
+      },
+      "short_title": {
+        "en": "RSIBench: can agents improve their own harness?",
+        "zh": "RSIBench：智能体能改进自己的 harness 吗"
+      },
+      "why": {
+        "en": "Today's agents can make their own harness better on tasks they never trained on, but mainly when they change how the agent loop and tools actually run rather than the prompt, and the self-improvement loop runs dry within a few rounds because the training gate stops accepting new edits.",
+        "zh": "如今的智能体确实能把自己的 harness 改得在没见过的任务上更好，但主要靠改动智能体循环和工具的实际运行方式而不是提示词；而且由于训练门槛很快不再接受新修改，这个自我改进循环几轮之内就会枯竭。"
+      },
+      "what": {
+        "en": "Most harness-evolution work reports gains on the same tasks used to select edits, so it is unclear whether a model can recursively improve its own scaffold in a way that generalizes, and which kinds of edits help.",
+        "zh": "大多数 harness 演化工作报告的提升来自用于挑选修改的同一批任务，因此尚不清楚模型能否以可泛化的方式递归改进自己的脚手架，以及哪类修改真正有用。"
+      },
+      "how": {
+        "en": "Each of seven models starts from the open-source Pi harness, reads its training-task trajectories and proposes a revision to any of 18 modules, which is kept only if it raises the mean training score and improves at least two tasks; after five rounds the final harness is scored on 50 sealed held-out tasks across Terminal, Environment Learning, SWE and Science (3 repeats each); all seven models had positive lift (mean +3.75 pp, bootstrap 95% CI +1.93 to +5.80), Claude Opus 5 led at +8.33 pp and improved in all four domains, while GPT-5.5 gained only +0.55 pp and lost 8.33 pp on held-out Science despite improving its training tasks; the nine runs whose accepted edits touched only Agent Loop, Coding Session or Tool Runtime all improved (mean +8.14 pp) versus +1.87 pp for prompt-only runs, only 32 of 140 edits passed the gate, and in two 30-round Terminal runs the last 26 rounds accepted nothing; code and tasks are public.",
+        "zh": "七个模型都从开源 Pi harness 起步，阅读训练任务轨迹后对 18 个模块中的任意部分提出修改，只有当修改提高训练平均分且至少改善两个任务时才保留；五轮后，最终 harness 在 Terminal、Environment Learning、SWE 和 Science 四个领域的 50 个封存留出任务上评测（每题 3 次）；七个模型的提升均为正（平均 +3.75 pp，bootstrap 95% 置信区间 +1.93 到 +5.80），Claude Opus 5 以 +8.33 pp 领先且四个领域全部提升，而 GPT-5.5 只提升 +0.55 pp，尽管训练任务变好，留出的 Science 任务却下降 8.33 pp；接受的修改只涉及 Agent Loop、Coding Session 或 Tool Runtime 的九次运行全部提升（平均 +8.14 pp），只改提示词的运行平均仅 +1.87 pp；140 个修改中只有 32 个通过门槛，两次 30 轮 Terminal 运行的后 26 轮没有接受任何修改；代码和任务已公开。"
+      },
+      "metric": {
+        "en": "Claude Opus 5 held-out RSI lift +8.33 pp; mean over 7 models +3.75 pp; loop/runtime-only edits +8.14 pp vs prompt-only +1.87 pp",
+        "zh": "Claude Opus 5 留出 RSI lift +8.33 pp；七个模型平均 +3.75 pp；仅改循环/运行时 +8.14 pp，仅改提示词 +1.87 pp"
+      },
+      "pills": [
+        {
+          "en": "Claude Opus 5 held-out lift",
+          "zh": "Claude Opus 5 留出提升",
+          "value": "+8.33 pp",
+          "tone": "up"
+        },
+        {
+          "en": "GPT-5.5 held-out lift",
+          "zh": "GPT-5.5 留出提升",
+          "value": "+0.55 pp",
+          "tone": "flat"
+        },
+        {
+          "en": "Loop/runtime vs prompt-only edits",
+          "zh": "循环/运行时 vs 仅提示词修改",
+          "value": "+8.14 vs +1.87 pp",
+          "tone": "up"
+        },
+        {
+          "en": "Edits passing the gate",
+          "zh": "通过门槛的修改",
+          "value": "32 / 140",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.41450",
+      "authors": "Yuxuan Zhang, Haoxiang Cao, … Wenhu Chen, Shen Yan, Kelsey R. Allen et al. (University of Waterloo, UBC, Vector Institute, Google, CMU and others)",
+      "handle": "@arxivupdates",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.41450"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/AgentExams/RSIBench"
+        },
+        {
+          "zh": "项目主页",
+          "en": "Project page",
+          "url": "https://rsigym.org"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arxivupdates"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arxivupdates/status/2136342227156664516"
+        },
+        {
+          "zh": "X 原帖（中文解读）",
+          "en": "X Post (Chinese commentary)",
+          "url": "https://x.com/xNews2027/status/2136449806776025549"
+        }
+      ]
+    },
+    {
+      "id": "rsi-galaxy-evolve-scale-internalize-harness-2612-41368",
+      "edition": "2026-12-25",
+      "tags": [
+        "harness-search",
+        "agentic-rl"
+      ],
+      "title": {
+        "en": "RSI-Galaxy (Kuaishou KlingAI Research): Evolving a Separate Five-Module Harness per Task Around a Fixed Main Loop, Then Distilling the Winning Traces Into One Model, Beats Plain Task Scaling on MCPMark, AutomationBench and SkillsBench",
+        "zh": "RSI-Galaxy（快手 KlingAI Research）：围绕固定主循环为每个任务演化一套五模块 harness，再把成功轨迹蒸馏进一个模型，在 MCPMark、AutomationBench 和 SkillsBench 上胜过单纯扩充任务"
+      },
+      "short_title": {
+        "en": "RSI-Galaxy: evolve, scale, internalize harnesses",
+        "zh": "RSI-Galaxy：演化、扩展、内化 harness"
+      },
+      "why": {
+        "en": "Letting each task get its own evolved harness works better than forcing one shared scaffold to compromise across workflows, and those per-task harnesses are valuable twice: they solve hard tasks a static harness never reaches, and their traces make better fine-tuning data than simply adding more tasks.",
+        "zh": "让每个任务拥有自己演化出的 harness，比强迫一个共享脚手架在各种工作流之间折中更有效；而且这些按任务定制的 harness 有双重价值：它们能解决静态 harness 根本做不到的难题，它们的轨迹也比单纯增加任务更适合作为微调数据。"
+      },
+      "what": {
+        "en": "Automated harness optimization usually evolves one shared scaffold on a fixed benchmark or picks from a small hand-written pool, which compromises across workflows and leaves long-horizon tool-use tasks unsolved.",
+        "zh": "现有的自动 harness 优化通常在固定基准上演化一个共享脚手架，或从一个小规模手写候选池中挑选，这会在不同工作流之间折中，并让长程工具使用任务无法解决。"
+      },
+      "how": {
+        "en": "A Fixed Main Loop (ReAct, Codex, Claude Code, Pi or DeepSeek Harness) stays unchanged while a bounded Generate → Analyze → Evolve loop with scalar-only sandboxed feedback switches on and rewrites five modules (Prompt, Plan, Tool helpers, Memory, Compact) per task; on DeepSeek-V4.1-Flash this lifted the three-benchmark average from 73.55% to 79.10% on ReAct and 71.68% to 76.15% on Codex, frozen ReAct harnesses transferred zero-shot to GLM-5.3-Flash and Qwen backbones (+5.89 and +7.42 pp), and across 10,000+ tasks built from 1,000+ MCP services evolution raised training-pool coverage from 52.4% to 79.5% versus 47.8% for static pass@4 while cutting median turns from 40 to 24; fine-tuning Qwen3.6-27B on these traces scored 64.93 average versus 56.55 for pure task scaling at matched gradient steps; the test-time gains come from evolving on each task with scalar feedback, and the paper links no code.",
+        "zh": "固定主循环（ReAct、Codex、Claude Code、Pi 或 DeepSeek Harness）保持不变，一个有界的 Generate → Analyze → Evolve 循环在只返回标量反馈的沙箱中，为每个任务按需启用并改写五个模块（Prompt、Plan、工具辅助函数、Memory、Compact）；在 DeepSeek-V4.1-Flash 上，三基准平均分在 ReAct 上从 73.55% 提到 79.10%，在 Codex 上从 71.68% 提到 76.15%；冻结的 ReAct harness 零样本迁移到 GLM-5.3-Flash 和 Qwen 骨干上分别提升 +5.89 和 +7.42 pp；在由 1,000 多个 MCP 服务构建的 10,000 多个任务上，演化把训练池覆盖率从 52.4% 提高到 79.5%（静态 pass@4 为 47.8%），中位轮数从 40 降到 24；用这些轨迹微调 Qwen3.6-27B，在相同梯度步数下平均 64.93，单纯扩充任务为 56.55；测试时的提升来自用标量反馈在每个任务上演化，论文未链接代码。"
+      },
+      "metric": {
+        "en": "ReAct three-benchmark avg 73.55% → 79.10%; training coverage 52.4% → 79.5% (vs 47.8% static pass@4); distilled Qwen3.6-27B 64.93 vs 56.55",
+        "zh": "ReAct 三基准平均 73.55% → 79.10%；训练覆盖率 52.4% → 79.5%（静态 pass@4 为 47.8%）；蒸馏后 Qwen3.6-27B 64.93 对 56.55"
+      },
+      "pills": [
+        {
+          "en": "ReAct three-benchmark avg",
+          "zh": "ReAct 三基准平均",
+          "value": "+5.55 pp",
+          "tone": "up"
+        },
+        {
+          "en": "Training-pool coverage",
+          "zh": "训练池覆盖率",
+          "value": "52.4% → 79.5%",
+          "tone": "up"
+        },
+        {
+          "en": "Median turns",
+          "zh": "中位轮数",
+          "value": "40 → 24",
+          "tone": "up"
+        },
+        {
+          "en": "Distilled vs task scaling",
+          "zh": "蒸馏 vs 扩充任务",
+          "value": "64.93 vs 56.55",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.41368",
+      "authors": "Yingxin Li, Mingqiao Liu, Kaiyu Jiang, … Bin Wen, Tingting Gao (KlingAI Research, Kuaishou)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.41368"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2136404895041282320"
+        }
+      ]
+    },
+    {
+      "id": "videoahe-annotation-free-harness-evolution-video-2612-30523",
+      "edition": "2026-12-25",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "VideoAHE (Peking University, SUSTech): Evolving Video-Understanding Harnesses on Questions Generated From Unlabelled Videos, and Keeping a Revision Only if It Passes Fresh Questions, Beats the Seed on All Nine External Benchmarks",
+        "zh": "VideoAHE（北京大学、南方科技大学）：用从无标注视频自动生成的问题演化视频理解 harness，且只保留能通过新生成问题的修改，在全部九个外部基准上超过种子 harness"
+      },
+      "short_title": {
+        "en": "VideoAHE: annotation-free video harness evolution",
+        "zh": "VideoAHE：无标注视频 harness 演化"
+      },
+      "why": {
+        "en": "A video harness can be improved without any labelled benchmark, because generating checkable questions from raw videos and accepting a change only when it passes newly generated questions stops the search from overfitting to one dataset or keeping edits that merely shuffle errors.",
+        "zh": "视频 harness 可以在没有任何标注基准的情况下得到改进，因为从原始视频生成可验证的问题，并且只在修改通过新生成的问题时才接受，能防止搜索过拟合到单个数据集，或保留只是把错误挪来挪去的修改。"
+      },
+      "what": {
+        "en": "Coding-agent harness search for video MLLMs tends to overfit the one dataset it optimizes on, explores a huge search space blindly, and keeps revisions whenever repairs outnumber regressions even without a real capability gain.",
+        "zh": "面向视频 MLLM 的编码智能体 harness 搜索往往会过拟合所优化的那个数据集，在巨大的搜索空间里盲目探索，而且只要修复数多于退化数就保留修改，即使能力并没有真正提升。"
+      },
+      "how": {
+        "en": "For question answering, temporal grounding and retrieval, VideoAHE generates and verifies evidence-grounded tasks from unannotated videos, first explores single-component changes using open-world resources, then revises the whole harness and keeps a revision only if it passes freshly generated validation questions; evaluated unchanged on nine external benchmarks never used during evolution at a matched input-token budget, it beat its seeds on all nine, averaging +5.4 pp QA accuracy (LVBench 49.8% → 56.8%), +3.6 grounding mIoU and +7.6 retrieval Recall@1 (MSR-VTT 49.8 → 56.7); it uses one seed per task and the same proposer and executor throughout, matching tokens does not guarantee matched latency, and the paper links no code.",
+        "zh": "针对视频问答、时间定位和检索，VideoAHE 从无标注视频生成并验证有证据支撑的任务，先借助开放世界资源逐个考察单组件修改，再修订整个 harness，并且只有通过新生成的验证问题才保留修改；在演化中从未使用过的九个外部基准上、输入 token 预算对齐的条件下原样评测，它在全部九个基准上超过种子，问答准确率平均 +5.4 pp（LVBench 从 49.8% 到 56.8%），时间定位 mIoU 平均 +3.6，检索 Recall@1 平均 +7.6（MSR-VTT 从 49.8 到 56.7）；每个任务只用一个种子，提议者与执行者始终相同，token 对齐不代表延迟对齐，论文未链接代码。"
+      },
+      "metric": {
+        "en": "Beats seed on 9/9 external benchmarks: +5.4 pp QA accuracy, +3.6 mIoU, +7.6 Recall@1 at matched input tokens",
+        "zh": "九个外部基准全部超过种子：问答准确率 +5.4 pp、mIoU +3.6、Recall@1 +7.6（输入 token 对齐）"
+      },
+      "pills": [
+        {
+          "en": "External benchmarks improved",
+          "zh": "提升的外部基准",
+          "value": "9 / 9",
+          "tone": "up"
+        },
+        {
+          "en": "LVBench accuracy",
+          "zh": "LVBench 准确率",
+          "value": "49.8% → 56.8%",
+          "tone": "up"
+        },
+        {
+          "en": "Retrieval Recall@1 (avg)",
+          "zh": "检索 Recall@1（平均）",
+          "value": "+7.6",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.30523",
+      "authors": "Wenhao Zhang, Jiaqi Ma, Yuxuan Chen, Kuanwei Lin, Ge Li (Peking University, Southern University of Science and Technology)",
+      "handle": "@CSVisionPapers",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.30523"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/CSVisionPapers"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/CSVisionPapers/status/2136452395949293791"
+        }
+      ]
+    },
+    {
+      "id": "clinevolve-safety-gated-rsi-clinical-agents-2612-41292",
+      "edition": "2026-12-25",
+      "tags": [
+        "verification",
+        "harness-search"
+      ],
+      "title": {
+        "en": "ClinEvolve (UChicago, Penn, Vanderbilt, Emory, Monash): A Meta-Agent That Repairs Clinical Decision Programs and Rewrites Its Own Repairer Cut Guideline Errors From 32.6% to 23.3% Only Because Held-Out Safety Gates Stopped Fixes From Breaking Other Patients",
+        "zh": "ClinEvolve（芝加哥大学、宾大、范德堡、埃默里、莫纳什）：修复临床决策程序并改写自身修复程序的元智能体把指南错误从 32.6% 降到 23.3%，关键在于留出患者上的安全门槛阻止了修复破坏其他患者的决策"
+      },
+      "short_title": {
+        "en": "ClinEvolve: safety-gated clinical RSI",
+        "zh": "ClinEvolve：带安全门槛的临床 RSI"
+      },
+      "why": {
+        "en": "Recursive self-improvement of clinical agents only becomes trustworthy when every edit is checked for what it breaks on held-out patients, because without those gates the same machinery posts bigger target gains while nearly doubling the patients who get a newly wrong decision.",
+        "zh": "临床智能体的递归自我改进只有在每次修改都检查它在留出患者上破坏了什么时才可信，因为如果没有这些门槛，同一套机制虽然能报出更大的目标提升，却会让出现新错误决策的患者比例几乎翻倍。"
+      },
+      "what": {
+        "en": "In clinical decision-making an edit that fixes one decision can break others, and a rising target score cannot show whether the self-editing procedure itself improved or patches merely piled up.",
+        "zh": "在临床决策中，修正一个决策的修改可能破坏其他决策，而目标分数上升并不能说明自我修改的过程本身变好了，还是只是补丁不断堆积。"
+      },
+      "how": {
+        "en": "A sandboxed meta-agent repairs executable clinical decision programs from observed failures and also rewrites its own repair program, accepting a change only if it passes prespecified safety gates on held-out patients and keeping a version archive; on 2,400 acute-abdomen patients it cut treatment-guideline errors from 32.6% to 23.3% with 10.1% of patients getting a newly incorrect decision, close to the 9.7% rerun noise of an unchanged agent, whereas removing gates and archive gave larger target gains but nearly doubled that share; after all evolved task programs were deleted the self-modified repairer still cut errors in a fresh agent by 10.5 pp versus 7.3 for the original, kept its edge on another backbone and on withheld diseases, and lineage-guided search beat greedy search; no code link was found in the paper.",
+        "zh": "一个沙箱中的元智能体根据观察到的失败修复可执行的临床决策程序，同时改写自己的修复程序，只有在留出患者上通过预先设定的安全门槛时才接受修改，并保留版本档案；在 2,400 名急腹症患者上，它把治疗指南错误从 32.6% 降到 23.3%，出现新错误决策的患者占 10.1%，接近未修改智能体重跑的波动 9.7%；而去掉门槛和档案后，目标提升更大，但这一比例几乎翻倍；在删除所有演化出的任务程序后，自我修改过的修复器仍能让一个全新智能体的错误下降 10.5 pp（原始修复器为 7.3 pp），并在另一个骨干模型和未参与演化的疾病上保持优势；按后代提升选择版本的 lineage-guided search 优于贪心搜索；论文中未找到代码链接。"
+      },
+      "metric": {
+        "en": "Guideline errors 32.6% → 23.3%; newly wrong decisions 10.1% vs 9.7% rerun noise; self-improved repairer −10.5 pp vs −7.3 pp",
+        "zh": "指南错误 32.6% → 23.3%；新增错误决策 10.1%，重跑波动 9.7%；自我改进的修复器 −10.5 pp，原始 −7.3 pp"
+      },
+      "pills": [
+        {
+          "en": "Treatment-guideline errors",
+          "zh": "治疗指南错误",
+          "value": "32.6% → 23.3%",
+          "tone": "up"
+        },
+        {
+          "en": "Newly wrong decisions vs rerun noise",
+          "zh": "新增错误决策 vs 重跑波动",
+          "value": "10.1% vs 9.7%",
+          "tone": "flat"
+        },
+        {
+          "en": "Self-improved vs original repairer",
+          "zh": "自我改进 vs 原始修复器",
+          "value": "10.5 vs 7.3 pp",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.41292",
+      "authors": "Suyang Xi, Songtao Hu, … Xiaofeng Yang (University of Chicago, University of Pennsylvania, Vanderbilt, Emory, Monash)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.41292"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2136380253765316731"
+        }
+      ]
+    },
+    {
+      "id": "rio-recursively-self-improving-cloud-ops-ontology-2612-39831",
+      "edition": "2026-12-25",
+      "tags": [
+        "memory-skills",
+        "verification"
+      ],
+      "title": {
+        "en": "RIO (HKUST Guangzhou, Huawei Cloud): A Cloud-Ops Agent That Only Learns Facts It Has Failed to Refute Against Live Systems Raised Held-Out Accuracy From 58.1% to 83.9% and Cut Silent Wrong Answers From 24.5% to 5.4%",
+        "zh": "RIO（港科大广州、华为云）：只学习在线上系统中未能被证伪的知识的云运维智能体，把留出准确率从 58.1% 提到 83.9%，静默错误答案从 24.5% 降到 5.4%"
+      },
+      "short_title": {
+        "en": "RIO: self-improving ops agent via verified ontology",
+        "zh": "RIO：以已验证本体自我改进的运维智能体"
+      },
+      "why": {
+        "en": "An enterprise agent improves itself safely when it stores what it learns as executable knowledge that has survived a falsifiable test against live data, because unverified memories cannot tell a broken query from empty data and so quietly teach the agent to give confident wrong answers.",
+        "zh": "企业智能体要安全地自我改进，就应把学到的东西存成经过线上数据可证伪测试仍成立的可执行知识，因为未经验证的记忆分不清查询出错和数据为空，只会悄悄教会智能体给出自信却错误的答案。"
+      },
+      "what": {
+        "en": "Cloud incident investigations span CMDBs, alarm services and metrics stores that never record how entities correspond, so wrong joins or truncated pages still return valid-looking results; on 298 Huawei Cloud investigations a ReAct agent was right only 41.6% of the time and confidently wrong 38.3%.",
+        "zh": "云故障排查要跨 CMDB、告警服务和指标库，而这些系统从不记录实体之间如何对应，所以错误的关联或被截断的分页仍会返回看似有效的结果；在华为云 298 个排查任务上，ReAct 智能体只有 41.6% 正确，38.3% 是自信的错误答案。"
+      },
+      "how": {
+        "en": "RIO evolves an executable ontology verified against live sources: it admits an item only when a falsifiable probe fails to refute it, restricts it to the population it was verified on, reuses verified items as calibrated instruments to probe new candidates, selectively revalidates items resting on a revised one, and answers by deterministic execution or abstains naming the missing item; over six rounds of production use in Huawei Cloud's management plane held-out accuracy rose from 58.1% to 83.9% versus 69.8% for the strongest self-learning baseline, and wrong answers fell from 24.5% to 5.4% (7× fewer than ReAct); code and a benchmark built on real production configuration data are public.",
+        "zh": "RIO 演化一个针对线上数据源验证过的可执行本体：只有当一个可证伪的探测未能推翻某条知识时才接纳它，并把它的有效范围限制在已验证的对象上；已验证的知识被当作校准过的工具去探测新候选，某条知识被修订时只重新验证依赖它的条目；回答时通过确定性执行给出结果，否则拒答并指出缺失的知识；在华为云管理面六轮生产使用中，留出准确率从 58.1% 升到 83.9%（最强自学习基线为 69.8%），错误答案从 24.5% 降到 5.4%（比 ReAct 少 7 倍）；代码和基于真实生产配置数据的基准已公开。"
+      },
+      "metric": {
+        "en": "Held-out accuracy 58.1% → 83.9% (vs 69.8% best self-learning baseline); wrong answers 24.5% → 5.4%",
+        "zh": "留出准确率 58.1% → 83.9%（最强自学习基线 69.8%）；错误答案 24.5% → 5.4%"
+      },
+      "pills": [
+        {
+          "en": "Held-out accuracy",
+          "zh": "留出准确率",
+          "value": "58.1% → 83.9%",
+          "tone": "up"
+        },
+        {
+          "en": "Best self-learning baseline",
+          "zh": "最强自学习基线",
+          "value": "69.8%",
+          "tone": "flat"
+        },
+        {
+          "en": "Wrong answers",
+          "zh": "错误答案",
+          "value": "24.5% → 5.4%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.39831",
+      "authors": "Yin Wu, Yijing Liu, … Yuyu Luo, Hui Xiong, Nan Tang (HKUST Guangzhou, Huawei Cloud)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.39831"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/yinwu01/RIO"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2136454971126104124"
+        }
+      ]
+    },
     {
       "id": "ras-recursive-autonomous-science-self-improving-harness-2612-33746",
       "edition": "2026-12-24",
