@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-27",
+        "en": "27 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-26",
       "date": "2026-12-26",
       "slot": "",
@@ -647,6 +656,361 @@
     }
   ],
   "items": [
+    {
+      "id": "spacecraft-rsi-learned-skill-rules-2612-40340",
+      "tags": [
+        "harness-search",
+        "memory-skills",
+        "verification"
+      ],
+      "title": {
+        "en": "Spacecraft RSI (Stanford, AI4I and NVIDIA): Turning Independently Checked Failures into Reusable Skill Rules Lifts Claude Haiku 5.5 from 58.1% to 86.7% on Complex Held-Out Missions",
+        "zh": "航天器 RSI（斯坦福大学、AI4I 和 NVIDIA）：将独立检查出的失败转化为可复用的技能规则，使 Claude Haiku 5.5 在复杂留出任务上从 58.1% 提升到 86.7%"
+      },
+      "short_title": {
+        "en": "Spacecraft RSI: learning skill rules from failures",
+        "zh": "航天器 RSI：从失败中学习技能规则"
+      },
+      "why": {
+        "en": "A smaller coding agent can solve complex new engineering requests when a stronger model turns its independently checked failures into general rules, but the same loop made the agent worse when a weaker model wrote the rules itself.",
+        "zh": "当更强的模型把较小编码智能体经独立检查发现的失败转化为通用规则时，这个较小的智能体能够解决新的复杂工程需求；但如果由较弱的模型自己编写规则，同样的循环反而会让它变差。"
+      },
+      "what": {
+        "en": "Spacecraft trajectory agents must translate natural-language mission requests into mathematical optimization problems, and doing so usually depends on expert-written domain rules.",
+        "zh": "航天器轨迹智能体需要把自然语言任务需求转化为数学优化问题，而这通常依赖专家编写的领域规则。"
+      },
+      "how": {
+        "en": "A fixed grader checks each trajectory against hidden mission specifications, a stronger improver adds, changes or removes one of at most ten learned rules in the executor's SKILL.md, and a separate validation set selects the final instructions; with direct updates, Claude Haiku 5.5 improved from 58.1% to 86.7% and gpt-6-luna from 38.1% to 71.4% on 35 held-out complex requests, while Haiku stayed at 97.1% on 35 standard requests, although Qwen3.8-27B fell below its baseline when improving its own rules.",
+        "zh": "固定的评分程序依据隐藏的任务规范检查每条轨迹，更强的改进模型在执行智能体的 SKILL.md 中添加、修改或删除规则（最多十条学习所得规则），再由独立验证集选出最终指令；采用直接更新时，在 35 个留出的复杂需求上，Claude Haiku 5.5 从 58.1% 提升到 86.7%，gpt-6-luna 从 38.1% 提升到 71.4%，而 Haiku 在 35 个标准需求上保持 97.1%，不过 Qwen3.8-27B 自行改进规则时表现低于初始水平。"
+      },
+      "metric": {
+        "en": "Complex held-out requests: Haiku 58.1% → 86.7%, Luna 38.1% → 71.4%",
+        "zh": "复杂留出需求：Haiku 58.1% → 86.7%，Luna 38.1% → 71.4%"
+      },
+      "pills": [
+        {
+          "en": "Haiku, complex requests",
+          "zh": "Haiku，复杂需求",
+          "value": "58.1% → 86.7%",
+          "tone": "up"
+        },
+        {
+          "en": "Luna, complex requests",
+          "zh": "Luna，复杂需求",
+          "value": "38.1% → 71.4%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.40340",
+      "authors": "Eleanor Brosius et al. (Stanford University, Italian Institute of Artificial Intelligence, NVIDIA)",
+      "edition": "2026-12-27",
+      "handle": "@Pa3ck3",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.40340"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/ai4i-mira/rsi-rpo"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/Pa3ck3"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/Pa3ck3/status/2137080859983237186"
+        },
+        {
+          "zh": "X 原帖 2",
+          "en": "X Post 2",
+          "url": "https://x.com/Pa3ck3/status/2137081106805543268"
+        }
+      ]
+    },
+    {
+      "id": "treeharness-verified-search-trees-2612-34417",
+      "tags": [
+        "harness-search",
+        "embodied",
+        "verification",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "TreeHarness (SJTU, HKUST and Xiaomi): Verifying Each Robot Step and Repairing the Layer That Failed Raises RoboCasa365 Success from 63.3% to 78.7%",
+        "zh": "TreeHarness（上海交通大学、香港科技大学和小米）：验证机器人的每一步并修复出错的层级，使 RoboCasa365 成功率从 63.3% 提升到 78.7%"
+      },
+      "short_title": {
+        "en": "TreeHarness: verified search trees for robots",
+        "zh": "TreeHarness：机器人的可验证搜索树"
+      },
+      "why": {
+        "en": "A frozen robot policy completes far more long tasks when a harness checks every step and repairs the exact level where a failure occurred, because the robot no longer has to guess where to recover.",
+        "zh": "当 harness 检查每一步并准确修复发生失败的层级时，冻结的机器人策略能完成更多长任务，因为机器人不再需要猜测应从哪里恢复。"
+      },
+      "what": {
+        "en": "Robot world action models handle single actions well but lose track of progress and cannot tell where to backtrack during long, multi-step manipulation tasks.",
+        "zh": "机器人世界动作模型能很好地完成单个动作，但在长程多步骤操作任务中会丢失进度，也不知道失败后应退回到哪里。"
+      },
+      "how": {
+        "en": "TreeHarness splits tasks into four verified layers, tries policy actions and analytic motions, stores the resulting search trees as reusable experience and as training data for small expert adapters, and on RoboCasa365 raised the frozen Awomo-0.5I policy from 63.3% to 78.7% without restoring states (90.6% with simulator restores), compared with 67.2% for RPent on the same policy.",
+        "zh": "TreeHarness 将任务拆分为四个可验证层级，尝试策略动作和分析式动作，并把生成的搜索树保存为可复用经验以及训练小型专家适配器的数据；在 RoboCasa365 上，它在不恢复状态的情况下将冻结的 Awomo-0.5I 策略从 63.3% 提升到 78.7%（允许恢复模拟器状态时为 90.6%），而使用同一策略的 RPent 为 67.2%。"
+      },
+      "metric": {
+        "en": "RoboCasa365: 63.3% policy → 78.7% TreeHarness → 90.6% with restore",
+        "zh": "RoboCasa365：原策略 63.3% → TreeHarness 78.7% → 恢复状态 90.6%"
+      },
+      "pills": [
+        {
+          "en": "No restore",
+          "zh": "不恢复状态",
+          "value": "78.7%",
+          "tone": "up"
+        },
+        {
+          "en": "With restore",
+          "zh": "恢复状态",
+          "value": "90.6%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.34417",
+      "authors": "Jinfan Liu et al. (Shanghai Jiao Tong University, HKUST and Xiaomi)",
+      "edition": "2026-12-27",
+      "handle": "@OWW",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.34417"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/OWW"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/OWW/status/2137111395841835277"
+        }
+      ]
+    },
+    {
+      "id": "ring-nav-training-free-navigation-harness-2612-34244",
+      "tags": [
+        "harness-search",
+        "embodied",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "RING-Nav (HKUST): Remembering Which Navigation Tools Worked in Similar Situations Doubles GPT-4o Success on R2R-CE over EvoNav",
+        "zh": "RING-Nav（香港科技大学）：记住相似情境中有效的导航工具，使 GPT-4o 在 R2R-CE 上的成功率达到 EvoNav 的两倍"
+      },
+      "short_title": {
+        "en": "RING-Nav: training-free navigation harness",
+        "zh": "RING-Nav：无需训练的导航框架"
+      },
+      "why": {
+        "en": "One frozen vision-language model can handle different kinds of navigation better when it combines a shared spatial state with a memory of which tools succeeded or failed in similar situations.",
+        "zh": "当一个冻结的视觉语言模型把统一的空间状态与相似情境中工具成功或失败的记忆结合起来时，它能更好地处理不同类型的导航任务。"
+      },
+      "what": {
+        "en": "Navigation agents are often built for a single task type and do not reuse experience across different tasks and environments.",
+        "zh": "导航智能体通常只针对单一任务类型构建，无法在不同任务和环境之间复用经验。"
+      },
+      "how": {
+        "en": "RING-Nav gives the model a unified state of task progress, maps and memory to choose among shared navigation tools, and weights those choices using an experience graph collected on development episodes and frozen before testing; with GPT-4o it reached 60% success on R2R-CE versus 30% for EvoNav, and removing only the experience graph from the GPT-5.5 version dropped success from 62.0% to 37.0%.",
+        "zh": "RING-Nav 为模型提供包含任务进度、地图和记忆的统一状态，用于在共享导航工具中做选择，并利用经验图调整这些选择，经验图从开发回合中收集并在测试前冻结；使用 GPT-4o 时，它在 R2R-CE 上达到 60% 的成功率，而 EvoNav 为 30%，在 GPT-5.5 版本中仅移除经验图会使成功率从 62.0% 降至 37.0%。"
+      },
+      "metric": {
+        "en": "R2R-CE with GPT-4o: 60% vs 30% EvoNav; GPT-5.5 ablation 62.0% → 37.0%",
+        "zh": "R2R-CE（GPT-4o）：60%，EvoNav 为 30%；GPT-5.5 消融 62.0% → 37.0%"
+      },
+      "pills": [
+        {
+          "en": "R2R-CE, GPT-4o",
+          "zh": "R2R-CE，GPT-4o",
+          "value": "60%",
+          "tone": "up"
+        },
+        {
+          "en": "Without experience graph",
+          "zh": "移除经验图",
+          "value": "-25 pp",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.34244",
+      "authors": "Zeyu Jiang et al. (The Hong Kong University of Science and Technology)",
+      "edition": "2026-12-27",
+      "handle": "@OWW",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.34244"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/OWW"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/OWW/status/2137077910741676515"
+        }
+      ]
+    },
+    {
+      "id": "kda-nvidia-kernel-design-agents-2612-38337",
+      "tags": [
+        "autoresearch",
+        "verification",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "KDA (NVIDIA, MIT and others): Isolated Testing and Fresh Agent Sessions Let Coding Agents Speed Up LLM Serving by 1.13–1.42×",
+        "zh": "KDA（NVIDIA、MIT 等）：隔离测试和全新的智能体会话让编码智能体将 LLM 推理服务加速 1.13–1.42 倍"
+      },
+      "short_title": {
+        "en": "KDA: coding agents optimize inference kernels",
+        "zh": "KDA：编码智能体优化推理内核"
+      },
+      "why": {
+        "en": "Coding agents produce genuinely faster GPU kernels when an independent judge blocks shortcuts and each new session keeps only the code and verified results, while concise expert skills help more than dumping full manuals into the workspace.",
+        "zh": "当独立评审阻止投机取巧，并且每轮新会话只保留代码和经过验证的结果时，编码智能体能写出真正更快的 GPU 内核；简洁的专家技能也比把完整手册放进工作区更有帮助。"
+      },
+      "what": {
+        "en": "Optimizing GPU kernels for production inference takes scarce expertise, and weak tests can reward agents for shortcuts that only appear to be faster.",
+        "zh": "为生产环境的推理优化 GPU 内核需要稀缺的专业知识，而薄弱的测试可能会奖励那些只是看似更快的投机做法。"
+      },
+      "how": {
+        "en": "KDA extracts bottlenecks from a serving engine, runs parallel coding agents in isolated containers against a read-only judge with hidden tests, restarts sessions while preserving verified work, and checks kernels again inside the engine; on NVIDIA B300 it improved time per output token by 1.13–1.42× over SGLang, and restarting sessions reached a 3.53× geometric-mean speedup on five attention tasks versus 3.10× for native /goal loops.",
+        "zh": "KDA 从推理引擎中提取性能瓶颈，让并行的编码智能体在隔离容器中运行，并由带有隐藏测试的只读评审检查结果，同时在保留已验证成果的前提下重启会话，最后在引擎内再次检查内核；在 NVIDIA B300 上，相比 SGLang，token 生成速度提升至 1.13–1.42 倍，在五个注意力任务上，重启会话达到 3.53 倍的几何平均加速，而原生 /goal 循环为 3.10 倍。"
+      },
+      "metric": {
+        "en": "B300 serving: 1.13–1.42× over SGLang; fresh sessions 3.53× vs /goal 3.10×",
+        "zh": "B300 推理：相对 SGLang 1.13–1.42 倍；新会话 3.53 倍，/goal 为 3.10 倍"
+      },
+      "pills": [
+        {
+          "en": "B300 serving speedup",
+          "zh": "B300 推理加速",
+          "value": "1.13–1.42×",
+          "tone": "up"
+        },
+        {
+          "en": "Merged upstream PRs",
+          "zh": "合并到上游的 PR",
+          "value": "53",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.38337",
+      "authors": "Dongyun Zou et al. (NVIDIA, MIT, CMU and others)",
+      "edition": "2026-12-27",
+      "handle": "@Xudong07452910",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.38337"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/NVlabs/kda"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/Xudong07452910"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/Xudong07452910/status/2137060714212733273"
+        }
+      ]
+    },
+    {
+      "id": "livegenebench-autonomous-genetic-discovery-2612-34691",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "LiveGeneBench (BAAI and others): The Best AI Agent Fully Solves Only 53.8% of Genetic Discovery Tasks When It Must Also Prove the Mechanism",
+        "zh": "LiveGeneBench（北京智源人工智能研究院等）：当 AI 智能体还必须证明机制时，最强智能体只能完整解决 53.8% 的遗传学发现任务"
+      },
+      "short_title": {
+        "en": "LiveGeneBench: autonomous genetic discovery",
+        "zh": "LiveGeneBench：自主遗传学发现"
+      },
+      "why": {
+        "en": "Current AI agents are still unreliable at autonomous genetic discovery because they often miss the right target or name it without showing evidence for why it matters.",
+        "zh": "当前 AI 智能体在自主遗传学发现方面仍不可靠，因为它们经常找不到正确目标，或者虽然指出了目标，却无法提供证据说明其作用机制。"
+      },
+      "what": {
+        "en": "It is hard to tell whether a scientific agent can actually discover disease genes or is recalling findings already present in its training data.",
+        "zh": "很难判断科研智能体是否真的能发现致病基因，还是只回忆了训练数据中已有的发现。"
+      },
+      "how": {
+        "en": "LiveGeneBench restricts agents to pre-2022 biological data and literature and asks them to rediscover and explain 2022–2026 genetic findings; across 16 agent systems the best, GPT-6.3-Astra, passed 53.8% of 65 tasks requiring both a correct prediction and a supported mechanism, and only 29.6% of the genome-wide disease-gene tasks, while leading systems named the right target without adequate mechanistic proof on 17–26% of tasks.",
+        "zh": "LiveGeneBench 将智能体限制在 2022 年以前的生物学数据和文献中，要求它们重新发现并解释 2022–2026 年的遗传学发现；在 16 个智能体系统中，表现最好的 GPT-6.3-Astra 通过了 65 个要求预测正确且机制有据可依的任务中的 53.8%，在全基因组疾病基因任务上仅为 29.6%，而领先系统在 17–26% 的任务上找到了正确目标，却没有给出充分的机制证明。"
+      },
+      "metric": {
+        "en": "Best of 16 systems: 53.8% end-to-end pass; 29.6% on open discovery",
+        "zh": "16 个系统中最佳：端到端通过率 53.8%；开放式发现 29.6%"
+      },
+      "pills": [
+        {
+          "en": "Best end-to-end pass",
+          "zh": "最佳端到端通过率",
+          "value": "53.8%",
+          "tone": "flat"
+        },
+        {
+          "en": "Open discovery",
+          "zh": "开放式发现",
+          "value": "29.6%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.34691",
+      "authors": "Shuqi Lu et al. (Beijing Academy of Artificial Intelligence and others)",
+      "edition": "2026-12-27",
+      "handle": "@singularityhack",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.34691"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/ShuqiLu/LiveGeneBench"
+        },
+        {
+          "zh": "X 主页",
+          "en": "X Profile",
+          "url": "https://x.com/singularityhack"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/singularityhack/status/2136892395010613501"
+        }
+      ]
+    },
     {
       "id": "med-e1-plugin-level-rsi-medical-agents-2612-35112",
       "edition": "2026-12-26",
