@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-29",
+      "date": "2026-12-29",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-29",
+        "en": "29 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-28",
       "date": "2026-12-28",
       "slot": "",
@@ -665,6 +674,357 @@
     }
   ],
   "items": [
+    {
+      "id": "spatial-rsi-recursive-harness-evolution-geometric-feedback-2612-42406",
+      "edition": "2026-12-29",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Spatial-RSI (UMD, CMU, Cornell): A Spatial-Reasoning Harness That Tests Every Workflow Edit in a Geometry Simulator Lifts Gemma-4-31B by 16.4 Points",
+        "zh": "Spatial-RSI（马里兰大学、CMU、康奈尔）：在几何模拟器中检验每一次工作流修改的空间推理 harness，让 Gemma-4-31B 平均提升 16.4 分"
+      },
+      "short_title": {
+        "en": "Harness evolution checked by geometry",
+        "zh": "用几何反馈检验 harness 进化"
+      },
+      "why": {
+        "en": "Letting a spatial agent rewrite its own workflow works when each rewrite is treated as a hypothesis and checked in simple simulated scenes whose answers come from geometry, because that ground truth separates real fixes from drift such as confusing left and right, which execution feedback alone cannot catch.",
+        "zh": "让空间推理智能体改写自己的工作流之所以有效，是因为每次改写都被当作假设，在答案可由几何直接算出的简化模拟场景中检验，这种真值能把真正的修复与“左右搞反”之类的漂移区分开，而仅靠代码执行反馈是发现不了这类错误的。"
+      },
+      "what": {
+        "en": "Spatial agents answer questions with hand-fixed workflows over perception tools, and an agent that rewrites itself in this domain has no ground truth to tell improvement from drift.",
+        "zh": "现有空间智能体用人工固定的感知工具工作流回答问题，而在这一领域自我改写的智能体缺少真值来区分改进与漂移。"
+      },
+      "how": {
+        "en": "Spatial-RSI maps each query to a testable spatial schema, has an evolver propose workflow revisions, and adopts a revision only after it passes both SimSpace geometric checks and empirical validation on labeled queries, storing adopted workflows and scenes as memory for later revisions; with the model frozen it raises Gemma-4-31B's average across nine benchmarks from 51.0 to 67.4 and beats the strongest spatial agent by 5.1 points. Ablations show geometric feedback adds more than tailoring initial workflows, adopted workflows beat their defaults by 3.8 points, and carrying memory across benchmarks adds about 0.9 points.",
+        "zh": "Spatial-RSI 先把每个问题映射为可检验的空间问题类型，由 evolver 提出工作流修改，只有同时通过 SimSpace 几何检验和带标注问题上的经验验证才被采纳，并把采纳的工作流与场景存入记忆供后续修改复用；在模型冻结的情况下，它把 Gemma-4-31B 在九个基准上的平均分从 51.0 提升到 67.4，并比最强空间智能体高 5.1 分。消融显示几何反馈的收益大于为初始工作流做定制，采纳后的工作流比默认版本高 3.8 分，跨基准保留记忆再带来约 0.9 分。"
+      },
+      "metric": {
+        "en": "Gemma-4-31B avg over 9 benchmarks: 51.0 → 67.4",
+        "zh": "Gemma-4-31B 九基准平均：51.0 → 67.4"
+      },
+      "pills": [
+        {
+          "en": "Avg score",
+          "zh": "平均分",
+          "value": "51.0 → 67.4",
+          "tone": "up"
+        },
+        {
+          "en": "vs best spatial agent",
+          "zh": "对比最强空间智能体",
+          "value": "+5.1",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.42406",
+      "authors": "Yi Ge, Junru Lin, Yinyi Luo, Xirui Li, Zhaolong Su, Jia-Bin Huang, Heng Huang (University of Maryland, Carnegie Mellon University, Cornell University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.42406"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/EllenYiGe/Spatial-RSI"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2137880669485183442"
+        }
+      ]
+    },
+    {
+      "id": "ruler-si-noise-calibrated-adaptive-validation-self-improvement-2612-43788",
+      "edition": "2026-12-29",
+      "tags": [
+        "harness-search",
+        "verification"
+      ],
+      "title": {
+        "en": "Ruler-SI (UConn, NTU, Notre Dame): Noise-Calibrated Validation Cuts Harness-Search Evaluation Tokens by 35% Without Losing Test Gains",
+        "zh": "Ruler-SI（康涅狄格大学、南洋理工、圣母大学）：按噪声校准的自适应验证让 harness 搜索的评测 token 减少 35%，测试收益不降"
+      },
+      "short_title": {
+        "en": "Adaptive validation for self-improving agents",
+        "zh": "自我改进智能体的自适应验证"
+      },
+      "why": {
+        "en": "Self-improving agents waste most of their evaluation budget on candidates whose outcome is already clear, so spending more tasks only on close calls and stopping early on clear losers keeps the same test-set gains at about two-thirds of the cost.",
+        "zh": "自我改进智能体的大部分评测预算浪费在结果早已明确的候选上，因此只在难分胜负的比较上多花任务、对明显较差的候选提前停止，就能以约三分之二的成本保持同样的测试集收益。"
+      },
+      "what": {
+        "en": "Harness and prompt optimizers accept an edit when its score rises, but evaluation noise varies widely across models and benchmarks, so fixed budgets and fixed thresholds either accept noise or waste compute.",
+        "zh": "harness 与 prompt 优化器在分数上升时接受修改，但评测噪声随模型和基准差异很大，固定预算与固定阈值要么把噪声当成改进，要么浪费算力。"
+      },
+      "how": {
+        "en": "Ruler-SI normalizes score differences by observed noise, rejects unpromising candidates early, uses a learned gate to stop a comparison once more tasks are unlikely to flip the decision, and adds uncertainty-aware final selection; plugged into Meta-Harness, SkillOpt, HarnessFix and TextGrad on HotpotQA, HoVer, BFCL and WebShop, it averages +5.96 points test gain at 0.65× tokens on Qwen3-14B versus +5.54 at 1.00× for the original rules, and +9.62 at 0.36× versus +8.76 for Meta-Harness. At matched budgets it retains more potential gain than fixed-budget evaluation by 21 points and prior statistical tests (GEPA protocol, RRSI noise band, HarnessBank gate, PACE) by at least 31 points.",
+        "zh": "Ruler-SI 用观测到的噪声对分数差做归一化，对没有希望的候选提前拒绝，用一个学习得到的门控在追加任务不太可能改变结论时停止比较，并在最终选择时考虑不确定性；把它接入 Meta-Harness、SkillOpt、HarnessFix 和 TextGrad，在 HotpotQA、HoVer、BFCL、WebShop 上，Qwen3-14B 的平均测试增益为 +5.96 分、token 为原来的 0.65 倍，而原始验证规则为 +5.54 分、1.00 倍；在 Meta-Harness 上为 +9.62 分、0.36 倍，对比原来的 +8.76 分。在相同预算下，它保留的潜在收益比固定预算评测高 21 个百分点，比已有统计检验（GEPA protocol、RRSI noise band、HarnessBank gate、PACE）至少高 31 个百分点。"
+      },
+      "metric": {
+        "en": "Evaluation tokens −35% at comparable test gains",
+        "zh": "评测 token 减少 35%，测试收益相当"
+      },
+      "pills": [
+        {
+          "en": "Eval tokens",
+          "zh": "评测 token",
+          "value": "1.00× → 0.65×",
+          "tone": "down"
+        },
+        {
+          "en": "Meta-Harness gain",
+          "zh": "Meta-Harness 增益",
+          "value": "+8.76 → +9.62",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.43788",
+      "authors": "Ziming Li, Jiatan Huang, Xiaoguang Guo, Xiao-ming Wu, Zehong Wang, Yanfang Ye, Chuxu Zhang (University of Connecticut, Nanyang Technological University, University of Notre Dame)",
+      "handle": "@mandarparikh",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.43788"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/zmli6/ruler-si"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project Page",
+          "url": "https://zmli6.github.io/project/ruler-si"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/mandarparikh"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mandarparikh/status/2137914007738585396"
+        }
+      ]
+    },
+    {
+      "id": "reelvolve-recursively-self-evolving-code-video-agents-2612-45391",
+      "edition": "2026-12-29",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Reelvolve (Tencent Online Video BU): Code-Video Agents That Run Their Own Controlled Generation Experiments Evolve a Production Program That Beats Costlier Baselines",
+        "zh": "Reelvolve（腾讯在线视频 BU）：自己做受控生成实验的代码-视频智能体，进化出的制作程序胜过成本更高的基线"
+      },
+      "short_title": {
+        "en": "Self-evolving code-video agent",
+        "zh": "自我进化的代码-视频智能体"
+      },
+      "why": {
+        "en": "A code-video agent improves its own production program when it replays past generation requests as controlled experiments, because the evidence shows which parts of a scene code should pin down and which to leave to the video model, fixing both drifting motion timing and crude proxy-copied appearance.",
+        "zh": "代码-视频智能体把过去的生成请求当作受控实验重放，就能改进自己的制作程序，因为这些证据能告诉它场景中哪些部分该由代码锁定、哪些该交给视频模型，从而同时修正动作时序跑偏和照搬粗糙代理画面的问题。"
+      },
+      "what": {
+        "en": "Code-video agents stage 3D proxy videos to guide video models, but the video both under-follows the coded timing and over-follows the proxy's crude look, and no handcrafted rule decides how much code should control.",
+        "zh": "代码-视频智能体用 3D 程序渲染代理视频来引导视频模型，但生成结果既会偏离代码设定的交互时序（under-following），又会照搬代理画面的粗糙外观（over-following），很难人工设计通用的控制分工规则。"
+      },
+      "how": {
+        "en": "Starting from a minimal program F0, Reelvolve lets the agent choose the granularity of each revision (instructions, reusable tools, or workflow restructuring), scores candidates with multidimensional judged feedback on the new CVRSI-Bench, and inherits both accepted programs and experimental insights; over seven rounds with MiniMax H3 it updated the incumbent five times, raising the overall score from 71.7 to 76.8 and appearance realization from 46.4 to 66.4. That tops Coda-DaVinci (76.2) at $1.4 versus $34.7 LLM cost and one versus six video generations, and with Seedance 2.5 it rises from 76.6 to 81.2 versus 78.9, with all foundation model weights fixed.",
+        "zh": "Reelvolve 从只给出基本职责的初始程序 F0 出发，让智能体自行选择修改粒度（行为指令、可复用工具或重构工作流），在新提出的 CVRSI-Bench 上用多维度评审反馈给候选打分，并同时继承被接受的程序与实验中得到的知识；用 MiniMax H3 进化七轮，现任程序更新五次，总分从 71.7 升到 76.8，外观还原（AR）从 46.4 升到 66.4。这超过了 Coda-DaVinci 的 76.2，而 LLM 成本只有 1.4 美元对 34.7 美元、视频生成次数为 1 次对 6 次；换用 Seedance 2.5 时总分从 76.6 升到 81.2（对比 78.9），全程不改动任何基础模型权重。"
+      },
+      "metric": {
+        "en": "MiniMax H3 overall: 71.7 → 76.8 (Coda-DaVinci 76.2)",
+        "zh": "MiniMax H3 总分：71.7 → 76.8（Coda-DaVinci 76.2）"
+      },
+      "pills": [
+        {
+          "en": "Overall (MiniMax H3)",
+          "zh": "总分（MiniMax H3）",
+          "value": "71.7 → 76.8",
+          "tone": "up"
+        },
+        {
+          "en": "LLM cost vs Coda-DaVinci",
+          "zh": "LLM 成本对比 Coda-DaVinci",
+          "value": "$1.4 vs $34.7",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.45391",
+      "authors": "Merrick Lei, Yujia Zhang, Longbin Ji, Kaifei Wang, Xiaodi Li, Le Wang, Quande Liu, Xi Chen (Online Video BU, Tencent)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.45391"
+        },
+        {
+          "zh": "项目页",
+          "en": "Project Page",
+          "url": "https://reelvolve.github.io/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2137922742607356374"
+        }
+      ]
+    },
+    {
+      "id": "fluid-research-agent-autonomous-discovery-fluid-mechanics-2612-43379",
+      "edition": "2026-12-29",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Fluid Research Agent (Tsinghua): A Coordinator-Led Multi-Agent Lab Found a Sign Error in a Published Electrophoresis Theory and a New Bistable Particle Regime",
+        "zh": "Fluid Research Agent（清华大学）：由协调者主导的多智能体研究系统发现已发表电泳理论中的符号错误，并找到新的颗粒双稳态区间"
+      },
+      "short_title": {
+        "en": "Autonomous research in fluid mechanics",
+        "zh": "流体力学中的自主科研"
+      },
+      "why": {
+        "en": "An AI research team produced checkable new physics because a coordinator rebuilt the workflow around each intermediate result, sending unresolved or unconverged findings back for stability checks, finer sampling or longer runs instead of following a fixed pipeline.",
+        "zh": "这套 AI 研究团队能产出可核验的新物理结论，是因为协调者会围绕每个中间结果重新安排工作流，把未解决或未收敛的发现送回去做稳定性检验、加密采样或延长计算，而不是按固定流程走完。"
+      },
+      "what": {
+        "en": "It asks whether AI agents can set and adapt research strategies, derive theory and extract new knowledge in a real science domain rather than only reproduce known results.",
+        "zh": "论文探讨 AI 智能体能否在真实科学领域中制定并调整研究策略、推导理论并提炼新知识，而不只是复现已知结果。"
+      },
+      "how": {
+        "en": "FRA's Coordinator dispatches ten role agents (Literature, Methods, Theory, Numerics, Statistics, Physics and others), each task carrying a target role, dependent artifacts and auditable completion conditions, with runtime controls such as automatic wait/wakeup for long simulations. In three particle-dynamics studies it reproduced the electrophoretic shape correction and traced a published sign reversal to an erroneous sign, derived a finite-time tumbling theory for spheroids in random flows with St⁻² (transient) versus St⁻¹ (steady) scaling, and found a bistable regime where spinning and tumbling coexist for eccentric oblate spheroids in shear; the paper reports these as case studies, not benchmark scores.",
+        "zh": "FRA 的 Coordinator 调度十个角色智能体（文献、方法、理论、数值、统计、物理等），每个任务都附带目标角色、依赖的前序产物和可审计的完成条件，并有长时计算自动等待/唤醒等运行时控制。在三个颗粒动力学研究中，它复现了电泳迁移率的形状修正并把已发表结论中的符号反转追溯到一个错误符号，为随机流中的椭球颗粒推导出有限时间翻滚理论（瞬态 St⁻²、稳态 St⁻¹ 的标度律），并发现偏心扁椭球在剪切流中自旋与翻滚共存的双稳态区间；论文以案例研究形式报告，没有给出基准分数。"
+      },
+      "metric": {
+        "en": "3 case studies: 1 published sign error found, 2 new results",
+        "zh": "3 个案例：发现 1 处已发表的符号错误，2 项新结果"
+      },
+      "pills": [
+        {
+          "en": "Agent roles",
+          "zh": "智能体角色",
+          "value": "10",
+          "tone": "flat"
+        },
+        {
+          "en": "Case studies",
+          "zh": "案例研究",
+          "value": "3",
+          "tone": "flat"
+        }
+      ],
+      "arxiv": "2612.43379",
+      "authors": "Haoran Luo, Zeyu Li, Lihao Zhao (Department of Engineering Mechanics, Tsinghua University)",
+      "handle": "@PhysicsFluDyn",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.43379"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/PhysicsFluDyn"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/PhysicsFluDyn/status/2137949280123961438"
+        }
+      ]
+    },
+    {
+      "id": "autoclimb-meta-recursive-rubric-self-improvement-rl",
+      "edition": "2026-12-29",
+      "tags": [
+        "agentic-rl",
+        "co-evolution"
+      ],
+      "title": {
+        "en": "AutoClimb (Meta FAIR RAM): An Agent That Rewrites Its Own RL Rubric, Kept Only When It Better Separates Wins From Failures, Gets 1.7× or More the Gain of Outcome-Only RL",
+        "zh": "AutoClimb（Meta FAIR RAM）：智能体在 RL 中改写自己的评分 rubric，只有更能区分成败时才采用，收益达到纯结果奖励 RL 的 1.7 倍以上"
+      },
+      "short_title": {
+        "en": "Self-improving rubrics for agentic RL",
+        "zh": "面向智能体 RL 的自我改进 rubric"
+      },
+      "why": {
+        "en": "RL keeps improving on the same data when the agent rewrites its own grading rubric, because a fixed rubric stops discriminating once every attempt learns to satisfy it, while a rubric revised against verified outcomes keeps rewarding the behaviors that still separate success from failure.",
+        "zh": "让智能体自己改写评分 rubric，RL 就能在同样的数据上持续提升，因为固定 rubric 在所有尝试都学会满足其条目后就失去区分力，而以真实结果为锚不断修订的 rubric 会一直奖励那些仍能区分成功与失败的行为。"
+      },
+      "what": {
+        "en": "Outcome rewards for long-horizon agent tasks are sparse and give no partial credit, fixed rubrics fall behind the agent and invite reward hacking, and fixed data gives smaller RL gains as models scale.",
+        "zh": "长程智能体任务的结果奖励稀疏、没有部分得分，固定 rubric 会落后于智能体并易被 reward hacking，而且随着模型变大，固定数据带来的 RL 收益越来越小。"
+      },
+      "how": {
+        "en": "One model acts as agent, judge and rubric writer: GRPO trains on outcome plus weighted rubric score, and every few steps the model proposes rubric edits from contrastive high-variance groups in a rolling buffer, consolidates them, and a quality gate accepts the new rubric only if it separates successful from failed trajectories better. On SWE tasks it lifts the four-benchmark average by 18.1%, 9.2% and 4.3% for Qwen3.5-4B/27B/397B versus 9.9%, 4.9% and 2.6% for outcome-only RL, reaches 1.8× the RL gain on computer use (46.17 vs 42.04 on held-out CUA-Gym) and 1.7× on PostTrainBench auto post-training, and still adds 2.8% at Qwen3.8-2.4T, with 70–98% of the final rubric written by the model.",
+        "zh": "同一个模型同时担任智能体、评审和 rubric 编写者：GRPO 用结果奖励加加权 rubric 分训练，每隔几步模型从滚动缓冲区中挑出结果方差最大的对比轨迹组提出 rubric 修改并合并，只有质量门控确认新 rubric 更能区分成功与失败轨迹时才替换。在 SWE 任务上，Qwen3.5-4B/27B/397B 的四基准平均分分别提升 18.1%、9.2%、4.3%，而纯结果奖励 RL 只有 9.9%、4.9%、2.6%；在 computer use 上 RL 增益达到 1.8 倍（held-out CUA-Gym 46.17 对 42.04），在 PostTrainBench 自动后训练上为 1.7 倍，到 Qwen3.8-2.4T 仍提升 2.8%，最终 rubric 中 70–98% 的内容由模型自己写成。"
+      },
+      "metric": {
+        "en": "RL gain vs outcome-only RL: ≥1.7× (coding, computer use, auto post-training)",
+        "zh": "相对纯结果奖励 RL 的增益：≥1.7 倍（编程、computer use、自动后训练）"
+      },
+      "pills": [
+        {
+          "en": "Qwen3.5-4B SWE avg gain",
+          "zh": "Qwen3.5-4B SWE 平均增益",
+          "value": "9.9% → 18.1%",
+          "tone": "up"
+        },
+        {
+          "en": "Model-written rubric",
+          "zh": "模型自写 rubric 占比",
+          "value": "70–98%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Dachuan Shi, Chenlu Ye, Zichun Yu, Zhoujun Cheng, Bei Jia, Eryk Helenowski, Swarnadeep Saha, Wenke Lee, Ilia Kulikov, Tianhao Wu, Sainbayar Sukhbaatar, Jason Weston (Meta FAIR RAM)",
+      "handle": "@jaseweston",
+      "links": [
+        {
+          "zh": "博客",
+          "en": "Blog",
+          "url": "https://facebookresearch.github.io/RAM/blogs/autoclimb/"
+        },
+        {
+          "zh": "作者",
+          "en": "Author",
+          "url": "https://x.com/jaseweston"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/jaseweston/status/2137915437400953149"
+        },
+        {
+          "zh": "X 线程 5/6",
+          "en": "X Thread 5/6",
+          "url": "https://x.com/jaseweston/status/2137915448209408493"
+        }
+      ]
+    },
     {
       "id": "generalization-beyond-coding-codex-vs-purpose-built-2612-33016",
       "edition": "2026-12-28",
