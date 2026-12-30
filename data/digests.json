@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-30",
+      "date": "2026-12-30",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-30",
+        "en": "30 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-29",
       "date": "2026-12-29",
       "slot": "",
@@ -674,6 +683,341 @@
     }
   ],
   "items": [
+    {
+      "id": "constant-share-compute-optimal-rsi-4-percent-rule-2612-45343",
+      "edition": "2026-12-30",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Constant Share (Harvard, MIT, Purdue): Stop Self-Improvement Once 4% of the Call Budget Is Spent, and Get More Correct Answers Than Either Never Improving or Running the Loop to the End",
+        "zh": "Constant Share（哈佛、MIT、普渡）：自我改进只花总调用预算的 4% 就停，答对的题比“不改进”和“跑完整个循环”都多"
+      },
+      "short_title": {
+        "en": "When to stop self-improving",
+        "zh": "自我改进何时该停"
+      },
+      "why": {
+        "en": "Running a prompt or agent self-improvement loop to completion can leave you with fewer correct answers than never improving, because the checks consume calls that should have answered real questions, and stopping when progress stalls does not fix it since stalled runs gain as much next round as improving ones; a fixed 4% share of the budget does better.",
+        "zh": "把提示词或智能体的自我改进循环跑到底，答对的题反而可能比完全不改进还少，因为检验候选吃掉了本该用来回答真实问题的调用；“进展停滞就停”也救不了，因为停滞的运行下一轮的收益和刚改进过的一样多，固定只花 4% 预算反而更好。"
+      },
+      "what": {
+        "en": "Self-improving systems such as prompt optimizers, GEPA and HyperAgents share one budget of model calls between testing rewrites and deployment, yet there is no principled rule for when to stop improving.",
+        "zh": "提示词优化器、GEPA、HyperAgents 等自我改进系统在“检验改写”和“部署答题”之间共用同一份模型调用预算，却没有一个有原则的停止规则。"
+      },
+      "how": {
+        "en": "From 823 logged runs the authors prove that if versions arrive in random order, waiting for improvements cannot beat a fixed number of candidates, and that the best share is set by the elasticity of accuracy; their constant-share rule stops at 4% of calls without observing any scores. At a 16,384-call budget it gives 49 more correct answers per 1,000 calls than no improvement and 99 more than the full run (which stops after about 27% of calls), stays within 1% of the hindsight-best share across 466 test runs from 8,192 to 262,144 calls, and beats 14 competing stopping rules.",
+        "zh": "作者基于 823 次记录的运行证明：若各版本以随机顺序出现，“等待改进”无法胜过固定数量的候选，最优份额由准确率弹性（elasticity of accuracy）决定；其 constant-share 规则在调用量达到 4% 时停止，完全不看分数。在 16,384 次调用的预算下，它每 1,000 次调用比不改进多答对 49 题、比跑完全程（约在 27% 处停止）多 99 题；在 8,192 到 262,144 次调用的 466 次测试运行中与事后最优份额相差不到 1%，并胜过 14 种其他停止规则。"
+      },
+      "metric": {
+        "en": "+49 correct per 1k calls vs no improvement; +99 vs full run",
+        "zh": "每千次调用：比不改进多答对 49 题，比跑完全程多 99 题"
+      },
+      "pills": [
+        {
+          "en": "vs no improvement",
+          "zh": "对比不改进",
+          "value": "+49 / 1k calls",
+          "tone": "up"
+        },
+        {
+          "en": "vs full run",
+          "zh": "对比跑完全程",
+          "value": "+99 / 1k calls",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.45343",
+      "authors": "Erfan Darzi, Aliasghar Pourghani, Shahab Rahimirad, Sheng He (Harvard University, MIT, Purdue University)",
+      "handle": "@mandarparikh",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.45343"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/mandarparikh"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mandarparikh/status/2138306581972373854"
+        }
+      ]
+    },
+    {
+      "id": "cadence-bounded-two-tempo-rsi-minecraft-playbook-2612-46053",
+      "edition": "2026-12-30",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Cadence (Xiamen Institute of Technology): A Frozen-Model Minecraft Agent Rewrites Its Playbook Only When the Rewrite Beats the Incumbent on a Test It Cannot Edit",
+        "zh": "Cadence（厦门工学院）：模型冻结的 Minecraft 智能体只在改写能在它无法修改的考试上胜过现任版本时才更新策略手册"
+      },
+      "short_title": {
+        "en": "Two-tempo bounded RSI",
+        "zh": "双节奏的有界自我改进"
+      },
+      "why": {
+        "en": "Letting an agent rewrite its own strategy stays safe and still helps when the test that accepts a rewrite sits outside what the rewriter can touch, and when verified in-game skills, the persistent playbook and the promotion rule are kept as separate objects.",
+        "zh": "让智能体改写自己的策略既安全又有效，关键在于把“接受改写的考试”放在改写者无法触碰的范围之外，并把游戏内验证过的技能、跨局保留的策略手册和晋升规则分成三个独立对象。"
+      },
+      "what": {
+        "en": "Recursive self-improvement in a language-model agent needs an explicit rule for what the agent may rewrite and which test may accept the rewrite.",
+        "zh": "语言模型智能体的递归自我改进需要明确规定：它可以改写什么，以及由哪个测试来接受改写。"
+      },
+      "how": {
+        "en": "Within a game, action code enters an episode-local skill library only after a program check; between games, a coach reads the trace and rewrites a versioned playbook (goal, strategy notes, decision menu, Planner config), which is promoted only if it strictly outscores an unchanged copy of the incumbent on the same world, while exam, seeds and promotion rule stay outside its edit scope. On a six-milestone Minecraft tech-tree benchmark the selected playbook averaged 4.88 milestones over eight planned games versus 4.00 for the initial playbook and 3.50 for a Voyager-style comparator (full clears 5/8, 2/8, 1/8), though the evidence comes from one benchmark with small samples.",
+        "zh": "在一局游戏内，动作代码只有通过程序检查后才进入本局独有的技能库；局与局之间，coach 阅读执行轨迹并改写带版本号的策略手册（目标、策略笔记、决策菜单、Planner 配置），只有在同一世界中严格胜过未改动的现任版本才会晋升，而考试、随机种子和晋升规则都不在其可编辑范围内。在六个里程碑的 Minecraft 科技树基准上，选出的手册在 8 局计划对局中平均达成 4.88 个里程碑，初始手册为 4.00，Voyager 式对照为 3.50（全部通关分别为 5/8、2/8、1/8），但证据只来自一个基准且样本量小。"
+      },
+      "metric": {
+        "en": "Mean milestones: 4.00 → 4.88 (Voyager-style 3.50)",
+        "zh": "平均里程碑：4.00 → 4.88（Voyager 式 3.50）"
+      },
+      "pills": [
+        {
+          "en": "Mean milestones",
+          "zh": "平均里程碑",
+          "value": "4.00 → 4.88",
+          "tone": "up"
+        },
+        {
+          "en": "Full clears",
+          "zh": "全部通关",
+          "value": "2/8 → 5/8",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.46053",
+      "authors": "Feifan Wang (School of Artificial Intelligence, Xiamen Institute of Technology)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.46053"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/woodywff/cadence"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2138267484822122809"
+        }
+      ]
+    },
+    {
+      "id": "switchpoint-post-training-agent-strategy-switching-2612-44306",
+      "edition": "2026-12-30",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "SwitchPoint (New Turing Institute): Autonomous Post-Training Agents Rarely Change Strategy, Yet One Mid-Run Switch Recovers Up to 44 Points",
+        "zh": "SwitchPoint（New Turing Institute）：自主后训练智能体几乎从不换策略，而一次中途切换最多可挽回 44 分"
+      },
+      "short_title": {
+        "en": "When a training agent should switch",
+        "zh": "训练智能体何时该换策略"
+      },
+      "why": {
+        "en": "Autonomous post-training agents waste runs because they almost never abandon a plateaued or collapsing training strategy, and forking equal-budget branches from checkpoints shows both that switching pays off and that a small learned advisor can tell when.",
+        "zh": "自主后训练智能体之所以浪费训练，是因为它们几乎从不放弃停滞或崩溃的训练策略；从检查点分出等预算分支的实验表明，切换确实划算，而且一个小型学习型顾问就能判断何时该切。"
+      },
+      "what": {
+        "en": "Across 1,338 PostTrainBench trajectories only 2.1% of consecutive training runs change algorithm, data source or stage, even when a single mid-run switch would recover double-digit accuracy.",
+        "zh": "在 1,338 条 PostTrainBench 轨迹中，只有 2.1% 的相邻训练运行会更换算法、数据源或阶段，即使一次中途切换就能挽回两位数的准确率。"
+      },
+      "how": {
+        "en": "From intermediate checkpoints SwitchPoint runs four equal-budget branches (continue, switch to RFT, switch to GRPO, switch data source), scores each on a disjoint split and keeps only wins above repeat-seed noise (σ = 0.018); on Qwen3-0.6B-Base and GSM8K, 6 of 8 states are decisive, data switches add +5.3 to +14.3 points on plateaued runs and method switches recover up to +44.3 after RFT collapse. Gradient-boosted trees on 14 state features reach 0.038 mean decision regret (79.3% of oracle switching value) against 0.057 for zero-shot Nemotron-3-Ultra-550B, though only 8 decision states were tested.",
+        "zh": "SwitchPoint 从中间检查点出发运行四个等预算分支（继续、切到 RFT、切到 GRPO、换数据源），在不相交的验证集上打分，只保留超过重复种子噪声（σ = 0.018）的胜出；在 Qwen3-0.6B-Base 与 GSM8K 上，8 个状态中有 6 个结论明确，对停滞的运行换数据可提升 5.3 到 14.3 分，RFT 崩溃后换方法最多挽回 44.3 分。基于 14 个状态特征的梯度提升树把平均决策 regret 降到 0.038（达到 oracle 切换价值的 79.3%），零样本 Nemotron-3-Ultra-550B 为 0.057，但只测试了 8 个决策状态。"
+      },
+      "metric": {
+        "en": "Switching gain: up to +44.3 pts; advisor regret 0.038",
+        "zh": "切换收益最高 +44.3 分；顾问 regret 0.038"
+      },
+      "pills": [
+        {
+          "en": "Max switch gain",
+          "zh": "最大切换收益",
+          "value": "+44.3 pts",
+          "tone": "up"
+        },
+        {
+          "en": "Decision regret",
+          "zh": "决策 regret",
+          "value": "0.038",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.44306",
+      "authors": "Taneem Ullah Jan (New Turing Institute)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.44306"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2138306788936040831"
+        }
+      ]
+    },
+    {
+      "id": "past-policy-archive-search-test-time-discovery-2612-44312",
+      "edition": "2026-12-30",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "PAST (Xidian, BIGAI, ShanghaiTech, USTB; ICLR 2027): Test-Time Discovery Improves When Training Can Restart From Older Saved Policies, Not Just the Latest",
+        "zh": "PAST（西电、北京通用人工智能研究院、上海科技大学、北科大；ICLR 2027）：测试时发现可从更早保存的策略继续训练，而不只是最新策略"
+      },
+      "short_title": {
+        "en": "Reuse old policies, not just solutions",
+        "zh": "复用旧策略，而不只是旧解"
+      },
+      "why": {
+        "en": "Test-time training for math discovery finds better constructions when it may resume updates from an earlier saved policy, because an older policy paired with the later archive of solutions can propose better candidates than the latest one.",
+        "zh": "用于数学发现的测试时训练如果允许从更早保存的策略继续更新，就能找到更好的构造，因为旧策略配上后来积累的解档案，提出的候选可能比最新策略更好。"
+      },
+      "what": {
+        "en": "Test-time discovery methods reuse past solutions but almost always continue training from the most recent policy, so earlier proposal distributions are lost for good.",
+        "zh": "现有测试时发现方法会复用过去的解，却几乎总是从最新策略继续训练，更早的提议分布从此丢失。"
+      },
+      "how": {
+        "en": "PAST keeps a Policy Archive of LoRA adapters plus optimizer states next to the Solution Archive and uses ProgressEMA (observed capability plus delayed parent-to-child progress) to pick which saved policy gets the next update; re-evaluating six saved policies on 26-circle packing under the final archive reorders them (Spearman ρ = 0.493). With Qwen3-8B at 50 updates it beats Current-only and UG-TTT on all three tasks (AC1 1.507767 vs 1.510404 and 1.509747, lower is better), ties on circle packing at matched rollout caps, and one extra AC1 seed favours a latest-only control.",
+        "zh": "PAST 在解档案（Solution Archive）旁再维护一个由 LoRA 适配器及其优化器状态组成的策略档案（Policy Archive），用 ProgressEMA（结合观测到的能力与延迟的父子进展）选择下一次更新从哪个保存策略出发；在最终档案下重新评估 26 圆填充任务上的六个保存策略，排名会被打乱（Spearman ρ = 0.493）。用 Qwen3-8B 做 50 次更新时，它在三个任务上都胜过 Current-only 和 UG-TTT（AC1 为 1.507767，对比 1.510404 和 1.509747，越低越好），在匹配 rollout 上限时于圆填充任务上打平，且 AC1 的另一个种子更偏向只用最新策略的对照。"
+      },
+      "metric": {
+        "en": "AC1 bound: 1.510404 → 1.507767 (lower is better)",
+        "zh": "AC1 上界：1.510404 → 1.507767（越低越好）"
+      },
+      "pills": [
+        {
+          "en": "AC1 (↓)",
+          "zh": "AC1（↓）",
+          "value": "1.510404 → 1.507767",
+          "tone": "up"
+        },
+        {
+          "en": "Erdős (↓)",
+          "zh": "Erdős（↓）",
+          "value": "0.381077 → 0.381020",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.44312",
+      "authors": "Haijian Lu, Yuanhao Zeng, Kai Wu, Wei Wang, Jing Liu (Xidian University, Beijing Institute for General Artificial Intelligence, ShanghaiTech University, University of Science and Technology Beijing)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.44312"
+        },
+        {
+          "zh": "GitHub 仓库",
+          "en": "GitHub Repo",
+          "url": "https://github.com/cnfjlhj/PAST"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2138323039578165382"
+        }
+      ]
+    },
+    {
+      "id": "self-improving-ai-spine-interventions-harness-jhu-2612-46970",
+      "edition": "2026-12-30",
+      "tags": [
+        "embodied"
+      ],
+      "title": {
+        "en": "Johns Hopkins: A Self-Improving Agent Harness Learns Spine Needle Procedures in Simulation and Succeeds on 21 of 23 Real Placements With No Demonstrations",
+        "zh": "约翰斯·霍普金斯大学：自我改进的智能体 harness 在模拟中学会脊柱穿刺，在真实标本上 23 次放置成功 21 次，无需任何示范"
+      },
+      "short_title": {
+        "en": "Self-improving harness for spine surgery",
+        "zh": "脊柱介入的自我改进 harness"
+      },
+      "why": {
+        "en": "A frozen general-purpose model learned precise spine needle placement without human demonstrations because a second agent read its simulated practice traces and rewrote the harness's instructions and tools, and those readable edits transferred to real hardware unchanged.",
+        "zh": "一个权重冻结的通用模型无需人类示范就学会了精确的脊柱穿刺，原因是另一个智能体阅读其模拟练习轨迹并改写 harness 中的指令和工具，而这些可读的修改无需调整就迁移到了真实硬件上。"
+      },
+      "what": {
+        "en": "Surgical autonomy normally needs large collections of demonstrations of successes, failures and recoveries, which are scarce, costly and risky to gather.",
+        "zh": "手术自主化通常需要大量成功、失败与补救的示范数据，而这类数据稀缺、昂贵且有风险。"
+      },
+      "how": {
+        "en": "One agent turns public guidelines into a strategy, an execution agent practises in a physics-based X-ray simulation built from real CT scans, and a separate self-improvement agent (all Claude Fable 5.2) edits the harness; a single round lifted the placement score on 20 held-out simulated transpedicular cases from 0.46 to 0.72 (P < 0.001; 15 improved, none worse, all 4 failures fixed). Moved without adaptation to a robotic X-ray system and UR5 arm on ex vivo human specimens, it succeeded in 21 of 23 placements (91.3%) across three procedures, though each injection took about two hours and $35–41 in tokens.",
+        "zh": "一个智能体把公开指南整理成执行策略，执行智能体在基于真实 CT 构建的物理 X 光模拟中练习，另一个自我改进智能体（均为 Claude Fable 5.2）修改 harness；仅一轮改进就让 20 个留出的模拟经椎弓根病例的放置分从 0.46 提升到 0.72（P < 0.001；15 例提升、无一变差、4 例失败全部修复）。不做任何适配直接接入机器人 X 光系统和 UR5 机械臂，在离体人体标本上的三类手术中 23 次放置成功 21 次（91.3%），但每次注射约需两小时、花费 35–41 美元的 token。"
+      },
+      "metric": {
+        "en": "Sim placement score 0.46 → 0.72; real success 21/23",
+        "zh": "模拟放置分 0.46 → 0.72；真实成功 21/23"
+      },
+      "pills": [
+        {
+          "en": "Sim placement score",
+          "zh": "模拟放置分",
+          "value": "0.46 → 0.72",
+          "tone": "up"
+        },
+        {
+          "en": "Real success",
+          "zh": "真实成功率",
+          "value": "91.3%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.46970",
+      "authors": "Blanca Inigo, Michelle Song, Zeli Ma, Samuel Blake, Amit Jain, Axel Krieger, Mathias Unberath (Johns Hopkins University; Johns Hopkins Medicine)",
+      "handle": "@mikejt4",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.46970"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/mikejt4"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/mikejt4/status/2138147564947951836"
+        }
+      ]
+    },
     {
       "id": "spatial-rsi-recursive-harness-evolution-geometric-feedback-2612-42406",
       "edition": "2026-12-29",
