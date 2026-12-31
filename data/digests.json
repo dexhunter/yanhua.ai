@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2026-12-31",
+      "date": "2026-12-31",
+      "slot": "",
+      "label": {
+        "zh": "2026-12-31",
+        "en": "31 Dec 2026"
+      }
+    },
+    {
       "id": "2026-12-30",
       "date": "2026-12-30",
       "slot": "",
@@ -683,6 +692,351 @@
     }
   ],
   "items": [
+    {
+      "id": "looped-rsi-population-consolidation-kaust-2612-47265",
+      "edition": "2026-12-31",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Looped-RSI (KAUST, Schmidhuber lab): Merging What a Whole Population of Self-Modifying Agents Learned Beats Keeping Only the Best Copy, Up to 9.9x Higher Than HyperAgent",
+        "zh": "Looped-RSI（KAUST，Schmidhuber 实验室）：把一整群自我修改智能体学到的东西合并起来，胜过只保留最好的那一个，最高比 HyperAgent 高 9.9 倍"
+      },
+      "short_title": {
+        "en": "Consolidating a self-improving population",
+        "zh": "合并自我改进的种群"
+      },
+      "why": {
+        "en": "Branching self-improvement wastes progress because different copies discover complementary pieces that no single copy combines, so periodically having a model read the whole population's evidence and build one successor turns even an all-zero population into a strong agent.",
+        "zh": "分支式自我改进会浪费进展，因为不同副本各自发现了互补的片段，却没有任何一个副本把它们拼在一起；定期让模型阅读整个种群的证据并构建一个继任者，即使整个种群得分全为零，也能得到很强的智能体。"
+      },
+      "what": {
+        "en": "Population-based recursive self-improvement such as HyperAgent keeps the best self-modified copy, so discoveries scattered across lineages are lost and the agent's task skill and its self-improvement skill are inherited together even though they need different feedback.",
+        "zh": "HyperAgent 等基于种群的递归自我改进只保留最好的自我修改副本，散落在不同谱系中的发现因此丢失，而且智能体的任务能力和自我改进能力被捆绑继承，尽管两者需要不同的反馈。"
+      },
+      "how": {
+        "en": "Every 15 expansions Looped-RSI reasons over the evidence from all branches (interfaces, mechanisms, failure traces) to construct a successor task agent, and separately consolidates the improver, scored by the quality of the descendants it produces. With Gemini, the shared first 15 agents all scored zero on Crafter and MiniHack, yet consolidation immediately gave 45.0% and 29.2% and continued search reached 49.1% and 41.7%, versus 9.8% and 4.2% for HyperAgent (5.0x and 9.9x) at lower API cost ($536 vs $611; $580.5 vs $793); the gap is smaller on fresh Crafter worlds (9.32% vs 6.59%), and on BabyAI the held-out split scored 96% vs 80%.",
+        "zh": "Looped-RSI 每 15 次扩展就综合所有分支的证据（接口、机制、失败轨迹）构建一个继任任务智能体，并单独合并“改进者”，按其后代的质量打分。用 Gemini 时，共享的前 15 个智能体在 Crafter 和 MiniHack 上全部得零分，但合并后立即得到 45.0% 和 29.2%，继续搜索达到 49.1% 和 41.7%，而 HyperAgent 只有 9.8% 和 4.2%（5.0 倍和 9.9 倍），且 API 成本更低（536 vs 611 美元；580.5 vs 793 美元）；在全新 Crafter 世界上差距较小（9.32% vs 6.59%），BabyAI 留出集为 96% vs 80%。"
+      },
+      "metric": {
+        "en": "Best score up to 9.9x HyperAgent at lower cost",
+        "zh": "最佳分数最高为 HyperAgent 的 9.9 倍，成本更低"
+      },
+      "pills": [
+        {
+          "en": "MiniHack best",
+          "zh": "MiniHack 最佳",
+          "value": "41.7% vs 4.2%",
+          "tone": "up"
+        },
+        {
+          "en": "Crafter best",
+          "zh": "Crafter 最佳",
+          "value": "49.1% vs 9.8%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.47265",
+      "authors": "Firas Laakom, Li Nanbo, Piotr Piękos, Yimeng Chen, Yifan Xu, Mateusz Ostaszewski, Wenyi Wang, Jürgen Schmidhuber (KAUST)",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.47265"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2138655676251746344"
+        }
+      ]
+    },
+    {
+      "id": "seams-harness-self-evolution-adaptive-scope-2612-44407",
+      "edition": "2026-12-31",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "SEAMS (Soochow University): Letting a Harness Evolver Freeze and Unfreeze What It May Edit Beats Fixed-Scope Evolution on Terminal-Bench 2.1 Across Three Models",
+        "zh": "SEAMS（苏州大学）：让 harness 演化器自己冻结或解冻可修改的组件，在三个模型上的 Terminal-Bench 2.1 成绩都胜过固定修改范围的演化"
+      },
+      "short_title": {
+        "en": "Adaptive edit scope for harness evolution",
+        "zh": "harness 演化的自适应修改范围"
+      },
+      "why": {
+        "en": "Harness self-evolution works better when the set of editable components grows and shrinks with the evolver's track record, because letting it touch everything early introduces harmful edits while a fixed narrow scope stops paying off as the harness matures.",
+        "zh": "当可编辑组件的范围随演化器的表现扩大或收缩时，harness 自我演化效果更好，因为一开始就放开所有组件会引入有害修改，而固定的狭窄范围会随着 harness 成熟而失去收益。"
+      },
+      "what": {
+        "en": "Automatic harness self-evolution (prompts, tools, middleware, memory, subagents) usually fixes in advance which parts may be edited, which can exceed the evolver's ability or block new opportunities.",
+        "zh": "自动的 harness 自我演化（提示词、工具、中间件、记忆、子智能体）通常预先固定哪些部分可以修改，这可能超出演化器的能力，也可能挡住新的改进机会。"
+      },
+      "how": {
+        "en": "SEAMS splits the harness into atomic editable targets, picks an initial scope with independent probes, then freezes components whose edits hurt and lets a read-only Scope Reviewer unfreeze ones that repairs need. On Terminal-Bench 2.1 Pass@1 it reaches 32.58 / 47.19 / 69.66 with Qwen3.5-35B-A3B, Muse-Glimmer-30B and DeepSeek-V4-Flash, versus 28.09 / 43.82 / 66.29 for the best of ACE and AHE (+3.37 to +4.49 points), keeps the lead at a matched 1.5B-token budget, and transfers to SWE-bench Verified without adaptation.",
+        "zh": "SEAMS 把 harness 拆成原子级可编辑目标，用独立探测选出初始范围，再冻结修改有害的组件，并由只读的 Scope Reviewer 解冻修复所需的组件。在 Terminal-Bench 2.1 Pass@1 上，Qwen3.5-35B-A3B、Muse-Glimmer-30B、DeepSeek-V4-Flash 分别达到 32.58 / 47.19 / 69.66，而 ACE 与 AHE 中较好者为 28.09 / 43.82 / 66.29（高 3.37–4.49 个百分点）；在相同的 15 亿 token 预算下仍领先，并可不做适配迁移到 SWE-bench Verified。"
+      },
+      "metric": {
+        "en": "+3.37 to +4.49 pts Pass@1 over best baseline",
+        "zh": "Pass@1 比最强基线高 3.37–4.49 个百分点"
+      },
+      "pills": [
+        {
+          "en": "DeepSeek-V4-Flash",
+          "zh": "DeepSeek-V4-Flash",
+          "value": "69.66 vs 66.29",
+          "tone": "up"
+        },
+        {
+          "en": "Qwen3.5-35B-A3B",
+          "zh": "Qwen3.5-35B-A3B",
+          "value": "32.58 vs 28.09",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.44407",
+      "authors": "Xiaoyang Weng, Baibei Ji, Juntao Li (Soochow University)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.44407"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/7Spike35/SEAMS"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2138353944984174810"
+        }
+      ]
+    },
+    {
+      "id": "openphysics-bench-autonomous-physics-research-2612-18501",
+      "edition": "2026-12-31",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "OpenPhysics-Bench (OpenRSI Foundation and collaborators): In Six-Hour Autonomous Runs, Agents Beat the Published Result on 30 of 41 Open Physics Problems and Produced 35 New Verified Results",
+        "zh": "OpenPhysics-Bench（OpenRSI Foundation 等）：在六小时自主运行中，智能体在 41 个开放物理问题中的 30 个上超越已发表结果，并产出 35 项经核实的新结果"
+      },
+      "short_title": {
+        "en": "Autonomous research on open physics problems",
+        "zh": "开放物理问题上的自主科研"
+      },
+      "why": {
+        "en": "Frontier agents can already push real physics results forward when every submission is checked by a program against the best published reference, and they do it mostly through rigorous proofs and certified computations rather than by inventing new constructions.",
+        "zh": "当每次提交都由程序对照已发表的最佳结果检验时，前沿智能体已经能把真实的物理结果向前推进，而且主要靠严格证明和可认证计算，而不是发明新构造。"
+      },
+      "what": {
+        "en": "Measuring whether AI can do real research is hard because on open problems nobody knows the right answer to grade against, so most science benchmarks only check known answers or reproductions.",
+        "zh": "衡量 AI 能否做真正的科研很难，因为开放问题没有标准答案可供评分，所以大多数科学基准只检查已知答案或复现。"
+      },
+      "how": {
+        "en": "The benchmark has 50 tasks in seven physics subdomains (41 open), each starting from a literature or verified reference with a programmatic verifier hardened by 1,482 regression cases (1,066 adversarial), scored in milestone levels up to 100 points; 20 model-harness configurations ran 1,200 six-hour runs on 8 CPU cores. GPT-6.2 Astra led with 50.9 points, ahead of GPT-6.2 Sol (46.8) and Claude Fable 5.2 (45.9); agents hit the pre-set research target on 12 tasks, and the 35 new results include optimal distances for seven quantum-code table entries, a proof of periodic three-body orbits, and a five-charge configuration with more equilibria than Maxwell conjectured.",
+        "zh": "该基准包含七个物理子领域的 50 个任务（41 个开放问题），每个任务以文献或已核实结果为起点，配有经 1,482 个回归用例（其中 1,066 个对抗用例）加固的程序化验证器，按里程碑分级计分，满分 100；20 种模型与 harness 组合在 8 核 CPU 上完成 1,200 次六小时运行。GPT-6.2 Astra 以 50.9 分领先，其次是 GPT-6.2 Sol（46.8）和 Claude Fable 5.2（45.9）；智能体在 12 个任务上达到预设科研目标，35 项新结果包括七个量子纠错码表条目的最优距离、周期性三体轨道存在性的证明，以及一个平衡点比 Maxwell 猜想更多的五电荷构型。"
+      },
+      "metric": {
+        "en": "30/41 open problems advanced; 35 new results",
+        "zh": "41 个开放问题中推进 30 个；35 项新结果"
+      },
+      "pills": [
+        {
+          "en": "Open problems advanced",
+          "zh": "推进的开放问题",
+          "value": "30 / 41",
+          "tone": "up"
+        },
+        {
+          "en": "Top score",
+          "zh": "最高分",
+          "value": "50.9",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.18501",
+      "authors": "Yixiong Chen, Yue Ma, Shujia Liang, Bo Liu et al. (multi-institution; corresponding author at Johns Hopkins University; OpenRSI Foundation)",
+      "handle": "@rohanpaul_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.18501"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/OpenRSI-Foundation/openphysics-bench"
+        },
+        {
+          "zh": "排行榜",
+          "en": "Leaderboard",
+          "url": "https://openrsi.foundation/openrsi-physics/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/rohanpaul_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/rohanpaul_ai/status/2138371621677334752"
+        }
+      ]
+    },
+    {
+      "id": "coding-agent-run-to-run-variance-harness-2612-47484",
+      "edition": "2026-12-31",
+      "tags": [
+        "verification"
+      ],
+      "title": {
+        "en": "Same Agent, Same Task, Different Outcome: Restarting Coding-Agent Runs Never Beats Letting Them Finish, and Telling Two Harnesses 3 Points Apart Takes 12 to 15 Runs Each",
+        "zh": "同一个智能体、同一个任务、不同的结果：重启编码智能体的运行从不胜过让它跑完，区分相差 3 分的两个 harness 需要各跑 12–15 次"
+      },
+      "short_title": {
+        "en": "What a harness can recover from variance",
+        "zh": "harness 能从方差中挽回多少"
+      },
+      "why": {
+        "en": "A harness gains little by restarting coding-agent runs on a schedule, because a run still in progress is a better bet than a fresh one; the recoverable headroom lies in choosing among finished runs, and only a strong patch-reading judge captures much of it.",
+        "zh": "按计划重启编码智能体的运行几乎没有收益，因为仍在进行的运行比重新开始更有希望；可挽回的空间在于从已完成的运行中挑选，而且只有读补丁的强评审模型能抓住其中较大一部分。"
+      },
+      "what": {
+        "en": "The same coding agent often succeeds on some runs and fails on others, and it is unclear which simple harness policies can recover that variance with the model held fixed.",
+        "zh": "同一个编码智能体在同一任务上常常有时成功、有时失败，而在模型不变的前提下，哪些简单的 harness 策略能挽回这种方差并不清楚。"
+      },
+      "how": {
+        "en": "Auditing public leaderboard data with five runs per agent and task (two SWE-rebench sets with 48 configurations, Terminal-Bench 2.0 with 67) against null models, it finds 28–36% of agent-task pairs are flaky and pass@5 exceeds pass@1 by 13 to 18 points, but no schedule-based restart beats finishing at equal budget. Picking one of five runs without tests via patch-size heuristics or learned selectors recovers at most 16% of the gap, 2026 LLM judges recover 39–49% while a judge released before the tasks recovers 26% (hinting at exposure), and code, data and a checking tool are released.",
+        "zh": "作者用公开排行榜中每个智能体每个任务五次运行的数据（两个 SWE-rebench 集共 48 种配置，Terminal-Bench 2.0 共 67 种），对照零模型进行审计：28–36% 的智能体-任务组合结果不稳定，pass@5 比 pass@1 高 13–18 分，但在同等预算下没有任何按计划重启的策略能胜过让运行跑完。不跑测试从五次中挑一次时，补丁大小启发式和学习式选择器最多挽回 16% 的差距，2026 年的 LLM 评审能挽回 39–49%，而任务发布前就已发布的评审只挽回 26%（暗示可能见过任务）；代码、数据和检查工具均已公开。"
+      },
+      "metric": {
+        "en": "pass@5 − pass@1 = 13–18 pts; judges recover 39–49%",
+        "zh": "pass@5 − pass@1 = 13–18 分；评审挽回 39–49%"
+      },
+      "pills": [
+        {
+          "en": "Flaky pairs",
+          "zh": "不稳定组合",
+          "value": "28–36%",
+          "tone": "neutral"
+        },
+        {
+          "en": "Runs to separate 3 pts",
+          "zh": "区分 3 分所需运行",
+          "value": "12–15 each",
+          "tone": "neutral"
+        }
+      ],
+      "arxiv": "2612.47484",
+      "authors": "Milad Shabani (independent researcher)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.47484"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/miladshabanii/coding-agent-variance"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2138563665813033378"
+        }
+      ]
+    },
+    {
+      "id": "harees-on-device-reasoning-harness-optimization-2612-45020",
+      "edition": "2026-12-31",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "HAREES (University of Michigan, SNU-LG AI Research): Treating Latency as One Shared Budget Lets a Small Local Reasoning Model Match Full-Thinking Accuracy 2.8x Faster",
+        "zh": "HAREES（密歇根大学、SNU-LG AI Research）：把延迟当作一份共享预算，让本地小推理模型以 2.8 倍速度达到完整思考的准确率"
+      },
+      "short_title": {
+        "en": "Latency-budget harness for on-device reasoning",
+        "zh": "端侧推理的延迟预算 harness"
+      },
+      "why": {
+        "en": "Small on-device reasoning models waste most of their thinking time, and a harness that jointly decides whether to think and when to stop, using probes on the model's hidden states, recovers full-thinking accuracy far faster than methods that only skip or only stop early.",
+        "zh": "端侧小推理模型的大部分思考时间是浪费的；一个借助隐藏状态探针、同时决定“是否思考”和“何时停止”的 harness，比只跳过思考或只提前停止的方法更快地达到完整思考的准确率。"
+      },
+      "what": {
+        "en": "On a laptop or single GPU, thinking makes small models far more accurate but slow (128 seconds vs 0.2 seconds per MedQA question for Qwen 3.5 9B), and thinking corrects only about a third of answers.",
+        "zh": "在笔记本或单张 GPU 上，思考让小模型准确得多但也慢得多（Qwen 3.5 9B 回答一道 MedQA 题，思考需 128 秒，不思考只需 0.2 秒），而思考只纠正了约三分之一的答案。"
+      },
+      "how": {
+        "en": "HAREES treats latency as a single budget shared by all efficiency decisions of a frozen model and jointly optimizes the hyperparameters of classifiers that read hidden states to decide whether to think and when to stop and return an intermediate answer. Averaged over models and datasets it matches full-thinking accuracy 2.8x faster versus at most 1.4x for prior methods (1.63x the fastest baseline, 95% CI 1.60–1.66) and is 6 to 8 points more accurate at equal latency; optimizing each decision separately drops the speedup to 2.4x.",
+        "zh": "HAREES 把延迟视为冻结模型所有效率决策共享的一份预算，联合优化读取隐藏状态的分类器的超参数，由它们决定是否思考、何时停止并返回中间答案。在各模型和数据集上平均，它以 2.8 倍速度达到完整思考的准确率，而已有方法最多 1.4 倍（是最快基线的 1.63 倍，95% 区间 1.60–1.66），在相同延迟下准确率高 6–8 分；若各决策分开优化，加速比降到 2.4 倍。"
+      },
+      "metric": {
+        "en": "2.8x faster at full-thinking accuracy",
+        "zh": "达到完整思考准确率时快 2.8 倍"
+      },
+      "pills": [
+        {
+          "en": "Speedup",
+          "zh": "加速比",
+          "value": "2.8x vs ≤1.4x",
+          "tone": "up"
+        },
+        {
+          "en": "Accuracy at equal latency",
+          "zh": "同延迟准确率",
+          "value": "+6–8 pts",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.45020",
+      "authors": "Kenan Alkiek, Moontae Lee, David Jurgens, V.G. Vinod Vydiswaran (University of Michigan; SNU-LG AI Research Center)",
+      "handle": "@SciFi",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.45020"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SciFi"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SciFi/status/2138488231465251084"
+        }
+      ]
+    },
     {
       "id": "constant-share-compute-optimal-rsi-4-percent-rule-2612-45343",
       "edition": "2026-12-30",
