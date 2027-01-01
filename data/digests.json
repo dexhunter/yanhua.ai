@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2027-01-01",
+      "date": "2027-01-01",
+      "slot": "",
+      "label": {
+        "zh": "2027-01-01",
+        "en": "1 Jan 2027"
+      }
+    },
+    {
       "id": "2026-12-31",
       "date": "2026-12-31",
       "slot": "",
@@ -692,6 +701,271 @@
     }
   ],
   "items": [
+    {
+      "id": "evimap-measured-evidence-harness-memory-2612-48915",
+      "edition": "2027-01-01",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "EviMap: Half of the 'Fixes' a Harness Optimizer Credits Would Have Passed Anyway, So Recording Measured Success Rates Instead of a Diary Gives the Most Stable Harness Search",
+        "zh": "EviMap：框架优化器记功的“修复”有一半本来就能通过，因此用实测成功率代替日记来记账，得到最稳定的框架搜索"
+      },
+      "short_title": {
+        "en": "Measured evidence as harness-search memory",
+        "zh": "以实测证据作为框架搜索记忆"
+      },
+      "why": {
+        "en": "Harness optimizers mislead themselves because agent runs are noisy: an edit that happens to coincide with a lucky success gets credited as a fix, so keeping per-task success histories and judging edits against them makes the search steadier and more accurate.",
+        "zh": "框架优化器会误导自己，因为智能体运行本身带噪声：恰好撞上一次幸运成功的修改会被当作修复；保留每个任务的成功历史并据此评判修改，能让搜索更稳、更准。"
+      },
+      "what": {
+        "en": "Self-improving harness search (Meta-Harness style) records each edit that first solves a task as a fix in a diary, but nobody checks whether the original harness would have succeeded on a rerun.",
+        "zh": "Meta-Harness 式的自我改进框架搜索会把首次解出某任务的修改记入日记当作修复，却没人检查原框架重跑一次是否也能成功。"
+      },
+      "how": {
+        "en": "Retesting 63 apparent fixes on OfficeQA six more times each, the authors found that in the 23 cases where every prior attempt failed the unchanged harness still passed 31.9% of the time and the edit won only 12 of 23 comparisons; EviMap instead keeps a shared map of task histories that pairs successful and failed runs, marks the first divergent tool call, and decides whether to keep an edit separately from crediting individual fixes. Across three searches it reached 64.8% ± 0.5 on OfficeQA (Meta-Harness 58.5, GEPA 62.9) and 41.7% on BrowseComp-Plus (Meta-Harness 33.1, edit ledger 39.6 with overlapping ranges), while on AppWorld all optimizers were similar and fell below the no-search harness on the Normal split.",
+        "zh": "作者把 OfficeQA 上 63 个表面修复各重测 6 次，发现在此前全部失败的 23 个案例里，未修改的框架仍有 31.9% 的通过率，修改只在 23 次对比中赢了 12 次；EviMap 改为维护一张共享的任务历史地图，把成功与失败的运行配对、标出第一个分歧的 tool call，并把“是否保留修改”与“给单个修复记功”分开判断。三次搜索下它在 OfficeQA 达到 64.8% ± 0.5（Meta-Harness 58.5，GEPA 62.9），在 BrowseComp-Plus 达到 41.7%（Meta-Harness 33.1，edit ledger 39.6，区间重叠）；在 AppWorld 上各优化器相近，且在 Normal 划分上都低于不搜索的原框架。"
+      },
+      "metric": {
+        "en": "+6.3 pp over Meta-Harness on OfficeQA, +8.6 on BrowseComp-Plus",
+        "zh": "OfficeQA 比 Meta-Harness 高 6.3 个百分点，BrowseComp-Plus 高 8.6"
+      },
+      "pills": [
+        {
+          "en": "OfficeQA mean",
+          "zh": "OfficeQA 均值",
+          "value": "64.8% vs 58.5%",
+          "tone": "up"
+        },
+        {
+          "en": "Unchanged harness on 'fixed' cases",
+          "zh": "“已修复”案例上原框架通过率",
+          "value": "31.9%",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.48915",
+      "authors": "Yan Zhan, Ziteng Feng, Yuxiang Xie, Zhenyu Cui, Mengkai Hou, Wanting Zhang, Tingyuan Zhu, Xin Wang, Yunze Song, Shaobo Liu, Zhijun Gao (Peking University, USTC, Southeast University, Institute of Science Tokyo, NUS, Shenzhen University, BYD)",
+      "handle": "@SangamKrishna3",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.48915"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/EviMap/EviMap"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/SangamKrishna3"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/SangamKrishna3/status/2138904214629953651"
+        }
+      ]
+    },
+    {
+      "id": "group-level-gap-detection-self-evolving-agents-microsoft-2612-50973",
+      "edition": "2027-01-01",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "Group-Level Gap Detection (Microsoft): A Self-Evolving Team Agent First Has to Learn What Counts as a Problem, and Learning That Definition as Editable Text Lifts Gap Recall 38% on Real Production Chats",
+        "zh": "群体级缺口检测（Microsoft）：服务团队的自演化智能体首先要学会什么算问题，把这个定义学成可编辑文本后，真实生产对话上的缺口召回率提升 38%"
+      },
+      "short_title": {
+        "en": "Learning what a team agent should fix",
+        "zh": "学会团队智能体该修什么"
+      },
+      "why": {
+        "en": "Self-evolving agents serving a team stall because no single conversation shows what is broken, and letting the agent keep revising a plain-text definition of 'a gap worth fixing' from accumulated conversations makes those scattered failures visible.",
+        "zh": "服务团队的自演化智能体会卡住，因为没有哪一段对话能单独显示出问题所在；让智能体根据积累的对话不断修订一份“值得修的缺口”的纯文本定义，就能让这些分散的失败显现出来。"
+      },
+      "what": {
+        "en": "Prompt, tool, and code optimizers assume a reward or evaluator already says what to improve, but with a group the evidence for a shortfall is spread across people and conversations.",
+        "zh": "提示、工具和代码优化器都假设已经有奖励或评估器告诉它要改进什么，但在群体场景中，缺陷的证据分散在不同的人和对话里。"
+      },
+      "how": {
+        "en": "An insight extractor and a refiner revise the gap definition from batches of conversations and any feedback, under an update policy that is gated by a validation split when labels exist and ungated otherwise. Across four detector models, mean test recall rose from 55.3% to 63.5% on a synthetic corpus of 103 multi-party conversations (GEPA 58.7%) and from 46.1% to 63.7% on a real internal support channel (17 hand-labeled gaps, +38.2% relative); the paper reports recall as the primary metric, the production test set is small, and no code is released.",
+        "zh": "一个洞察抽取器和一个修订器根据成批对话及任何反馈修订缺口定义，更新策略在有标注时用验证集把关，没有时不把关。四个检测模型上，在 103 段多人合成对话语料中平均测试召回率从 55.3% 升到 63.5%（GEPA 为 58.7%），在真实内部支持频道（17 个人工标注缺口）上从 46.1% 升到 63.7%（相对提升 38.2%）；论文以召回率为主指标，生产测试集较小，未公开代码。"
+      },
+      "metric": {
+        "en": "Production gap recall 46.1% → 63.7%",
+        "zh": "生产缺口召回率 46.1% → 63.7%"
+      },
+      "pills": [
+        {
+          "en": "Production recall",
+          "zh": "生产召回率",
+          "value": "+38.2%",
+          "tone": "up"
+        },
+        {
+          "en": "Synthetic recall",
+          "zh": "合成召回率",
+          "value": "55.3 → 63.5",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.50973",
+      "authors": "Florin Cuconasu, Kwei-Herng Lai, Mohammad Alqudah (Sapienza University of Rome, Microsoft)",
+      "handle": "@dair_ai",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.50973"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/dair_ai"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/dair_ai/status/2139015295281050019"
+        }
+      ]
+    },
+    {
+      "id": "scientific-protocol-llm-agents-fungal-evidence-2612-49295",
+      "edition": "2027-01-01",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Scientific Protocols for LLM Agents: Forcing Hypotheses and Predictions Stops Some Models From Quitting Early, but Makes Others Collect Less Evidence",
+        "zh": "LLM 智能体的科学流程：强制提出假设和预测能让部分模型不再过早停手，却让另一些模型收集的证据更少"
+      },
+      "short_title": {
+        "en": "Scientific scaffolding is model-dependent",
+        "zh": "科学化脚手架的效果因模型而异"
+      },
+      "why": {
+        "en": "Making research agents state hypotheses, predictions, and updates helps mid-sized models because it stops them ending investigations before the evidence is in, yet it can hurt small models, so a right answer and enough evidence to justify it must be measured separately.",
+        "zh": "要求科研智能体写出假设、预测和更新对中等规模模型有帮助，因为它阻止了模型在证据到齐前就结束调查；但对小模型可能有害，所以“答对”和“证据足以支撑答案”必须分开衡量。"
+      },
+      "what": {
+        "en": "The paper asks whether explicit scientific scaffolding changes how LLM agents gather evidence before reaching a conclusion, using ambiguous fungal electrical waveforms as fixed test cases.",
+        "zh": "论文研究显式的科学化脚手架是否会改变 LLM 智能体在下结论前收集证据的方式，用含义模糊的真菌电信号波形作为固定测试案例。"
+      },
+      "how": {
+        "en": "Ten open-weight models investigated 207 fixed cases by requesting up to six precomputed tests, under an Ordinary protocol or a Scientific one that also required explicit hypotheses, predictions, and updates (4,140 runs). The Scientific protocol raised agreement with the evidence rubric by 14.0 points for Qwen3.5-9B and 16.9 for Qwen3.5-27B, with premature stops falling from 35 to 7 and 94 to 2, but for Qwen3.5-2B evidence sufficiency fell by 29.5 points and some models more often failed to return a valid decision.",
+        "zh": "十个开源权重模型在 207 个固定案例上调查，每次最多可请求六项预先计算好的检验，分别在普通流程和还要求明确假设、预测与更新的科学流程下运行（共 4,140 次）。科学流程让 Qwen3.5-9B 与评分标准的一致率提高 14.0 个百分点，Qwen3.5-27B 提高 16.9 个百分点，过早停止分别从 35 次降到 7 次、从 94 次降到 2 次；但 Qwen3.5-2B 的证据充分率下降 29.5 个百分点，部分模型更常无法给出有效结论。"
+      },
+      "metric": {
+        "en": "+16.9 pp agreement for Qwen3.5-27B; −29.5 pp evidence sufficiency for 2B",
+        "zh": "Qwen3.5-27B 一致率 +16.9 个百分点；2B 证据充分率 −29.5"
+      },
+      "pills": [
+        {
+          "en": "27B premature stops",
+          "zh": "27B 过早停止",
+          "value": "94 → 2",
+          "tone": "up"
+        },
+        {
+          "en": "2B evidence sufficiency",
+          "zh": "2B 证据充分率",
+          "value": "−29.5 pp",
+          "tone": "down"
+        }
+      ],
+      "arxiv": "2612.49295",
+      "authors": "Jaeseok Kim, Anand Kumar Mishra (University of Florence, West Virginia University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.49295"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2139056919994147270"
+        }
+      ]
+    },
+    {
+      "id": "robolesson-adaptive-curricula-robot-use-agents-2612-50057",
+      "edition": "2027-01-01",
+      "tags": [
+        "embodied"
+      ],
+      "title": {
+        "en": "RoboLesson (XPENG Robotics × PKU): A Closed Loop That Diagnoses a Robot Agent's Weaknesses and Generates Matching Practice Scenes Takes Task Success From 16.8% to 64.1% in Three Rounds",
+        "zh": "RoboLesson（小鹏机器人 × 北大）：诊断机器人智能体弱点并生成对应练习场景的闭环，三轮内把任务成功率从 16.8% 提到 64.1%"
+      },
+      "short_title": {
+        "en": "Self-directed curricula for robot agents",
+        "zh": "机器人智能体的自适应课程"
+      },
+      "why": {
+        "en": "Robot-use agents improve much faster when each training round targets the scene conditions and decisions they currently get wrong, because a fixed training distribution keeps drilling what the agent has already learned.",
+        "zh": "当每一轮训练都针对机器人智能体当前出错的场景条件和决策时，它进步得快得多，因为固定的训练分布只会反复练习已经学会的东西。"
+      },
+      "what": {
+        "en": "Improving robot-use agents needs scalable learning from interaction, but manual coordination of scene setup, data generation, training, and evaluation is slow and fixed training distributions stop matching what the agent needs.",
+        "zh": "提升机器人操作智能体需要可扩展地从交互中学习，但场景搭建、数据生成、训练和评估靠人工协调很慢，固定的训练分布也会逐渐与智能体的需求脱节。"
+      },
+      "how": {
+        "en": "Each round runs the agent in simulation, uses full-execution feedback to choose both which scene conditions need more exposure and which decisions need corrective supervision, retrieves, edits, or generates scenes to supply verified experience, fine-tunes and merges the model, then re-evaluates on held-out tasks. On a 131-task suite, one round beat a static curriculum at every scale (2B 41.2% vs 35.9%, 27B 51.2% vs 32.1%, 35B 47.3% vs 35.1%), three rounds took the 35B model from 16.8% to 64.1% while keeping general visual scores, and feedback-driven SFT (75/131 tasks, 32 H200, 7 h) beat RL fine-tuning (66/131, 64 H200 + 8 A100, 23.4 h).",
+        "zh": "每一轮都在仿真中运行智能体，利用完整执行的反馈同时决定哪些场景条件需要更多练习、哪些决策需要纠正性监督，再检索、编辑或生成场景以提供经过验证的经验，微调并合并模型，然后在留出任务上重新评估。在 131 个任务的测试集上，单轮训练在所有规模上都胜过静态课程（2B 41.2% vs 35.9%，27B 51.2% vs 32.1%，35B 47.3% vs 35.1%）；三轮把 35B 模型从 16.8% 提升到 64.1%，同时保持通用视觉能力；反馈驱动的 SFT（75/131，32 张 H200，7 小时）胜过 RL 微调（66/131，64 张 H200 + 8 张 A100，23.4 小时）。"
+      },
+      "metric": {
+        "en": "Task success 16.8% → 64.1% in three rounds",
+        "zh": "三轮任务成功率 16.8% → 64.1%"
+      },
+      "pills": [
+        {
+          "en": "35B after 3 rounds",
+          "zh": "35B 三轮后",
+          "value": "64.1%",
+          "tone": "up"
+        },
+        {
+          "en": "27B vs static curriculum",
+          "zh": "27B 对比静态课程",
+          "value": "51.2% vs 32.1%",
+          "tone": "up"
+        }
+      ],
+      "arxiv": "2612.50057",
+      "authors": "Rongkang Chen, Yuchen Kang, Ning Zhang, Yu Qiu, Chenhui Wang, Xiaoyu Yue, Lei Yi, Wenwei Zhang, Yixiao Ge (XPENG Robotics, Peking University)",
+      "handle": "@arnaudmercier",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.50057"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/arnaudmercier"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/arnaudmercier/status/2139053023737393534"
+        }
+      ]
+    },
     {
       "id": "looped-rsi-population-consolidation-kaust-2612-47265",
       "edition": "2026-12-31",
