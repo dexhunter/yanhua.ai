@@ -19,6 +19,15 @@
   },
   "editions": [
     {
+      "id": "2027-01-02",
+      "date": "2027-01-02",
+      "slot": "",
+      "label": {
+        "zh": "2027-01-02",
+        "en": "02 Jan 2027"
+      }
+    },
+    {
       "id": "2027-01-01",
       "date": "2027-01-01",
       "slot": "",
@@ -701,6 +710,350 @@
     }
   ],
   "items": [
+    {
+      "id": "evocost-dependency-guided-cost-saving-harness-evolution-2612-50163",
+      "edition": "2027-01-02",
+      "arxiv": "2612.50163",
+      "tags": [
+        "harness-search"
+      ],
+      "title": {
+        "en": "EvoCost (Renmin University and ByteDance): Evolving a Harness from Traced Dependencies Cuts Agent Inference Cost by 22.7% Because It Removes Wasted Interactions Before They Happen",
+        "zh": "EvoCost（中国人民大学与字节跳动）：依据执行依赖演化框架，让智能体推理成本降低 22.7%，因为它提前消除了无效交互"
+      },
+      "short_title": {
+        "en": "Dependency-guided harness evolution for lower cost",
+        "zh": "依据执行依赖演化低成本框架"
+      },
+      "why": {
+        "en": "EvoCost makes agents cheaper without retraining because it changes the harness to prevent redundant interactions up front, keeping only edits that paired validation shows save money while preserving enough of the task score.",
+        "zh": "EvoCost 无需重新训练就能降低智能体成本，因为它会修改框架以提前避免冗余交互，并且只保留经配对验证确认能省钱、同时基本维持任务得分的修改。"
+      },
+      "what": {
+        "en": "Most agent cost-saving methods compress history or stop runs early, which cannot recover tokens already spent, while most harness optimizers focus on accuracy rather than cost.",
+        "zh": "多数智能体降本方法会压缩历史或提前终止运行，无法挽回已经消耗的 token；而多数框架优化器关注准确率，忽视了成本。"
+      },
+      "how": {
+        "en": "EvoCost maps which execution steps support later decisions, proposes parallel edits to instructions, skills and tools that skip, combine or redirect work, and validates the merged harness against the current one on the same tasks; across four held-out benchmarks and three models it cut inference cost in all 12 settings by 22.7% on average, preserved or improved scores in 10 (+1.89 points on average), and recovered its search cost after 192–411 tasks.",
+        "zh": "EvoCost 会追踪哪些执行步骤支撑了后续决策，并行提出跳过、合并或改变工作流程的指令、技能和工具修改，再在相同任务上将合并后的框架与当前框架对比验证；在四个留出基准和三个模型组成的 12 种设置中，每种设置的推理成本都有所降低，平均降低 22.7%，其中 10 种设置的得分持平或提高（平均 +1.89 分），运行 192–411 个任务即可收回搜索成本。"
+      },
+      "metric": {
+        "en": "22.7% lower inference cost, +1.89 points on average",
+        "zh": "推理成本平均降低 22.7%，得分平均 +1.89"
+      },
+      "pills": [
+        {
+          "en": "Mean inference cost",
+          "zh": "平均推理成本",
+          "value": "−22.7%",
+          "tone": "up"
+        },
+        {
+          "en": "Mean score change",
+          "zh": "平均得分变化",
+          "value": "+1.89 pp",
+          "tone": "up"
+        }
+      ],
+      "authors": "Meihao Fan, Yuxin Zhang, Ju Fan, Shaolei Zhang, Jie Song, Peng Li, Tieying Zhang, Jianjun Chen, Wu Xiang, Xiaoyong Du (Renmin University of China, ByteDance)",
+      "handle": "@LeoVenturesAI",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.50163"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/LeoVenturesAI"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/LeoVenturesAI/status/2139307564554715299"
+        }
+      ]
+    },
+    {
+      "id": "clotho-harness-learning-expert-feedback-2612-41867",
+      "edition": "2027-01-02",
+      "arxiv": "2612.41867",
+      "tags": [
+        "harness-search",
+        "memory-skills"
+      ],
+      "title": {
+        "en": "Clotho (TokenTok): Turning Scientists' Corrections into Reviewed, Reusable Harness Rules Lifts BioMysteryBench Accuracy from 76.67% to 82.22% with the Same Model",
+        "zh": "Clotho（TokenTok）：把科学家的纠正变成经过审查的可复用框架规则，同一模型在 BioMysteryBench 上的准确率从 76.67% 升至 82.22%"
+      },
+      "short_title": {
+        "en": "Learning harness rules from expert feedback",
+        "zh": "从专家反馈中学习框架规则"
+      },
+      "why": {
+        "en": "Clotho improves a life-science agent because it turns specific expert corrections into checked, reusable scientific rules that carry over to later analyses, although changing how the engine coordinates agents brought no further accuracy gain.",
+        "zh": "Clotho 能改进生命科学智能体，因为它把专家的具体纠正转化为经过检查、可复用于后续分析的科学规则；不过，修改引擎协调智能体的方式并未带来进一步的准确率提升。"
+      },
+      "what": {
+        "en": "Life scientists repeatedly correct AI agents' scientific assumptions and analysis workflows, and those corrections need to persist across tasks without retraining the underlying model.",
+        "zh": "生命科学家会反复纠正 AI 智能体的科学假设和分析流程，这些纠正需要在不重新训练底层模型的情况下延续到后续任务。"
+      },
+      "how": {
+        "en": "From 1,960 feedback signals in 147 user trajectories, a learning agent proposes harness patches, a separate reviewer checks them in a fresh context, and the system retains or reverts them after validation while remembering lessons from rejected changes; with DeepSeek V4 Flash fixed, updating the scientific library raised BioMysteryBench accuracy from 76.67% to 82.22% (78.89% when the interim engine update was also included), and a single-blind online A/B test found 20% fewer user interventions per task.",
+        "zh": "学习智能体从 147 条用户轨迹中的 1,960 条反馈信号提出框架补丁，另一个审查者在全新上下文中检查补丁，系统在验证后决定保留或撤回，并记下被拒绝修改带来的经验；固定使用 DeepSeek V4 Flash 时，更新科学知识库使 BioMysteryBench 准确率从 76.67% 升至 82.22%（同时加入中间版引擎更新后为 78.89%），单盲在线 A/B 测试中每个任务的用户干预次数减少了 20%。"
+      },
+      "metric": {
+        "en": "+5.55 pp on BioMysteryBench from library updates",
+        "zh": "更新知识库后 BioMysteryBench +5.55 个百分点"
+      },
+      "pills": [
+        {
+          "en": "BioMysteryBench",
+          "zh": "BioMysteryBench",
+          "value": "76.67% → 82.22%",
+          "tone": "up"
+        },
+        {
+          "en": "User interventions per task",
+          "zh": "每个任务的用户干预",
+          "value": "−20%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Thomas Yang, Quanyi Li, Huanrong Liu, Beining Yang, Xudong Chen, Runfa Chen, Fangyu Wan, Kun Shao, Jiayi Li, Shangmin Guo (TokenTok, University of Edinburgh, Tsinghua University, NUS, University of Macau)",
+      "handle": "@ShangminGuo",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.41867"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/ShangminGuo"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ShangminGuo/status/2139240674696556583"
+        }
+      ]
+    },
+    {
+      "id": "peacodec-multi-session-compressor-discovery-2612-51042",
+      "edition": "2027-01-02",
+      "arxiv": "2612.51042",
+      "tags": [
+        "autoresearch",
+        "verification"
+      ],
+      "title": {
+        "en": "Peacodec (Penn): Agents Discover Compressors That Beat Expert Codecs in Three Hours, While Fresh Sessions with Handover Reports Keep Context Small and an Independent Evaluator Blocks Cheating",
+        "zh": "Peacodec（宾夕法尼亚大学）：智能体三小时内发现优于专家设计的压缩器，借助交接报告的全新会话控制上下文，独立评估器防止作弊"
+      },
+      "short_title": {
+        "en": "Multi-session discovery of data compressors",
+        "zh": "通过多轮会话发现数据压缩器"
+      },
+      "why": {
+        "en": "Peacodec lets agents discover specialized compressors that beat established codecs because the agents learn the structure of the target data through experiments, while handing verified results between short sessions limits context growth and isolated evaluation prevents metric hacking.",
+        "zh": "Peacodec 能让智能体发现优于现有编解码器的专用压缩器，因为智能体会通过实验了解目标数据的结构；短会话之间传递经过验证的结果可控制上下文增长，隔离评估则能防止指标作弊。"
+      },
+      "what": {
+        "en": "Emerging sensing and scientific datasets often lack tailored compressors, and an agent allowed to write unrestricted compression code can overfit its samples or hide decoding information outside the compressed data.",
+        "zh": "新兴的传感数据和科学数据往往缺少定制压缩器，而可以不受限制地编写压缩代码的智能体，可能过拟合样本，或把解码所需信息藏在压缩数据之外。"
+      },
+      "how": {
+        "en": "Each fresh session branches from an earlier codec, tests a hypothesis and writes a report for later sessions, and the best codec is finally evaluated on held-out data by an independent evaluator; in three-hour runs that the authors estimate at about $10 each, the best codecs across four agents beat the strongest baseline on all ten tasks, cutting scientific-data bitrate by 13.5–75.8%, while the multi-session workflow used 2.3–4.2× less input context per call than a single session at comparable quality (1.66× versus 1.73× gain over baseline).",
+        "zh": "每个全新会话都从早期编解码器分叉、检验一个假设，并为后续会话撰写报告，最终由独立评估器在留出数据上评估最佳编解码器；在每次约三小时、花费约 10 美元的运行中，四个智能体产生的最佳编解码器在全部十项任务上都超过最强基线，科学数据码率降低 13.5–75.8%；与单会话相比，多会话流程每次调用的输入上下文仅为原来的约 23.8%–43.5%，质量相近（相对基线的提升分别为 1.66 倍和 1.73 倍）。"
+      },
+      "metric": {
+        "en": "Best codecs beat the strongest baseline on 10/10 tasks",
+        "zh": "最佳编解码器在 10/10 项任务上超过最强基线"
+      },
+      "pills": [
+        {
+          "en": "Scientific data bitrate",
+          "zh": "科学数据码率",
+          "value": {
+            "en": "−13.5% to −75.8%",
+            "zh": "−13.5% 至 −75.8%"
+          },
+          "tone": "up"
+        },
+        {
+          "en": "Input context per call",
+          "zh": "每次调用输入上下文",
+          "value": {
+            "en": "2.3–4.2× less",
+            "zh": "仅为原来的 23.8%–43.5%"
+          },
+          "tone": "up"
+        }
+      ],
+      "authors": "Dongyin Hu, Mingmin Zhao (University of Pennsylvania)",
+      "handle": "@omarsar0",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.51042"
+        },
+        {
+          "zh": "项目",
+          "en": "Project",
+          "url": "https://peacodec-site.pages.dev/"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/omarsar0"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/omarsar0/status/2139404107110903885"
+        }
+      ]
+    },
+    {
+      "id": "flemingbench-missed-scientific-discoveries-2612-50532",
+      "edition": "2027-01-02",
+      "arxiv": "2612.50532",
+      "tags": [
+        "autoresearch"
+      ],
+      "title": {
+        "en": "FlemingBench: AI Agents Miss Most Discoveries Beyond Their Assigned Task Because They Fail to Follow Up on Unexpected Evidence, but Structured Scientific Guidance Closes Much of the Gap",
+        "zh": "FlemingBench：AI 智能体未能追踪意外证据，因而错过大多数任务之外的发现，但结构化的科学指导能弥补很大一部分差距"
+      },
+      "short_title": {
+        "en": "Measuring scientific discoveries agents miss",
+        "zh": "衡量智能体错失的科学发现"
+      },
+      "why": {
+        "en": "Finishing a scientific task does not mean an AI agent will make discoveries, because agents often encounter unexpected evidence without pursuing it through experiments that distinguish competing explanations.",
+        "zh": "完成一项科学任务并不意味着 AI 智能体会有所发现，因为智能体经常遇到意外证据，却不会进一步设计实验来区分不同的解释。"
+      },
+      "what": {
+        "en": "Existing evaluations usually tell agents which question to investigate or score only the assigned task, making it hard to measure useful discoveries the agents never thought to pursue.",
+        "zh": "现有评估通常会告诉智能体该研究什么问题，或只评估指定任务，因此很难衡量智能体从未想到去追踪的有用发现。"
+      },
+      "how": {
+        "en": "FlemingBench hides 28 discoverable mechanisms across seven simulation families without changing the assigned tasks and scores whether agents explain those mechanisms afterward; eight agents completed 79.2% of their original tasks but missed 86.0% of available discovery credit, and adding guidance on identifying anomalies, testing competing explanations and choosing experiments raised the discovery score from 14.0% to 57.9% while task completion fell to 72.9%.",
+        "zh": "FlemingBench 在不改变指定任务的前提下，于七类模拟环境中隐藏了 28 个可发现的机制，并评估智能体事后能否解释这些机制；八个智能体完成了 79.2% 的原始任务，却错失了 86.0% 的可发现得分，而加入识别异常、检验不同解释和选择实验的指导后，发现得分从 14.0% 升至 57.9%，任务完成率则降至 72.9%。"
+      },
+      "metric": {
+        "en": "Discovery score 14.0% → 57.9% with full guidance",
+        "zh": "完整指导下发现得分 14.0% → 57.9%"
+      },
+      "pills": [
+        {
+          "en": "Discovery missed, task only",
+          "zh": "仅给任务时错失的发现",
+          "value": "86.0%",
+          "tone": "down"
+        },
+        {
+          "en": "Discovery with full guidance",
+          "zh": "完整指导下的发现得分",
+          "value": "57.9%",
+          "tone": "up"
+        }
+      ],
+      "authors": "Yiru Dong, ChengLin Dai, Jihuan Shang, Leijun Zhou, Yanke Yu, Zhihao Liu, Qu Xiang, Xuejun Wu, Buyue Qian, Xi Chen, Yaowei Zheng, Junhao Hu",
+      "handle": "@ktwu01",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.50532"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/ktwu01"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/ktwu01/status/2139312028455948312"
+        }
+      ]
+    },
+    {
+      "id": "robust-rsi-lost-repairs-autonomous-training-2612-50976",
+      "edition": "2027-01-02",
+      "arxiv": "2612.50976",
+      "tags": [
+        "verification",
+        "autoresearch"
+      ],
+      "title": {
+        "en": "Robust-RSI: Giving Autonomous Training Agents More Trials Raises Model Scores but Leaves More Pipeline Faults, Because Agents Keep or Discard Whole Versions Based on Model Performance",
+        "zh": "Robust-RSI：给自主训练智能体更多试验机会会提高模型得分，却留下更多流水线故障，因为智能体按模型表现保留或丢弃整个版本"
+      },
+      "short_title": {
+        "en": "Better models can hide worse training pipelines",
+        "zh": "更好的模型可能掩盖更差的训练流水线"
+      },
+      "why": {
+        "en": "Optimizing model performance does not reliably repair the training pipeline that produces it, because each trial bundles several changes and agents carry forward higher-scoring versions even when those versions undo earlier repairs or introduce new faults.",
+        "zh": "优化模型表现并不能可靠地修复产生该模型的训练流水线，因为每次试验会同时包含多项修改，而智能体会沿用得分更高的版本，即使这些版本撤销了先前的修复或引入了新故障。"
+      },
+      "what": {
+        "en": "As autonomous agents train successive models, unnoticed faults in their training pipelines can be inherited by later rounds of recursive self-improvement.",
+        "zh": "自主智能体连续训练一代代模型时，训练流水线中未被发现的故障可能被后续的递归自我改进继承。"
+      },
+      "how": {
+        "en": "Robust-RSI gives three agent systems 116 post-training environments and uses hidden behavioral probes to track silent faults independently of model scores; on pipelines with ten injected faults, increasing the budget from zero to ten trials raised mean held-out score by 14.9 points but lowered the fault repair rate from 89.5% to 75.3%, and 52.6% of the faults remaining at the end had already been repaired earlier in the same search.",
+        "zh": "Robust-RSI 向三个智能体系统提供 116 个后训练环境，并用隐藏的行为探针独立于模型得分追踪静默故障；在注入了十个故障的流水线上，将试验预算从零次增加到十次，留出集平均得分提高了 14.9 分，故障修复率却从 89.5% 降至 75.3%，最终仍未修复的故障中有 52.6% 曾在同一次搜索的早期被修复过。"
+      },
+      "metric": {
+        "en": "Held-out score +14.9, repair rate −14.2 pp",
+        "zh": "留出集得分 +14.9，修复率 −14.2 个百分点"
+      },
+      "pills": [
+        {
+          "en": "Fault repair rate",
+          "zh": "故障修复率",
+          "value": "89.5% → 75.3%",
+          "tone": "down"
+        },
+        {
+          "en": "Held-out score",
+          "zh": "留出集得分",
+          "value": "32.53 → 47.47",
+          "tone": "up"
+        }
+      ],
+      "authors": "Zeyi Chen, Enqi Cai, Weifan Yu, Zihan Ding, Lejun Zhang, Xianyang Liu, Zihan Guo, Fan Yang, Qian Feng, Guanchu Wang, Guang Chen, Weinan Zhang, Xia Hu, Shangding Gu (Shanghai Jiao Tong University, Shanghai Innovation Institute, Shanghai AI Lab, and collaborators)",
+      "handle": "@vintcessun",
+      "links": [
+        {
+          "zh": "论文",
+          "en": "Paper",
+          "url": "https://arxiv.org/abs/2612.50976"
+        },
+        {
+          "zh": "代码",
+          "en": "Code",
+          "url": "https://github.com/SAIL-Research-Lab/Robust-RSI"
+        },
+        {
+          "zh": "分享者",
+          "en": "Sharer",
+          "url": "https://x.com/vintcessun"
+        },
+        {
+          "zh": "X 原帖",
+          "en": "X Post",
+          "url": "https://x.com/vintcessun/status/2139347488276725958"
+        }
+      ]
+    },
     {
       "id": "evimap-measured-evidence-harness-memory-2612-48915",
       "edition": "2027-01-01",
